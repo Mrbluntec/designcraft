@@ -330,7 +330,7 @@ impl Profiles {
 pub(super) fn named(s: &Session, cmd: &str, name: &str) -> Result<Resolved> {
     let own = s.active().map(|st| st.doc.presets.get(PreflightProfile::ID)).unwrap_or_default();
     locate(s, name).ok_or_else(|| match unreadable(own, name.trim()) {
-        Some(e) => bad(cmd, format!("the document's preflight profile `{}` can't be read; it may come from a newer DesignCraft", e.name)),
+        Some(e) => bad(cmd, format!("the document's preflight profile `{}` can't be read; it may come from a newer MOGA Diseño", e.name)),
         None => bad(cmd, format!("no preflight profile `{}`", name.trim())),
     })
 }

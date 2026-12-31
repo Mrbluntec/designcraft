@@ -1243,7 +1243,7 @@ fn clip_in_profiles(
     if !working.enabled || clip.color_profiles.is_empty() {
         return Ok(Ok(clip));
     }
-    // A copy from another DesignCraft may name a profile only its own bytes hold.
+    // A copy from another MOGA Diseño may name a profile only its own bytes hold.
     crate::colormgmt::register_unrecorded(&clip);
     let target = s.doc()?.doc.color_profiles.clone();
     let (to, _) = working.for_document(&target);

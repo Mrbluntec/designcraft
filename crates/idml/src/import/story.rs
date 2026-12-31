@@ -32,7 +32,7 @@ impl<'r> Importer<'r> {
         self.walk_story_nodes(&source.children, &mut b, &default_para, &CharAttrs::default(), &CharFormat::default(), None);
         let StoryBuilder { text, mut paras, runs, last, tables: tbls, notes, anchors, xrefs, index_refs, objects, link_srcs, literal_marks, .. } = b;
         if literal_marks > 0 {
-            self.warnings.push(format!("{literal_marks} private-use character(s) that DesignCraft uses as text markers were left out of a story"));
+            self.warnings.push(format!("{literal_marks} private-use character(s) that MOGA Diseño uses as text markers were left out of a story"));
         }
         for (me, start, end) in link_srcs {
             // A cell's or a footnote's story is built under the `StoryId(0)` placeholder, so a

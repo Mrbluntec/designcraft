@@ -68,7 +68,7 @@ fn a_table_round_trips_with_merges_header_edges_fill_and_run_formatting() {
         let source = d.story(sid).unwrap().tables[&7].clone();
 
         let cache = designcraft_compose::Cache::new();
-        let generator = co::Generator { app: "DesignCraft".into(), version: "test".into() };
+        let generator = co::Generator { app: "MOGA Diseño".into(), version: "test".into() };
         let mut w = Writer::new(&d, &cache, generator);
         let (written, lost) = table_out(&mut w, sid, &source);
         assert!(!lost, "nothing in this table is outside the format (rtl {rtl})");
@@ -133,7 +133,7 @@ fn a_cell_gradient_keeps_its_angle_through_copy_and_paste() {
     d.story_mut(sid).unwrap().insert_table(0, source.clone());
 
     let cache = designcraft_compose::Cache::new();
-    let mut w = Writer::new(&d, &cache, co::Generator { app: "DesignCraft".into(), version: "test".into() });
+    let mut w = Writer::new(&d, &cache, co::Generator { app: "MOGA Diseño".into(), version: "test".into() });
     let (written, _) = table_out(&mut w, sid, &source);
     let node = w.node(co::NodeKind::Table(written));
     w.payload.nodes.push(node);
@@ -361,7 +361,7 @@ fn a_pasted_table_arrives_at_the_caret_or_in_a_new_frame() {
 
     s.execute("edit.deselectAll", &json!({})).unwrap();
     assert!(s.doc().unwrap().selection.text.is_none());
-    // Rows shorter than their text: DesignCraft sets them taller.
+    // Rows shorter than their text: MOGA Diseño sets them taller.
     let mut payload = fixtures::vector();
     for n in &mut payload.nodes {
         if let co::NodeKind::Table(t) = &mut n.kind {
@@ -380,7 +380,7 @@ fn a_pasted_table_arrives_at_the_caret_or_in_a_new_frame() {
     let frames: Vec<ItemId> = ids.as_array().unwrap().iter().filter(|id| holds_table(id)).map(|id| ItemId(id.as_u64().unwrap())).collect();
     assert_eq!(frames.len(), 1, "one new frame holds the table");
     let sid = d.item(frames[0]).and_then(|it| it.text_frame()).unwrap().story;
-    assert!(!designcraft_compose::compose_story(d, sid, &Default::default()).is_overset(), "the frame holds every row as DesignCraft sets them");
+    assert!(!designcraft_compose::compose_story(d, sid, &Default::default()).is_overset(), "the frame holds every row as MOGA Diseño sets them");
 }
 
 /// A payload of `table` placed at the origin, encoded and decoded as a paste reads it.
@@ -392,8 +392,8 @@ fn decoded_table(payload_of: impl FnOnce(&mut co::Payload) -> co::Table) -> craf
     bundle::decode(&bytes, &Limits::DEFAULT).expect("decodes")
 }
 
-/// craft-objects takes tables far bigger than DesignCraft holds: the sample's placed table one
-/// column over DesignCraft's limit pastes nothing of the table and says so; the rest pastes.
+/// craft-objects takes tables far bigger than MOGA Diseño holds: the sample's placed table one
+/// column over MOGA Diseño's limit pastes nothing of the table and says so; the rest pastes.
 #[test]
 fn a_table_over_designcrafts_limits_pastes_as_a_reported_loss() {
     let mut payload = fixtures::vector();
@@ -407,7 +407,7 @@ fn a_table_over_designcrafts_limits_pastes_as_a_reported_loss() {
     assert!(tables[0].ncols() <= designcraft_doc::MAX_TABLE_COLS);
 }
 
-/// A right-to-left table from another app, with a cell spanning two columns, reads in DesignCraft's
+/// A right-to-left table from another app, with a cell spanning two columns, reads in MOGA Diseño's
 /// reading order: columns and cells reversed, the merged cell keeping its spans.
 #[test]
 fn a_foreign_right_to_left_table_with_a_merged_cell_reads_in_reading_order() {

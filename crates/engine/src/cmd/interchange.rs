@@ -827,7 +827,7 @@ fn import_interchange(s: &mut Session, bytes: Vec<u8>, package: Option<&std::pat
         // What the converter can't read still comes over as IDML (#21).
         let conversion = craft_indd::convert(&bytes, &file).map_err(|e| {
             EngineError::Other(format!(
-                "can't convert the InDesign file: {e}. In InDesign, choose File ▸ Export… ▸ InDesign Markup (IDML) and open the .idml in DesignCraft."
+                "can't convert the InDesign file: {e}. In InDesign, choose File ▸ Export… ▸ InDesign Markup (IDML) and open the .idml in MOGA Diseño."
             ))
         })?;
         warnings.extend(conversion.warnings.iter().map(|w| w.message().to_string()));
@@ -888,7 +888,7 @@ fn warning_item(
 }
 
 /// An InDesign document or template (.indd, .indt): known by its signature, or by its name when
-/// the bytes are neither a recognized DesignCraft document nor IDML. The converter explains
+/// the bytes are neither a recognized MOGA Diseño document nor IDML. The converter explains
 /// unrecognized data with an InDesign extension.
 pub(crate) fn is_indd(name: &str, bytes: &[u8]) -> bool {
     craft_file_formats::detect(name, bytes) == Some(craft_file_formats::Format::Indd) && !super::file::is_document(bytes)

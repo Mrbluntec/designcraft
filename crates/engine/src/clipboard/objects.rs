@@ -1,10 +1,10 @@
-//! DesignCraft objects to and from craft-objects, the Craft apps' shared clipboard payload.
+//! MOGA Diseño objects to and from craft-objects, the Craft apps' shared clipboard payload.
 //!
 //! Coordinates: nodes, `bounds` and `page` are in the points of the source page the copied objects
 //! are on (the page of their spread they overlap most), x from that page's left edge and y from its
 //! top (design 3.2). A paste reads the nodes back into a clipping whose origin is 0, the x Paste
 //! measures from on the destination (its spine, or the left edge of single-sided pages), so a
-//! VectorCraft artboard or a DesignCraft page pastes at the same offset from the destination's
+//! VectorCraft artboard or a MOGA Diseño page pastes at the same offset from the destination's
 //! spine or left edge.
 //!
 //! [`write`] makes the payload, [`read`] the clipping; [`text`] converts text frames and stories,
@@ -42,7 +42,7 @@ pub fn table_to_objects(
 }
 
 /// The clipping for a decoded payload, and the report of what the paste could not keep: the
-/// decode's report plus what DesignCraft cannot represent.
+/// decode's report plus what MOGA Diseño cannot represent.
 pub fn from_objects(decoded: craft_objects::Decoded) -> Result<(ClipSnapshot, craft_objects::Report), String> {
     read::clipping(decoded)
 }

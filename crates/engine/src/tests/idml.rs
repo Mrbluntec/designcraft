@@ -552,7 +552,7 @@ fn idml_bounding_box_crop_is_measured_when_drawn_not_on_import() {
 
 /// InDesign records a Bounding Box crop's box in the IDML (`GraphicBounds`, in the PDF page's
 /// user space) and sets the graphic's size and position against it. That box can be larger than
-/// the one DesignCraft measures. Stretching the measured box over the recorded size scaled the art
+/// the one MOGA Diseño measures. Stretching the measured box over the recorded size scaled the art
 /// up unevenly and pushed its edges out of the frame: a chart's top and right labels were cut off
 /// (#3737). A recorded box that doesn't hold the page's drawing is for another file: measured.
 #[test]
@@ -586,7 +586,7 @@ fn idml_bounding_box_crop_takes_the_box_the_document_recorded() {
         crate::cmd::interchange::import(&out.finish().unwrap().into_inner(), None).unwrap()
     };
     let close = |a: [f64; 4], b: [f64; 4]| a.iter().zip(b).all(|(x, y)| (x - y).abs() < 1e-9);
-    // DesignCraft's own export writes the box it measured when the file was placed.
+    // MOGA Diseño's own export writes the box it measured when the file was placed.
     let own = crate::cmd::interchange::import(&bytes, None).unwrap();
     let measured = designcraft_render::shown_box(own.assets.values().next().unwrap()).expect("drawing finds the box");
     assert!(measured[0] > 0.1 && measured[2] < 0.6, "the drawn rectangle, not the page: {measured:?}");

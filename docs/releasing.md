@@ -1,7 +1,7 @@
 # Releasing
 
 Each stable release is one merge commit on the `release` branch,
-`Release: DesignCraft vX.Y.Z (main <sha>)`: its first parent is the previous release, its second
+`Release: MOGA Diseño vX.Y.Z (main <sha>)`: its first parent is the previous release, its second
 the `main` commit the release was cut from. The release workflow builds it and creates a draft
 GitHub release with generated notes. A release manager replaces the notes and publishes the
 draft, which creates the tag `vX.Y.Z`.

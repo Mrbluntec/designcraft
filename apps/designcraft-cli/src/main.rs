@@ -1,4 +1,4 @@
-//! `designcraft-cli`: headless DesignCraft. Thin wiring over [`designcraft_cli::run`].
+//! `designcraft-cli`: headless MOGA Diseño. Thin wiring over [`designcraft_cli::run`].
 
 use std::process::ExitCode;
 

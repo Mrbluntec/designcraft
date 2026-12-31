@@ -457,7 +457,7 @@ fn raster_export_preserves_an_existing_reader_and_private_symlink_target() {
 /// Send `calls` (tool name, arguments) to `designcraft-cli mcp <args>`; returns whether it exited
 /// cleanly, its stderr, and the stdout lines after `initialize`, one per call.
 fn mcp_session(args: &[&str], calls: &[(&str, serde_json::Value)]) -> (bool, String, Vec<serde_json::Value>) {
-    // No settings folder: plain `mcp` can't look for the open window on this machine's DesignCraft,
+    // No settings folder: plain `mcp` can't look for the open window on this machine's MOGA Diseño,
     // whatever the ArtCraft Launcher's switch says here, and works headless as these tests expect.
     mcp_session_with(&[("DESIGNCRAFT_CONFIG_DIR", "")], args, calls)
 }
@@ -521,7 +521,7 @@ fn without_verbatim_prefix_keeps_a_share_a_share() {
 /// Plain `mcp` without both automation roots refuses to start whatever lets agents use the window
 /// (rule 18): the ArtCraft Launcher's switch off or on (the suite's `AI-MCP` flag and the
 /// launcher's list naming `designcraft`), or, without the flag, Let AI agents use this window
-/// (`connectAgents`). With both roots, and DesignCraft closed and set to work headless, it serves a
+/// (`connectAgents`). With both roots, and MOGA Diseño closed and set to work headless, it serves a
 /// session kept to them.
 #[test]
 fn plain_mcp_refuses_without_roots_whatever_lets_agents_in() {
@@ -533,7 +533,7 @@ fn plain_mcp_refuses_without_roots_whatever_lets_agents_in() {
     }
     let agents_s = agents.to_str().unwrap();
     let cli_path = env!("CARGO_BIN_EXE_designcraft-cli");
-    let apps = serde_json::json!({"version": 1, "apps": [{"id": "designcraft", "name": "DesignCraft", "command": cli_path, "args": ["mcp"]}]});
+    let apps = serde_json::json!({"version": 1, "apps": [{"id": "designcraft", "name": "MOGA Diseño", "command": cli_path, "args": ["mcp"]}]});
     std::fs::write(launcher.join("apps.json"), apps.to_string()).unwrap();
     let env = |flags: &'static str| {
         [
@@ -591,7 +591,7 @@ fn plain_mcp_with_one_root_refuses_to_start() {
     )
     .unwrap();
     let cli_path = env!("CARGO_BIN_EXE_designcraft-cli");
-    let apps = serde_json::json!({"version": 1, "apps": [{"id": "designcraft", "name": "DesignCraft", "command": cli_path, "args": ["mcp"]}]});
+    let apps = serde_json::json!({"version": 1, "apps": [{"id": "designcraft", "name": "MOGA Diseño", "command": cli_path, "args": ["mcp"]}]});
     std::fs::write(launcher.join("apps.json"), apps.to_string()).unwrap();
     let env = [("DESIGNCRAFT_CONFIG_DIR", settings.to_str().unwrap()), ("CRAFT_FLAGS", "AI-MCP"), ("CRAFT_MCP_DIR", launcher.to_str().unwrap())];
     let calls = [("save_document", serde_json::json!({"path": agents.join("a.designcraft").to_str().unwrap()}))];
@@ -642,7 +642,7 @@ fn mcp_options_for_the_window() {
     };
     let o = connect(&base);
     let err = String::from_utf8_lossy(&o.stderr);
-    assert!(!o.status.success() && err.contains("no DesignCraft window takes agents") && err.contains("--control"), "{err}");
+    assert!(!o.status.success() && err.contains("no MOGA Diseño window takes agents") && err.contains("--control"), "{err}");
     // The window publishes another port: the app on this one (started with `--control`) isn't used.
     let other = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let other_port = other.local_addr().unwrap().port();
@@ -650,7 +650,7 @@ fn mcp_options_for_the_window() {
     // On Unix a token others could read is refused, as the window's own token file is owner-only.
     #[cfg(unix)]
     std::fs::set_permissions(base.join("token"), std::os::unix::fs::PermissionsExt::from_mode(0o600)).unwrap();
-    let connection = craft_control::agents::Connection::new(other_port, base.join("token"), "DesignCraft test");
+    let connection = craft_control::agents::Connection::new(other_port, base.join("token"), "MOGA Diseño test");
     craft_control::agents::write_connection(&base, &connection).unwrap();
     let o = connect(&base);
     let err = String::from_utf8_lossy(&o.stderr);
@@ -1136,7 +1136,7 @@ fn thumbnail_writes_the_saved_preview_fitted_to_the_size() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// A file saved without a preview (by an older version, or not by DesignCraft) has no picture: the
+/// A file saved without a preview (by an older version, or not by MOGA Diseño) has no picture: the
 /// thumbnailer fails and writes nothing, so the file manager keeps the file type's icon.
 #[test]
 fn thumbnail_of_a_file_without_a_preview_fails_and_writes_nothing() {

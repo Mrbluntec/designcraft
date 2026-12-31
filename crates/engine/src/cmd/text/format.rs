@@ -1414,7 +1414,7 @@ mod pick_up_format_tests {
     use crate::Session;
 
     /// Typefool's video (12:04): select body text, Eyedropper, click the third header: the body
-    /// text takes the header's font, size and paragraph settings. DesignCraft copied the frame's
+    /// text takes the header's font, size and paragraph settings. MOGA Diseño copied the frame's
     /// fill and stroke instead.
     #[test]
     fn the_eyedropper_copies_text_formatting_to_selected_text() {

@@ -295,7 +295,7 @@ pub(crate) const SECTIONS: &[Section] = &[
             "Check Links When Opening Documents",
             "Saving",
             "Save documents as:",
-            "DesignCraft (.designcraft)",
+            "MOGA Diseño (.designcraft)",
             "InDesign Markup (.idml)",
         ],
         files_page,
@@ -357,7 +357,7 @@ fn agents_section(app: &mut DesignApp, ui: &mut Ui, lang: &str) {
     let (settings, status, mcp_flag, consent) = (agents.settings().clone(), agents.status().clone(), agents.mcp_flag(), agents.consent());
     Text::new(tr("These settings are saved as you change them; Cancel doesn't undo them.")).shade(Shade::Muted).show(ui);
     if !mcp_flag {
-        // DesignCraft's own consent, which lets agents in without the flag. Set only here, by the
+        // MOGA Diseño's own consent, which lets agents in without the flag. Set only here, by the
         // person's own click, never by a command or by input the `--control` channel queued.
         let out = Checkbox::new(Bind::given(consent))
             .label(tr("Let AI agents use this window"))
@@ -376,7 +376,7 @@ fn agents_section(app: &mut DesignApp, ui: &mut Ui, lang: &str) {
     }
     let out = AgentsPage::new(KEY, &mut draft, &status).mcp_flag(mcp_flag).show(ui);
     if out.browsing.is_some() {
-        // DesignCraft gives the shared page no file service yet: say so rather than do nothing.
+        // MOGA Diseño gives the shared page no file service yet: say so rather than do nothing.
         app.status(tr("Browse… isn't available on this page yet: type the folder's path."));
     }
     if !out.changed {
@@ -1087,7 +1087,7 @@ fn files(ui: &mut Ui, d: &mut Dialog, lang: &str) {
             "saveFormat",
             &tr("Save documents as:"),
             &save_format,
-            &[("designcraft", "DesignCraft (.designcraft)"), ("idml", "InDesign Markup (.idml)")],
+            &[("designcraft", "MOGA Diseño (.designcraft)"), ("idml", "InDesign Markup (.idml)")],
             lang,
         );
         Text::new(tr("InDesign Markup: new documents are saved as .idml, and an opened .idml file is saved back to itself."))
@@ -1521,7 +1521,7 @@ mod tests {
     }
 
     /// The Appearance group: a theme pick shows at once without a suite write, Cancel goes back; OK writes
-    /// DesignCraft's own choice (Apply to starts on DesignCraft), or the suite's with All Apps.
+    /// MOGA Diseño's own choice (Apply to starts on MOGA Diseño), or the suite's with All Apps.
     #[test]
     fn an_appearance_pick_shows_at_once_cancel_goes_back_and_ok_writes_the_app_or_the_suite_choice_with_the_tools_columns() {
         use craft_theme_store::Scope;
@@ -1548,8 +1548,8 @@ mod tests {
         click(&mut h, Role::Button, "OK");
         assert!(h.state().ui.dialog.is_none());
         let app = Scope::App(crate::appearance::designcraft());
-        assert_eq!(h.state().appearance.client().accepted().suite, accepted.suite, "for DesignCraft the suite is unchanged");
-        assert_ne!(h.state().appearance.client().accepted().entry(&app), accepted.entry(&app), "OK writes DesignCraft's own choice");
+        assert_eq!(h.state().appearance.client().accepted().suite, accepted.suite, "for MOGA Diseño the suite is unchanged");
+        assert_ne!(h.state().appearance.client().accepted().entry(&app), accepted.entry(&app), "OK writes MOGA Diseño's own choice");
         assert!(h.state().ui.tools_double_column);
 
         let mut h = open(with_preferences("interface"));

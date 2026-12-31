@@ -196,7 +196,7 @@ mod framework {
         let room = (r.height() - 96.0).max(120.0);
         ui.scope_builder(egui::UiBuilder::new().max_rect(r.shrink(48.0)), |ui| {
             Stack::new().id_salt("start_screen").fill_width().scroll(Scroll::vertical()).room_height(room).show(ui, |ui, _| {
-                Text::new(tr("Welcome to DesignCraft")).role(TypeRole::Title).sizing(Sizing::FillWidth).show(ui);
+                Text::new(tr("Welcome to MOGA Diseño")).role(TypeRole::Title).sizing(Sizing::FillWidth).show(ui);
                 Text::new(tr("Page layout for print and screen — fast, open and scriptable.")).shade(Shade::Muted).sizing(Sizing::FillWidth).show(ui);
                 Row::new().id_salt("start_actions").wrap(true).show(ui, |ui, _| {
                     if Button::new(padded(&lang, "  New file  ")).id_salt("start_new").variant(Variant::PRIMARY).show(ui).clicked() {
@@ -224,7 +224,7 @@ mod framework {
                                 .show(ui);
                             Row::new().id_salt("start_links").wrap(true).show(ui, |ui, _| {
                                 for (text, id) in
-                                    [("DesignCraft page", "help.appPage"), ("GitHub", "help.github"), ("getartcraft.com", "help.website")]
+                                    [("MOGA Diseño page", "help.appPage"), ("GitHub", "help.github"), ("getartcraft.com", "help.website")]
                                 {
                                     let url = designcraft_engine::links::get(&id[5..]).unwrap_or_default();
                                     if Link::new(text).url(url.to_string()).id_salt(id).show(ui).clicked() {

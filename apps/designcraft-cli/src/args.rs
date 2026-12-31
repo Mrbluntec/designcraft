@@ -18,7 +18,7 @@ const EXIT_STATUS: &str = "Exit status:\n  0  success\n  1  the command failed\n
 /// The top-level `--help` ends with the links (the engine's `links`; a test keeps them equal), the environment and the exit status.
 const TOP_NOTES: &str = "Community: https://discord.gg/artcraft  ·  https://getartcraft.com/apps/designcraft  ·  https://github.com/storytold/designcraft\n\nExit status:\n  0  success\n  1  the command failed\n  2  usage error\n\nA process ended by a signal exits 128 + the signal number (130 for Ctrl-C), as in the shell.";
 
-/// Headless DesignCraft: run commands, export, script, serve MCP, benchmark and validate
+/// Headless MOGA Diseño: run commands, export, script, serve MCP, benchmark and validate
 #[derive(Parser, Debug)]
 #[command(name = "designcraft-cli", version, propagate_version = true, arg_required_else_help = true, after_help = TOP_NOTES)]
 pub(crate) struct Cli {
@@ -60,7 +60,7 @@ pub(crate) enum Command {
     /// Serve the Model Context Protocol on stdio (docs/mcp.md)
     ///
     /// Refuses to start without both automation roots (--automation-read-root DIR and --automation-write-root DIR), whatever
-    /// the window's agent settings are; --connect PORT needs none. With them it works in the open DesignCraft window while
+    /// the window's agent settings are; --connect PORT needs none. With them it works in the open MOGA Diseño window while
     /// agents may use it (Preferences › AI Agents › Let AI agents use this window) and its agent folders lie inside the roots,
     /// else headless inside them. --headless (or --sample) is always headless. The roots confine every file the agent's
     /// commands read (open, placed images, data sources, libraries) and write (save, export, package) to those folders,
@@ -404,10 +404,10 @@ pub(crate) struct McpArgs {
     /// Start from the sample document (headless, so a closed-app choice has nothing to decide)
     #[arg(long)]
     pub(crate) sample: bool,
-    /// Always headless: never use the open DesignCraft window
+    /// Always headless: never use the open MOGA Diseño window
     #[arg(long, conflicts_with = "when_closed")]
     pub(crate) headless: bool,
-    /// What to do when DesignCraft is closed: launch (start it), headless, or error (overrides the app's choice)
+    /// What to do when MOGA Diseño is closed: launch (start it), headless, or error (overrides the app's choice)
     #[arg(long, value_name = "WHEN", value_parser = when_closed)]
     pub(crate) when_closed: Option<WhenAppClosed>,
     /// A folder the agent may read from; repeatable (`--automation-read-root=DIR` for a name that starts with `-`)

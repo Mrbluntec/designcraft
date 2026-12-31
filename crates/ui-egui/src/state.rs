@@ -485,7 +485,7 @@ pub struct UiState {
     /// The old interface level nearest to what shows: earlier versions read it, the level swatches and menu checks
     /// show it. [`Self::theme`] is the choice.
     pub brightness: theme::Brightness,
-    /// The theme choice DesignCraft keeps (`themeLight`, `themeDark`, `appearanceMode`, `contrast`, `motion`, …).
+    /// The theme choice MOGA Diseño keeps (`themeLight`, `themeDark`, `appearanceMode`, `contrast`, `motion`, …).
     #[serde(flatten)]
     pub theme: crate::appearance::ThemeRecord,
     pub screen_mode: ScreenMode,
@@ -825,7 +825,7 @@ pub struct UiState {
     /// Where the Contextual Task Bar was last shown, like [`Self::task_bar_pin`].
     #[serde(skip)]
     pub task_bar_at: Option<[f32; 2]>,
-    /// Help › About DesignCraft is open.
+    /// Help › About MOGA Diseño is open.
     pub about: bool,
     /// The About window's tab: 0 About, 1 Contributors, 2 Models (`about::ABOUT_TABS`).
     #[serde(skip)]

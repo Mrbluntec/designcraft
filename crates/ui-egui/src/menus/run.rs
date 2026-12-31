@@ -149,7 +149,7 @@ pub(crate) type After = Box<dyn FnOnce(&mut DesignApp) -> Result<Value, String>>
 pub(crate) enum LossyAnswer {
     /// Save as IDML all the same (also the answer when there is nothing to lose).
     SaveAnyway,
-    /// Save in DesignCraft's own format instead, which keeps everything.
+    /// Save in MOGA Diseño's own format instead, which keeps everything.
     SaveAsDesigncraft,
     Cancel,
 }
@@ -356,7 +356,7 @@ fn agent_settings(app: &mut DesignApp, p: &Value) -> Result<Value, String> {
     }
     match app.agents_mut() {
         Some(agents) => agents.command(p),
-        None => Err("this window doesn't take agents: the ArtCraft Launcher lets agents into a Stable DesignCraft window".into()),
+        None => Err("this window doesn't take agents: the ArtCraft Launcher lets agents into a Stable MOGA Diseño window".into()),
     }
 }
 
@@ -1778,8 +1778,8 @@ fn run_ui_part5(app: &mut DesignApp, id: &str, p: &Value) -> Option<Result<Value
         // The interface theme: each takes effect at once and is saved, as an OK in Preferences is.
         "window.theme" | "window.appearanceMode" | "window.contrast" | "window.motion" | "window.appearanceApplyMine" => {
             let given = |key: &str| -> Result<&str, String> { p.get(key).and_then(Value::as_str).ok_or_else(|| format!("`{key}` is needed")) };
-            // Theme and mode go where DesignCraft's choice is: its own while it holds one.
-            // Contrast and motion go to the suite unless DesignCraft sets that field itself, which would hide the change.
+            // Theme and mode go where MOGA Diseño's choice is: its own while it holds one.
+            // Contrast and motion go to the suite unless MOGA Diseño sets that field itself, which would hide the change.
             let own = app.appearance.own();
             let default = match id {
                 "window.theme" | "window.appearanceMode" => theme_scope(app),
@@ -2057,7 +2057,7 @@ fn set_screen_mode(app: &mut DesignApp, mode: ScreenMode) {
     crate::canvas::hidden::settle(app);
 }
 
-/// The scope a theme, mode or level pick without `scope` goes to: DesignCraft's own choice while it holds one, else
+/// The scope a theme, mode or level pick without `scope` goes to: MOGA Diseño's own choice while it holds one, else
 /// the suite's.
 fn theme_scope(app: &DesignApp) -> crate::appearance::Scope {
     if app.appearance.own_on() { crate::appearance::Scope::App } else { crate::appearance::Scope::Suite }

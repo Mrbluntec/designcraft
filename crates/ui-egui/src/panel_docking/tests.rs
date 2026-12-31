@@ -814,7 +814,7 @@ fn a_tabs_context_menu_lists_indesigns_tab_commands_and_close_works() {
     let at = tab_rect(&h, "layers").center();
     click(&mut h, at, PointerButton::Secondary);
     // The group's menu is the framework's: Float, Move Panel To, Close and Close Tab Group (and Float Tab Group) in place
-    // of the old Float Panel, Group with, Close and Close Tab Group, with Minimize (DesignCraft's dock turns on
+    // of the old Float Panel, Group with, Close and Close Tab Group, with Minimize (MOGA Diseño's dock turns on
     // `DockConfig::group_order_items`). Collapse to Icons is the column bar's menu (next test).
     for item in ["Close", "Close Tab Group", "Float", "Float Tab Group", "Move Panel To", "Minimize"] {
         assert!(shown(&h, item), "{item}");
@@ -1308,7 +1308,7 @@ fn arrow_after_dragging_a_dock_divider_nudges_the_selection_not_the_dock() {
     assert_eq!(h.state().ui.docking.as_ref(), Some(&resized), "the arrow doesn't resize the dock");
 }
 
-/// `window.panel.*` ids and DesignCraft's aliases go through the app's `DockCommand` layer over the framework's dock model.
+/// `window.panel.*` ids and MOGA Diseño's aliases go through the app's `DockCommand` layer over the framework's dock model.
 #[test]
 fn shared_panel_commands_float_dock_and_reject_atomically() {
     let mut app = app();
@@ -1465,7 +1465,7 @@ fn a_canvas_click_leaves_an_open_flyout_open() {
 }
 
 /// Iconic columns paint each panel's icon from its spec (the legacy `DockContent::paint_icon`): every panel names its
-/// icon in DesignCraft's SVG set, which paints shapes, and a panel without an icon, the canvas, has none.
+/// icon in MOGA Diseño's SVG set, which paints shapes, and a panel without an icon, the canvas, has none.
 #[test]
 fn panel_icons_come_from_the_app_icon_set() {
     use super::PanelSpecs as _;
@@ -1488,7 +1488,7 @@ fn panel_icons_come_from_the_app_icon_set() {
     assert!(!output.shapes.is_empty(), "the Pages icon paints nothing");
 }
 
-/// With DesignCraft's title bar under macOS's transparent one, a floating window saved in the
+/// With MOGA Diseño's title bar under macOS's transparent one, a floating window saved in the
 /// title-bar strip is drawn below it, where its title bar can't move the app window.
 ///
 /// The dock area starts below the app bar in the whole window and the framework keeps a window inside its area, so this

@@ -114,7 +114,7 @@ fn a_zipped_package_opens_with_its_document_fonts() {
         ("Issue/Links/cover.png", b"png"),
     ]);
     assert!(super::is_zipped_package(&bytes));
-    assert!(!super::is_zipped_package(&doc), "a DesignCraft file is a zip but not a package");
+    assert!(!super::is_zipped_package(&doc), "a MOGA Diseño file is a zip but not a package");
     let mut s = Session::new();
     let r = s.execute("file.openBytes", &json!({"name": "Issue.zip", "base64": base64_encode(&bytes)})).unwrap();
     assert_eq!(r["documentFonts"], 1, "{r}");

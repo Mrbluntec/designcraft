@@ -1,4 +1,4 @@
-//! Name and enumeration mappings between the DesignCraft model and IDML.
+//! Name and enumeration mappings between the MOGA Diseño model and IDML.
 
 use designcraft_color::BlendMode;
 use designcraft_doc::{
@@ -655,7 +655,7 @@ pub fn number_style_in(s: &str) -> NumberStyle {
     }
 }
 
-/// IDML `MeasurementUnits` of a unit. Q is `Q`; `U` is a different unit, which DesignCraft
+/// IDML `MeasurementUnits` of a unit. Q is `Q`; `U` is a different unit, which MOGA Diseño
 /// doesn't have.
 pub fn unit_out(u: Unit) -> &'static str {
     match u {
@@ -672,7 +672,7 @@ pub fn unit_out(u: Unit) -> &'static str {
         Unit::Ha => "Ha",
     }
 }
-/// The unit an IDML `MeasurementUnits` value names, if DesignCraft has it (not `U`, `Bai`,
+/// The unit an IDML `MeasurementUnits` value names, if MOGA Diseño has it (not `U`, `Bai`,
 /// `Mils`, `AmericanPoints` or `Custom`).
 pub fn unit_in(s: &str) -> Option<Unit> {
     Unit::ALL.into_iter().find(|u| unit_out(*u) == s)
@@ -826,7 +826,7 @@ pub fn nested_until_in(ty: &str, v: &str) -> designcraft_doc::NestedUntil {
         "Digits" => N::Digits,
         "Tabs" => N::Tab,
         "ForcedLineBreak" => N::ForcedLineBreak,
-        // InDesign writes the singular; the plural is what DesignCraft wrote before.
+        // InDesign writes the singular; the plural is what MOGA Diseño wrote before.
         "EmSpace" | "EmSpaces" => N::EmSpace,
         "EnSpace" | "EnSpaces" => N::EnSpace,
         "Dropcap" => N::Dropcap,
@@ -845,7 +845,7 @@ pub fn path_align_out(a: designcraft_doc::PathAlign) -> &'static str {
 
 pub fn path_align_in(v: &str) -> Option<designcraft_doc::PathAlign> {
     use designcraft_doc::PathAlign as A;
-    // The shorter names are what DesignCraft wrote before.
+    // The shorter names are what MOGA Diseño wrote before.
     Some(match v {
         "BaselineTextAlignment" | "BaselineAlignment" => A::Baseline,
         "AscenderTextAlignment" | "AscenderAlignment" => A::Ascender,

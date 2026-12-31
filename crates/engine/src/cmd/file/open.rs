@@ -107,7 +107,7 @@ pub struct ReadDocument {
 
 #[cfg(not(target_arch = "wasm32"))]
 enum ReadContent {
-    /// A DesignCraft document (or one with an InDesign extension), its repair warnings, and the
+    /// A MOGA Diseño document (or one with an InDesign extension), its repair warnings, and the
     /// links found for the background check.
     Native { doc: Box<Document>, warnings: Vec<String>, links: crate::cmd::native_links::Opened },
     /// An IDML or InDesign file's bytes, imported when installed.
@@ -145,7 +145,7 @@ pub fn read_document(path: &str, cancel: &std::sync::atomic::AtomicBool) -> Resu
         return Ok(ReadDocument { path: path.to_string(), disk_version, stamp, content: ReadContent::Interchange(bytes) });
     }
     if !native && legacy.is_none() {
-        return Err(bad("file.open", format!("{path}: not a DesignCraft or IDML file")));
+        return Err(bad("file.open", format!("{path}: not a MOGA Diseño or IDML file")));
     }
     let (mut d, warnings) = match legacy {
         Some(loaded) => loaded,
@@ -263,7 +263,7 @@ pub(super) fn open_document_bytes(s: &mut Session, name: &str, bytes: &[u8]) -> 
 }
 
 /// Open `b`, named `name`: an IDML or InDesign file, a zipped package (only when `packages`), or
-/// a DesignCraft document. `params` are the `file.openBytes` parameters the bytes came in, handed
+/// a MOGA Diseño document. `params` are the `file.openBytes` parameters the bytes came in, handed
 /// on to an IDML open as they are (without them, the bytes are encoded for it).
 fn open_bytes(s: &mut Session, title: Option<&str>, b: &[u8], params: Option<&Value>, packages: bool) -> Result<Value> {
     let name = title.unwrap_or_default();
@@ -546,7 +546,7 @@ mod document_fonts_tests {
         // The extension decides (any case), not the bytes: no InDesign-made file is needed.
         let dir = temp_dir("indd");
         let path = dir.join("Brochure.INDD");
-        std::fs::write(&path, b"not a DesignCraft document").unwrap();
+        std::fs::write(&path, b"not a MOGA Dise\xF1o document").unwrap();
         let mut s = Session::new();
         let e = s.execute("file.open", &json!({"path": path.to_string_lossy()})).unwrap_err().to_string();
         assert!(e.contains("InDesign Markup (IDML)") && !e.contains("expected value"), "{e}");
@@ -819,7 +819,7 @@ mod open_bytes_tests {
         let native = s.execute("file.serialize", &json!({})).unwrap();
         for (name, title) in [
             ("Brochure.designcraft", "Brochure"),
-            ("Brochure.DesignCraft", "Brochure"),
+            ("Brochure.MOGA Diseño", "Brochure"),
             ("Brochure", "Brochure"),
             ("Brochure.v2", "Brochure.v2"),
             ("Brochure.indd", "Brochure.indd"),

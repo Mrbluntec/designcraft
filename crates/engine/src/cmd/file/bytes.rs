@@ -56,7 +56,7 @@ pub(super) fn title_from_path(path: &std::path::Path) -> Option<String> {
     (!stem.is_empty()).then(|| stem.to_string())
 }
 
-/// Whether `bytes` are a document `file.open` reads: a DesignCraft package or an IDML package.
+/// Whether `bytes` are a document `file.open` reads: a MOGA Diseño package or an IDML package.
 /// The first [`DOCUMENT_SNIFF_BYTES`] of a file are enough for packages that start with their
 /// `mimetype` entry, as both formats write them.
 pub fn is_document(bytes: &[u8]) -> bool {
@@ -96,7 +96,7 @@ pub(super) fn to_bytes_with_preview(d: &Document, cache: &crate::Cache) -> Resul
 }
 
 /// The bytes a save to `path` writes: an IDML package (images embedded) for a `.idml` name, else
-/// DesignCraft's own format with its first-page picture (Preferences › File Handling › Save
+/// MOGA Diseño's own format with its first-page picture (Preferences › File Handling › Save
 /// documents as). An IDML save that would lose content IDML can't hold (editorial notes,
 /// endnotes, hyphenation exceptions, broken cell style links, the document's colour profiles, stored output
 /// settings, settings of inks without a swatch, removed words, Compose Using, embedded presets, the trap presets assigned to pages) is refused unless `allow_loss`: the
@@ -202,7 +202,7 @@ mod extension_tests {
         assert_eq!(with_document_extension("/a/Brochure"), "/a/Brochure.designcraft");
         assert_eq!(with_document_extension("/a/Brochure.idml"), "/a/Brochure.idml.designcraft");
         assert_eq!(with_document_extension("/a/v1.2 Brochure"), "/a/v1.2 Brochure.designcraft");
-        assert_eq!(with_document_extension("/a/Brochure.DesignCraft"), "/a/Brochure.DesignCraft");
+        assert_eq!(with_document_extension("/a/Brochure.MOGA Diseño"), "/a/Brochure.MOGA Diseño");
         assert_eq!(with_document_extension("/a/.."), "/a/..");
     }
 
@@ -247,7 +247,7 @@ mod extension_tests {
         std::fs::write(&notes, b"plain text").unwrap();
         assert!(!is_document(b"plain text"));
         let e = t.execute("file.open", &json!({"path": notes.to_string_lossy()})).unwrap_err();
-        assert!(e.to_string().contains("not a DesignCraft or IDML file"), "{e}");
+        assert!(e.to_string().contains("not a MOGA Diseño or IDML file"), "{e}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

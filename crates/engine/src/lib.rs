@@ -1,4 +1,4 @@
-//! The DesignCraft engine façade.
+//! The MOGA Diseño engine façade.
 //!
 //! Every user-visible action is a command with a stable id (`frame.create`, `text.insert`,
 //! `layout.pages.insert`…) and JSON parameters. The egui UI, the CLI, the control channel and MCP
@@ -686,7 +686,7 @@ pub struct Prefs {
     /// Preferences › Clipboard Handling › When Pasting from Other Applications: whether another
     /// application's formatted text, tables and HTML pasted at an insertion point keep their
     /// formatting or paste as the clipboard's plain text. Objects pasted on the page and
-    /// DesignCraft's own copies are unaffected.
+    /// MOGA Diseño's own copies are unaffected.
     #[serde(rename = "clipboardPaste")]
     pub paste_from_other_apps: PasteFrom,
     /// The rest of Preferences set with no document open (grids, guide colours, pasteboard,
@@ -817,7 +817,7 @@ impl Prefs {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SaveFormat {
-    /// DesignCraft's own `.designcraft` package.
+    /// MOGA Diseño's own `.designcraft` package.
     #[default]
     Designcraft,
     /// InDesign Markup (`.idml`), with the images embedded.
@@ -833,7 +833,7 @@ impl SaveFormat {
         }
     }
 
-    /// The format a file at `path` is written in: IDML for a `.idml` name, else DesignCraft's own.
+    /// The format a file at `path` is written in: IDML for a `.idml` name, else MOGA Diseño's own.
     pub fn of_path(path: &str) -> SaveFormat {
         let idml = std::path::Path::new(path).extension().is_some_and(|e| e.eq_ignore_ascii_case("idml"));
         if idml { SaveFormat::Idml } else { SaveFormat::Designcraft }

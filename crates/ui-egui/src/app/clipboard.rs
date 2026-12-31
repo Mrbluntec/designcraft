@@ -83,7 +83,7 @@ fn is_bare_address(text: &str) -> bool {
 impl DesignApp {
     /// Paste from the system clipboard. Paste, Paste in Place and Paste Into take objects,
     /// best first: the copy made in this process while the clipboard still
-    /// holds it, another DesignCraft's copy, another Craft app's (craft-objects). Each becomes the
+    /// holds it, another MOGA Diseño's copy, another Craft app's (craft-objects). Each becomes the
     /// session's clipboard for the command. Otherwise Paste reads the clipboard's text here when
     /// the paste keys didn't bring it (a menu); with no insertion point, SVG pastes as paths, text
     /// becomes a new text frame centered in the view, and an image (when there is no text, or the
@@ -160,7 +160,7 @@ impl DesignApp {
                 })
             })
         };
-        // Whether copies made elsewhere (another DesignCraft, another Craft app) are read too.
+        // Whether copies made elsewhere (another MOGA Diseño, another Craft app) are read too.
         let elsewhere = match id {
             "edit.paste" | "edit.pasteInPlace" => true,
             "edit.pasteInto" if !typing || into_target() => true,
@@ -177,7 +177,7 @@ impl DesignApp {
             None
         } else if caret_paste {
             // At a caret in a cell, tab-separated text fills the cells (the engine's rule), ahead of
-            // another Craft app's copy; another DesignCraft's copy is still read.
+            // another Craft app's copy; another MOGA Diseño's copy is still read.
             if cell_caret
                 && params.get("text").is_none()
                 && let Some(text) = self.services.clipboard_text.as_mut().and_then(|f| f()).filter(|t| !t.is_empty())
@@ -336,7 +336,7 @@ impl DesignApp {
     /// Paste found nothing on the clipboard it can paste: say so on the status line, and aloud,
     /// as the refusal happens away from the keyboard focus.
     pub(super) fn nothing_to_paste(&mut self) -> Result<Value, String> {
-        let e = crate::i18n::tr(&self.ui.language, "The clipboard holds nothing DesignCraft can paste.").to_string();
+        let e = crate::i18n::tr(&self.ui.language, "The clipboard holds nothing MOGA Diseño can paste.").to_string();
         self.status(e.clone());
         self.ui.status_announce = Some(e.clone());
         Err(e)
@@ -366,7 +366,7 @@ impl DesignApp {
     }
 
     /// The first of `flavours` on the clipboard that `take` makes something of, read within
-    /// `wait`: DesignCraft's own flavour (`take` gets `true`), else craft-objects. A flavour that
+    /// `wait`: MOGA Diseño's own flavour (`take` gets `true`), else craft-objects. A flavour that
     /// can't be read leaves the next one to try.
     fn read_objects<T>(
         &mut self,
@@ -389,7 +389,7 @@ impl DesignApp {
         }
     }
 
-    /// Objects another DesignCraft or another Craft app copied become the session's clipboard,
+    /// Objects another MOGA Diseño or another Craft app copied become the session's clipboard,
     /// read within `wait`. → what the paste loses, when one was read.
     fn take_objects_from_elsewhere(&mut self, wait: std::time::Duration) -> Option<Vec<String>> {
         let (snapshot, dropped) = self.read_objects(OBJECT_FLAVOURS, wait, |private, bytes| {
@@ -409,7 +409,7 @@ impl DesignApp {
     }
 
     /// What another process copied, read within `wait`, for a paste at the insertion point: the
-    /// objects another DesignCraft copied become the session's clipboard (they paste as anchored
+    /// objects another MOGA Diseño copied become the session's clipboard (they paste as anchored
     /// objects, as the objects copied here do), else another Craft app's formatted text becomes the
     /// session's text clipboard, unless `own_only` leaves it unread.
     fn take_objects_at_caret(&mut self, own_only: bool, wait: std::time::Duration) -> bool {
@@ -442,7 +442,7 @@ impl DesignApp {
 
     /// Put what `edit.copy` or `edit.cut` copied (`copied`, the command's result) on the system
     /// clipboard at once: copied text, or copied objects with their snapshot in the flavours made
-    /// without rendering (DesignCraft's own and the text). The rendered flavours (craft-objects,
+    /// without rendering (MOGA Diseño's own and the text). The rendered flavours (craft-objects,
     /// PDF, PNG) are made on a worker thread and written over that write when they arrive
     /// ([`Self::poll_copy`]), while the clipboard still holds it. A text copy of exactly one table
     /// is written again the same way with the table as objects.
@@ -689,7 +689,7 @@ mod tests {
         r["ids"].as_array().unwrap().iter().map(|id| id.as_u64().unwrap()).collect()
     }
 
-    /// Another DesignCraft process copied: the clipboard holds the flavours, and nothing marks the
+    /// Another MOGA Diseño process copied: the clipboard holds the flavours, and nothing marks the
     /// copy as this process's.
     fn as_if_from_another_process(app: &mut DesignApp, clip: &FakeClipboard) {
         clip.borrow_mut().own = None;
@@ -840,10 +840,10 @@ mod tests {
         assert_eq!(st.doc.story(target).unwrap().text, "target", "the text is untouched");
     }
 
-    /// The items in the clipboard's DesignCraft flavour.
+    /// The items in the clipboard's MOGA Diseño flavour.
     fn private_items(clip: &FakeClipboard) -> usize {
         let c = clip.borrow();
-        designcraft_engine::clipboard::decode_private(c.private.as_deref().expect("DesignCraft's own flavour")).unwrap().doc.spreads[0].items.len()
+        designcraft_engine::clipboard::decode_private(c.private.as_deref().expect("MOGA Diseño's own flavour")).unwrap().doc.spreads[0].items.len()
     }
 
     #[test]
@@ -899,7 +899,7 @@ mod tests {
         let story = app.session.active().unwrap().doc.story(target).unwrap();
         assert_eq!(story.objects.len(), 2, "the text frame and the image are anchored: {:?}", story.text);
         assert!(story.text.ends_with("target") && !story.text.contains("Copied words"), "{:?}", story.text);
-        assert_eq!(clip.borrow().object_reads, 1, "DesignCraft's own flavour");
+        assert_eq!(clip.borrow().object_reads, 1, "MOGA Diseño's own flavour");
     }
 
     #[test]
@@ -914,7 +914,7 @@ mod tests {
         let doc = &app.session.active().unwrap().doc;
         assert!(doc.stories.values().any(|st| st.text == "Plain words"), "the text pastes as a text frame");
         assert!(app.session.clipboard.is_none());
-        assert_eq!(clip.borrow().object_reads, 2, "DesignCraft's flavour, then craft-objects");
+        assert_eq!(clip.borrow().object_reads, 2, "MOGA Diseño's flavour, then craft-objects");
     }
 
     /// Regression: Paste in Place asks the profile question Paste asks, and its answer pastes the objects it asked
@@ -1030,7 +1030,7 @@ mod tests {
     #[test]
     fn paste_after_another_app_s_unreadable_copy_never_pastes_the_older_copy_made_here() {
         let (mut app, clip, _, _) = copied();
-        // Another app copied a shape DesignCraft can't read, with no text beside it.
+        // Another app copied a shape MOGA Diseño can't read, with no text beside it.
         crate::test_clipboard::copy_elsewhere(&clip, None, None);
         clip.borrow_mut().objects = Some(b"not a bundle".to_vec());
         let items = |app: &DesignApp| app.session.active().unwrap().doc.spreads[0].items.len();
@@ -1346,7 +1346,7 @@ mod tests {
         enum Holds {
             /// The copy's text, copied in another app.
             SameText,
-            /// Objects another DesignCraft copied (the control clipboard can't hold them).
+            /// Objects another MOGA Diseño copied (the control clipboard can't hold them).
             Objects,
             /// Text its owner copied here before the copy.
             OlderCopy,

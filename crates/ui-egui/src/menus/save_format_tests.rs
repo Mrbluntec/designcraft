@@ -14,7 +14,7 @@ fn choosing_idml_makes_save_suggest_and_write_idml() {
     // Preferences › File Handling: InDesign Markup.
     app.run("app.preferences", json!({})).unwrap();
     let d = app.ui.dialog.as_mut().unwrap();
-    assert_eq!(d.fields["saveFormat"], "designcraft", "DesignCraft's own format by default");
+    assert_eq!(d.fields["saveFormat"], "designcraft", "MOGA Diseño's own format by default");
     d.fields.insert("saveFormat".into(), json!("idml"));
     crate::dialogs::confirm(&mut app).unwrap();
     assert_eq!(app.session.prefs.save_format, designcraft_engine::SaveFormat::Idml);
@@ -35,7 +35,7 @@ fn choosing_idml_makes_save_suggest_and_write_idml() {
     let path = dir.path().join("Brochure.idml");
     assert!(designcraft_idml::is_idml(&std::fs::read(&path).unwrap()));
     assert_eq!(app.session.active().unwrap().path.as_deref(), Some(path.to_str().unwrap()));
-    // Back to DesignCraft's format: Save As suggests .designcraft again.
+    // Back to MOGA Diseño's format: Save As suggests .designcraft again.
     app.run("app.preferences", json!({})).unwrap();
     let d = app.ui.dialog.as_mut().unwrap();
     assert_eq!(d.fields["saveFormat"], "idml", "the dialog shows the current choice");
@@ -167,7 +167,7 @@ fn a_deferred_idml_save_rejects_a_closed_original_document() {
 }
 
 /// CodeRabbit on #1105: a save as IDML that would lose editorial notes asks first. Cancel saves
-/// nothing; Save Anyway writes the IDML; Save as DesignCraft… asks where and writes DesignCraft's
+/// nothing; Save Anyway writes the IDML; Save as MOGA Diseño… asks where and writes MOGA Diseño's
 /// format instead, which keeps the notes.
 #[test]
 fn an_idml_save_that_would_lose_notes_asks_first() {
@@ -196,7 +196,7 @@ fn an_idml_save_that_would_lose_notes_asks_first() {
     assert!(!app.session.active().unwrap().is_dirty());
     assert_eq!(app.session.active().unwrap().path.as_deref(), Some(idml.to_str().unwrap()));
 
-    // ⌘S to its own IDML file asks again; Save as DesignCraft… saves as DesignCraft instead.
+    // ⌘S to its own IDML file asks again; Save as MOGA Diseño… saves as MOGA Diseño instead.
     app.run("note.new", json!({"text": "And this"})).unwrap();
     let before = std::fs::read(&idml).unwrap();
     let native = dir.path().join("Notes.designcraft");
@@ -220,7 +220,7 @@ fn an_idml_save_that_would_lose_notes_asks_first() {
     assert!(!copy.exists());
 }
 
-/// In a browser, the download asks the same question; Save as DesignCraft… downloads DesignCraft's
+/// In a browser, the download asks the same question; Save as MOGA Diseño… downloads MOGA Diseño's
 /// format.
 #[test]
 fn a_download_that_would_lose_notes_asks_first() {
@@ -261,7 +261,7 @@ fn dont_ask_again_holds_for_the_document_in_this_session() {
     crate::dialogs::confirm(&mut app).unwrap();
     app.run("note.new", json!({"text": "Two"})).unwrap();
     app.run("app.save", json!({})).unwrap();
-    // Ticked, but Save as DesignCraft… chosen: it doesn't count.
+    // Ticked, but Save as MOGA Diseño… chosen: it doesn't count.
     let d = app.ui.dialog.as_mut().expect("asked again");
     d.fields.insert("dontAskAgain".into(), json!(true));
     d.fields.insert("asDesigncraft".into(), json!(true));

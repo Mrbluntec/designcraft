@@ -1,7 +1,7 @@
 # MCP server
 
 `designcraft-cli mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server that lets Claude and
-other agents drive DesignCraft: create documents, lay out frames and text, apply styles, place images, and look at
+other agents drive MOGA Diseño: create documents, lay out frames and text, apply styles, place images, and look at
 the result as PNG images. It speaks newline-delimited JSON-RPC 2.0 on stdin/stdout (protocol `2025-06-18`, also
 `2025-03-26` and `2024-11-05`); logs go to stderr. The implementation is the `designcraft-mcp` crate.
 
@@ -9,25 +9,25 @@ the result as PNG images. It speaks newline-delimited JSON-RPC 2.0 on stdin/stdo
 
 Install the CLI, then register it with your agent tool as a stdio MCP server. The MCP client starts the server
 itself; don't run `designcraft-cli mcp` in a terminal, where it would only wait for input. There are two setups:
-the agent works in the DesignCraft window you have open, or in a session of its own without a window.
+the agent works in the MOGA Diseño window you have open, or in a session of its own without a window.
 
 ```sh
 cargo install --path apps/designcraft-cli --locked     # copies designcraft-cli into ~/.cargo/bin
 ```
 
-### In the open DesignCraft window
+### In the open MOGA Diseño window
 
-1. In DesignCraft, open *Preferences › AI Agents* and turn on **Let AI agents use this window** (it is off until you turn
+1. In MOGA Diseño, open *Preferences › AI Agents* and turn on **Let AI agents use this window** (it is off until you turn
    it on). With the suite's AI-MCP flag on, that page doesn't show the setting: the ArtCraft Launcher's
-   *Settings › AI agents* switch lets agents in instead, so turn it on there for DesignCraft. The window then listens on loopback behind a token only you can read, and publishes where in its
+   *Settings › AI agents* switch lets agents in instead, so turn it on there for MOGA Diseño. The window then listens on loopback behind a token only you can read, and publishes where in its
    settings folder (`agent-connection.json`, with the token in `agent-control.token` beside it). Turning it off,
    or closing the window, stops it and removes the file. **Allow Agent Control** on the same page (on by default) must stay on; off keeps agents out. **Control Port** picks the port (0: any free port).
 2. Register `designcraft-cli mcp` by the absolute path of the installed binary, with `--automation-read-root` and
    `--automation-write-root` set to a folder that holds the window's agent folders (by default
-   `Documents/ArtCraft/Agents/DesignCraft`, or a folder above it):
+   `Documents/ArtCraft/Agents/MOGA Diseño`, or a folder above it):
 
 ```sh
-claude mcp add designcraft -- /absolute/install/root/bin/designcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/DesignCraft --automation-write-root ~/Documents/ArtCraft/Agents/DesignCraft
+claude mcp add designcraft -- /absolute/install/root/bin/designcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/MOGA Diseño --automation-write-root ~/Documents/ArtCraft/Agents/MOGA Diseño
 ```
 
 ```json
@@ -36,8 +36,8 @@ claude mcp add designcraft -- /absolute/install/root/bin/designcraft-cli mcp --a
     "designcraft": {
       "command": "/absolute/install/root/bin/designcraft-cli",
       "args": ["mcp",
-               "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/DesignCraft",
-               "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/DesignCraft"]
+               "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/MOGA Diseño",
+               "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/MOGA Diseño"]
     }
   }
 }
@@ -51,15 +51,15 @@ and says so on stderr.
 Before every tool call the server reads `agent-connection.json` and works in the open window, so what the agent
 does shows up live; it signs in with a challenge handshake, so the token never crosses the wire, and a file a
 crashed window left behind is ignored. Agents in the window open and save files only inside the agent folders,
-by default `Documents/ArtCraft/Agents/DesignCraft` (the `agent_folders` tool says which), and can't change the agent settings
-themselves. With DesignCraft closed, the server does what *When DesignCraft Is Closed* in *Preferences › AI Agents*
-says (shown with the AI-MCP flag; by default it starts DesignCraft, when the app is installed beside the CLI, and waits
+by default `Documents/ArtCraft/Agents/MOGA Diseño` (the `agent_folders` tool says which), and can't change the agent settings
+themselves. With MOGA Diseño closed, the server does what *When MOGA Diseño Is Closed* in *Preferences › AI Agents*
+says (shown with the AI-MCP flag; by default it starts MOGA Diseño, when the app is installed beside the CLI, and waits
 for it): start it, work headless in those folders, or answer with an error. `--when-closed launch|headless|error`
 overrides that choice for one run; a headless session works inside the roots. While agents may not use the window (Let AI agents use this window off, or
 **Allow Agent Control** off), `designcraft-cli mcp` works headless inside the roots. Once a session works
 headless it stays headless, so documents don't move under the agent: turning the setting on or opening the window
 later doesn't move it, so restart the MCP server (reconnect it in your client) to work in the window. A window started with `designcraft --control PORT` keeps
-that channel for the whole run instead and takes no agents this way, and a DesignCraft Nightly window doesn't take agents.
+that channel for the whole run instead and takes no agents this way, and a MOGA Diseño Nightly window doesn't take agents.
 
 Without both roots, `designcraft-cli mcp` refuses to start and asks for both flags, whatever *Preferences › AI Agents*
 or the ArtCraft Launcher's switch says. If agents are shut out during a session, its calls answer with an error
@@ -159,15 +159,15 @@ The release packages ship `designcraft-cli` alongside the desktop app, so no bui
 
 | Install | CLI |
 |---|---|
-| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\DesignCraft\designcraft-cli.exe` by default (`C:\Program Files\ArtCraft\DesignCraft\designcraft-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
+| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\MOGA Diseño\designcraft-cli.exe` by default (`C:\Program Files\ArtCraft\MOGA Diseño\designcraft-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
 | Linux (deb, rpm) | `/usr/bin/designcraft-cli` |
-| macOS (DMG) | `/Applications/DesignCraft.app/Contents/MacOS/designcraft-cli` after installing the app; the separate CLI ZIP is also available |
+| macOS (DMG) | `/Applications/MOGA Diseño.app/Contents/MacOS/designcraft-cli` after installing the app; the separate CLI ZIP is also available |
 
 ```sh
 # Windows (PowerShell), default install folder
-claude mcp add designcraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\DesignCraft\designcraft-cli.exe" mcp --headless --automation-read-root DIR --automation-write-root DIR
+claude mcp add designcraft -- "$env:LOCALAPPDATA\Programs\ArtCraft\MOGA Diseño\designcraft-cli.exe" mcp --headless --automation-read-root DIR --automation-write-root DIR
 # macOS, app installed in Applications
-claude mcp add designcraft -- "/Applications/DesignCraft.app/Contents/MacOS/designcraft-cli" mcp --headless --automation-read-root DIR --automation-write-root DIR
+claude mcp add designcraft -- "/Applications/MOGA Diseño.app/Contents/MacOS/designcraft-cli" mcp --headless --automation-read-root DIR --automation-write-root DIR
 # Linux, or the separate CLI unzipped onto PATH
 claude mcp add designcraft -- designcraft-cli mcp --headless --automation-read-root DIR --automation-write-root DIR
 ```
@@ -175,8 +175,8 @@ claude mcp add designcraft -- designcraft-cli mcp --headless --automation-read-r
 The bundled macOS CLI can also run headless jobs directly, without an MCP client or a window:
 
 ```sh
-"/Applications/DesignCraft.app/Contents/MacOS/designcraft-cli" --version
-"/Applications/DesignCraft.app/Contents/MacOS/designcraft-cli" commands frame.create
+"/Applications/MOGA Diseño.app/Contents/MacOS/designcraft-cli" --version
+"/Applications/MOGA Diseño.app/Contents/MacOS/designcraft-cli" commands frame.create
 ```
 
 If the app lives elsewhere, use its actual path. Updating the app updates its bundled CLI; moving
@@ -203,7 +203,7 @@ config works across the suite) keep the agent to the folders you give it:
   `file.openIdml`, `place_image` and `file.place` / `place.load` / `media.options` with a `path`,
   `links.relink`, `links.relinkFolder`, `links.findMissing` with `dirs` (and every file its search reads), `color.loadProfile`, `swatch.load`, `library.open`,
   `book.open`, `book.replace`, `data.source.select`, `data.merge` and `file.importXml` / `xml.loadDtd` with a `path`,
-  and `file.recovery.list` / `file.recovery.open` with a `dir`. A DesignCraft document names more
+  and `file.recovery.list` / `file.recovery.open` with a `dir`. A MOGA Diseño document names more
   files than the agent does: linked images, data sources, book chapters, the `Document Fonts` folder
   beside a document, an IDML package's linked images and the files an image cell of a merge names.
   Those are read through the same checks, so a path in a document that leads outside the read roots
@@ -259,7 +259,7 @@ config works across the suite) keep the agent to the folders you give it:
   one folder per use (`--flag <dir>` or `--flag=<dir>`) and may be used again for more.
 
 With the flags a headless session works inside exactly the roots it
-was given, and the open window is used only while its agent folders lie inside them ([In the open DesignCraft
+was given, and the open window is used only while its agent folders lie inside them ([In the open MOGA Diseño
 window](#in-the-open-designcraft-window)); the window keeps its agents to those folders. A window started with `designcraft --control` is not confined. `--sample` is the operator's own
 choice, is opened before the roots apply, and makes the session headless.
 
@@ -409,7 +409,7 @@ Use `execute` with `object.fit` to fit a selected graphic frame (or pass `ids`):
 | `type_text` | Type at the text insertion point (or into the focused dialog field in the app) |
 | `ime` | Input method events at the Type tool's caret: `preedit` (marked text in place, `active` = converting clause in characters), `commit` (typed as one step) |
 | `click` / `drag` | Real pointer input at screen points (connected only) |
-| `menu_list`, `ui_inspect`, `ui_set` | Menu tree, UI state, change UI state (connected only). `ui_set` sets the interface theme with `theme`, `appearanceMode`, `contrast`, `motion` (`scope: "suite"` or `"app"`; without it, theme and mode go to DesignCraft's own choice while it has one, else to the suite; see the control protocol's Interface theme), `ui_inspect` → `appearance` reports it. `ui_inspect` also reports whether the view shows hidden spreads (`showHiddenSpreads`). Through `execute`, `view.showHiddenSpreads {show?}` shows or hides them, and `view.goToPage {page, reveal}` goes to a page on one: `reveal` is `"show"` or `"unhide"`, and without it the page is refused |
+| `menu_list`, `ui_inspect`, `ui_set` | Menu tree, UI state, change UI state (connected only). `ui_set` sets the interface theme with `theme`, `appearanceMode`, `contrast`, `motion` (`scope: "suite"` or `"app"`; without it, theme and mode go to MOGA Diseño's own choice while it has one, else to the suite; see the control protocol's Interface theme), `ui_inspect` → `appearance` reports it. `ui_inspect` also reports whether the view shows hidden spreads (`showHiddenSpreads`). Through `execute`, `view.showHiddenSpreads {show?}` shows or hides them, and `view.goToPage {page, reveal}` goes to a page on one: `reveal` is `"show"` or `"unhide"`, and without it the page is refused |
 | `dialog_set` / `dialog_confirm` / `dialog_cancel` | Fill in and close the open dialog (connected only) |
 
 Tool failures come back as results with `isError: true` and a message the model can act on; protocol errors use
@@ -430,7 +430,7 @@ synchronously, so there is no progress or cancellation to report.
 
 At a text insertion point, `edit.pasteInPlace` accepts a nonempty `text` string. Omit `text` to use the
 session's clipboard in MCP. Pass `plainText: true` to insert supplied text using the destination formatting.
-The desktop app's Paste in Place menu item and shortcut keep the formatting of a DesignCraft copy
+The desktop app's Paste in Place menu item and shortcut keep the formatting of a MOGA Diseño copy
 still on the system clipboard.
 
 ## Example
@@ -465,4 +465,4 @@ key        {"key": "Escape"}
 
 ## Community links
 
-`app.links` returns the ArtCraft Discord (https://discord.gg/artcraft), the website (https://getartcraft.com), DesignCraft's app page (https://getartcraft.com/apps/designcraft), its GitHub repository (https://github.com/storytold/designcraft) and the issue tracker. In the running app, the UI commands `help.discord`, `help.appPage`, `help.github`, `help.issues`, `help.website`, `help.app {app}` open them in the browser and `help.about {tab?}` shows the About window (tabs `about`, `contributors`, `models`). The server's `serverInfo.websiteUrl` is the app page.
+`app.links` returns the ArtCraft Discord (https://discord.gg/artcraft), the website (https://getartcraft.com), MOGA Diseño's app page (https://getartcraft.com/apps/designcraft), its GitHub repository (https://github.com/storytold/designcraft) and the issue tracker. In the running app, the UI commands `help.discord`, `help.appPage`, `help.github`, `help.issues`, `help.website`, `help.app {app}` open them in the browser and `help.about {tab?}` shows the About window (tabs `about`, `contributors`, `models`). The server's `serverInfo.websiteUrl` is the app page.

@@ -1,4 +1,4 @@
-//! DesignCraft desktop app.
+//! MOGA Diseño desktop app.
 //!
 //! Usage: `designcraft [--control <port>] [--sample] [files…]`
 //!
@@ -189,7 +189,7 @@ fn prefs_path() -> Option<std::path::PathBuf> {
 static KEEP_UI_PREFS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Copy an unreadable (or partly unreadable) `ui.json` beside it, as `ui.unreadable.json` or the
-/// first free `ui.unreadable-N.json`, before the next save replaces it. A newer DesignCraft may
+/// first free `ui.unreadable-N.json`, before the next save replaces it. A newer MOGA Diseño may
 /// have written it.
 fn keep_unreadable_prefs(path: &std::path::Path, bytes: &[u8]) {
     use std::io::Write as _;
@@ -323,9 +323,9 @@ fn agents(ctx: &egui::Context, control_port: Option<u16>) -> designcraft_ui_egui
     let save_dir = dir.clone();
     let save: designcraft_ui_egui::agents::SaveFn = Box::new(move |settings, consent| match &save_dir {
         Some(dir) => cli::write_settings(dir, settings, consent).map_err(|e| format!("couldn't save the agent settings: {e}")),
-        None => Err("DesignCraft has no settings folder (no home folder), so the agent settings can't be saved".into()),
+        None => Err("MOGA Diseño has no settings folder (no home folder), so the agent settings can't be saved".into()),
     });
-    let app = format!("DesignCraft {}", env!("CARGO_PKG_VERSION"));
+    let app = format!("MOGA Diseño {}", env!("CARGO_PKG_VERSION"));
     let agents = designcraft_ui_egui::agents::Agents::new(dir, app, switch, settings, save, Box::new(agent_scope)).with_consent(consent);
     match control_port {
         Some(port) => agents.launched_with_control(port),
@@ -383,7 +383,7 @@ fn app_icon() -> Option<egui::IconData> {
     let png: &[u8] = if designcraft_ui_egui::channel::is_nightly() {
         include_bytes!("../../../assets/app-icon/designcraft-nightly.png")
     } else {
-        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.designcraft.png")
+        include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ec.moga.diseno.png")
     };
     eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
 }
@@ -430,11 +430,11 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 /// A Nightly launch that is refused before the window: say why where the user looks.
 #[allow(clippy::disallowed_types, reason = "native refusal before any window exists")]
 fn report_launch_profile_error(error: &str) {
-    eprintln!("DesignCraft launch profile: {error}");
+    eprintln!("MOGA Diseño launch profile: {error}");
     if refusal_dialog(build_flavor::COMPILED, desktop_session(), cfg!(target_os = "macos")) {
         // Before any window exists, so this is not the in-frame dialog clippy.toml forbids.
         let _ = rfd::MessageDialog::new()
-            .set_title("DesignCraft Nightly")
+            .set_title("MOGA Diseño Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)
@@ -599,7 +599,7 @@ fn main() -> std::process::ExitCode {
             .with_fullsize_content_view(true)
             .with_titlebar_shown(false)
             .with_title_shown(false),
-        // DesignCraft's own FontDb supplies script-specific system fallbacks; egui's system-font
+        // MOGA Diseño's own FontDb supplies script-specific system fallbacks; egui's system-font
         // provider would put its discovery ahead of that order and change line metrics.
         system_font_fallback: false,
         ..Default::default()
@@ -711,7 +711,7 @@ fn main() -> std::process::ExitCode {
                         // A processor chosen by `WGPU_POWER_PREF` can be the one that can't show the window.
                         let hint = if chosen_gpu { " (without WGPU_POWER_PREF it uses the one that drives your display)" } else { "" };
                         restarted = Some(format!(
-                            "The graphics processor tried first couldn't show the window, so DesignCraft started again on {} ({:?}, {:?}){hint}.",
+                            "The graphics processor tried first couldn't show the window, so MOGA Diseño started again on {} ({:?}, {:?}){hint}.",
                             info.name.trim(),
                             info.backend,
                             info.device_type
@@ -768,9 +768,9 @@ fn main() -> std::process::ExitCode {
                 // Last, so the interruption is the line the user reads. Showing it is also what
                 // lets this session clear the record instead of passing it on.
                 if unclean_notice_shown {
-                    app.status("DesignCraft Nightly did not close cleanly last time. Recovered documents are listed below.");
+                    app.status("MOGA Diseño Nightly did not close cleanly last time. Recovered documents are listed below.");
                 } else if session_unavailable && nightly {
-                    log::warn!("another DesignCraft Nightly holds this profile's session record");
+                    log::warn!("another MOGA Diseño Nightly holds this profile's session record");
                 }
                 // The custom title bar's undecorated window must stay borderless, or its caption
                 // and border offset the content and the pointer on some Windows systems (#1295).
@@ -826,7 +826,7 @@ fn main() -> std::process::ExitCode {
     match gpu::finish(run, &startup) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
-            log::error!("DesignCraft stopped: {e}");
+            log::error!("MOGA Diseño stopped: {e}");
             std::process::ExitCode::FAILURE
         }
     }

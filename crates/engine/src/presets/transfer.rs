@@ -167,7 +167,7 @@ fn entry<T: PresetKind>(e: &PresetEntry) -> std::result::Result<(String, T), Str
 /// `current(name)` is the target's preset of that name: `None` when there is none, `Some(None)`
 /// when it can't be read as the kind. `reserved(name)`: the target refuses the name (a built-in's,
 /// one in square brackets). An entry meeting a reserved name always takes another name. A preset that
-/// can't be read may come from a newer DesignCraft and is never replaced: an entry meeting it is
+/// can't be read may come from a newer MOGA Diseño and is never replaced: an entry meeting it is
 /// skipped by [`OnConflict::Skip`] and takes another name otherwise. Two entries with one name: the
 /// second meets the first as a conflict.
 fn plan<T: PresetKind>(
@@ -321,12 +321,12 @@ fn import_into_document<T: PresetKind>(
 // ---------- embedding ----------
 
 /// The active document's entry `name`, which a write of that name replaces, with its settings. One
-/// this build can't read is refused: it may come from a newer DesignCraft and is never replaced.
+/// this build can't read is refused: it may come from a newer MOGA Diseño and is never replaced.
 pub(crate) fn replaceable<'a, T: PresetKind>(s: &'a Session, cmd: &str, name: &str) -> Result<Option<(&'a PresetEntry, T)>> {
     let Some(e) = doc_entries(s, T::ID).iter().find(|e| same_name(&e.name, name)) else { return Ok(None) };
     match decode::<T>(&e.settings) {
         Some(held) => Ok(Some((e, held))),
-        None => Err(bad(cmd, format!("the document's preset `{}` can't be read; it may come from a newer DesignCraft", e.name))),
+        None => Err(bad(cmd, format!("the document's preset `{}` can't be read; it may come from a newer MOGA Diseño", e.name))),
     }
 }
 

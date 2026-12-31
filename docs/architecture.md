@@ -1,8 +1,8 @@
-# DesignCraft architecture
+# MOGA Diseño architecture
 
 > **Last reviewed:** 2026-10-10 · **Last updated:** 2026-11-15 · **Change:** minor (pull-request and main-branch quality gate; recovery writes on a background thread, streamed to disk; Pages-panel thumbnails off the interface thread) · **Target:** Adobe InDesign 2026
 
-How DesignCraft is built today. The design notes behind it are in `plan/architecture.md`
+How MOGA Diseño is built today. The design notes behind it are in `plan/architecture.md`
 (local, gitignored); this file describes what the code on `main` does. Agents: AGENTS.md has the
 rules (never crash, everything is a command, layering, clean-room).
 
@@ -128,4 +128,4 @@ the shared workflow on every pull request and push to `main`. The gate can also 
 | 2026-10-12 | minor | Documented orderly native exit recovery and the remaining cancelable Dock Quit gap |
 | 2026-10-10 | major | Created from the code on main (92649ff) and `plan/architecture.md` |
 
-PDF parsing and placed-page rasterization use the pinned `craft-pdf` reader. DesignCraft retains document, placement, layer and export policy; dependency checks and bounds are described in [pdf-backend.md](pdf-backend.md).
+PDF parsing and placed-page rasterization use the pinned `craft-pdf` reader. MOGA Diseño retains document, placement, layer and export policy; dependency checks and bounds are described in [pdf-backend.md](pdf-backend.md).

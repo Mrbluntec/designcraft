@@ -78,7 +78,7 @@ mod framework {
     use std::cell::RefCell;
 
     /// 128 px stable full-bleed rounded tile (`#7bb51c` field), averaged down to `ICON_TEXTURE_SIDE` when decoded.
-    const STABLE_ICON_PNG: &[u8] = include_bytes!("../../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.designcraft.png");
+    const STABLE_ICON_PNG: &[u8] = include_bytes!("../../../../assets/app-icon/hicolor/128x128/apps/ec.moga.diseno.png");
     /// 256 px nightly full-bleed rounded tile (`#26400f` field), matching the window and taskbar icon, averaged down
     /// to `ICON_TEXTURE_SIDE` when decoded.
     const NIGHTLY_ICON_PNG: &[u8] = include_bytes!("../../../../assets/app-icon/designcraft-nightly.png");
@@ -410,8 +410,8 @@ mod framework {
         let lang = app.ui.language.clone();
         let tr = |s: &str| crate::i18n::tr(&lang, s).to_string();
         let title = match app.session.active() {
-            Some(d) => (format!("DesignCraft — {}", crate::rtl::isolate(&d.title())), d.is_dirty()),
-            None => ("DesignCraft".to_string(), false),
+            Some(d) => (format!("MOGA Diseño — {}", crate::rtl::isolate(&d.title())), d.is_dirty()),
+            None => ("MOGA Diseño".to_string(), false),
         };
         let title = if title.1 { Title::unsaved(title.0) } else { Title::new(title.0) };
         let native_menu = app.native_menu;

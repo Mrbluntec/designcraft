@@ -1,4 +1,4 @@
-//! DesignCraft renderer: spreads → premultiplied RGBA pixels with `vello_cpu`.
+//! MOGA Diseño renderer: spreads → premultiplied RGBA pixels with `vello_cpu`.
 //!
 //! The renderer draws *document content only* (paper, page items, parent items, composed text,
 //! placed images). Non-printing chrome — guides, frame edges, ports, selection — is drawn by the

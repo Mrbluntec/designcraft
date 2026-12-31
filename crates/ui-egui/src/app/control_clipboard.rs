@@ -14,7 +14,7 @@ use crate::services::Services;
 #[derive(Default)]
 struct ControlClip {
     text: Option<String>,
-    /// DesignCraft's own flavour of an object copy.
+    /// MOGA Diseño's own flavour of an object copy.
     private: Option<Vec<u8>>,
     /// What marks the last copy as made here, while nothing replaced it.
     own: Option<OwnCopy>,

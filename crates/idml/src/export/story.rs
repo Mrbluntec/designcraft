@@ -42,7 +42,7 @@ impl<'a> Ex<'a> {
         let restart = names::NOTE_RESTART.iter().find(|r| r.0 == o.restart).map_or("DontRestart", |r| r.1);
         let affix = names::NOTE_AFFIX.iter().find(|r| r.0 == o.affix_in).map_or("NoPrefixSuffix", |r| r.1);
         // Custom marks: InDesign's nearest style is Symbols; the marks themselves go in a document
-        // label (`FOOTNOTE_MARKS_LABEL`) for DesignCraft to read back.
+        // label (`FOOTNOTE_MARKS_LABEL`) for MOGA Diseño to read back.
         let style = if o.custom().is_some() { designcraft_doc::NumberStyle::Symbols } else { o.style };
         let values = craft_idml::model::FootnotePreferences {
             start_at: Some(f64::from(o.start_at)),

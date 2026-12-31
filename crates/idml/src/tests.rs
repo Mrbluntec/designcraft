@@ -447,7 +447,7 @@ fn absent_text_attributes_take_indesign_defaults() {
             assert_eq!(field(&r), *want, "{attr} written on the {}", if root.is_empty() { "style" } else { "root" });
         }
     }
-    // Product difference: InDesign's default face isn't available, so unset fonts are DesignCraft's.
+    // Product difference: InDesign's default face isn't available, so unset fonts are MOGA Diseño's.
     assert_eq!(omitted.1.font_family, designcraft_doc::CharProps::default().font_family);
 }
 
@@ -3216,7 +3216,7 @@ fn nested_styles_through_an_em_or_en_space_keep_their_delimiter() {
         )
     };
     let list = |delims: &[&str]| format!(r#"<AllNestedStyles type="list">{}</AllNestedStyles>"#, delims.iter().map(|d| entry(d)).collect::<String>());
-    // The singular is InDesign's; the plural is what DesignCraft wrote before.
+    // The singular is InDesign's; the plural is what MOGA Diseño wrote before.
     let styles = format!(
         r#"<ParagraphStyle Self="ParagraphStyle/Folio" Name="Folio"><Properties>{}</Properties></ParagraphStyle>
     <ParagraphStyle Self="ParagraphStyle/Older" Name="Older"><Properties>{}</Properties></ParagraphStyle>"#,
@@ -4591,7 +4591,7 @@ fn round_trips_the_zero_point_and_ruler_origin() {
     assert_eq!(fixture("NaN 4").settings.zero_point, [0.0, 0.0]);
 }
 
-/// Q is `Q` in IDML, as InDesign writes it (`U` is another unit). Units DesignCraft lacks are
+/// Q is `Q` in IDML, as InDesign writes it (`U` is another unit). Units MOGA Diseño lacks are
 /// read as points, and the import report says so.
 #[test]
 fn ruler_units_in_q_and_ha_round_trip_and_unknown_units_are_reported() {
@@ -5179,8 +5179,8 @@ fn drop_shadow_without_blend_mode_keeps_normal_for_legacy_exports_and_multiply_f
     use designcraft_doc::{DropShadow, Effects, Item, ItemId, ObjectStyle};
     use std::io::Read;
 
-    // 1. Legacy DesignCraft export: real export_idml package with DropShadowSetting/@BlendMode
-    // stripped (as earlier DesignCraft versions wrote it, with DesignCraft's metadata.xml lacking
+    // 1. Legacy MOGA Diseño export: real export_idml package with DropShadowSetting/@BlendMode
+    // stripped (as earlier MOGA Diseño versions wrote it, with MOGA Diseño's metadata.xml lacking
     // xmp:CreatorTool). Reopening must keep Normal so existing documents do not change appearance.
     let mut doc = Document::new(&NewDocument::default());
     let lid = doc.default_layer();
@@ -5205,9 +5205,9 @@ fn drop_shadow_without_blend_mode_keeps_normal_for_legacy_exports_and_multiply_f
     }
     let refs: Vec<(&str, &str)> = stripped_parts.iter().map(|(n, c)| (n.as_str(), c.as_str())).collect();
     let legacy = import_idml(&zip_files(&refs)).unwrap();
-    assert_eq!(legacy.spreads[0].items[0].effects.drop_shadow.mode, BlendMode::Normal, "legacy DesignCraft item drop shadow stays Normal");
+    assert_eq!(legacy.spreads[0].items[0].effects.drop_shadow.mode, BlendMode::Normal, "legacy MOGA Diseño item drop shadow stays Normal");
     let legacy_style = legacy.styles.object.iter().find(|s| s.name == "LegacyShadow").unwrap().effects.as_ref().unwrap();
-    assert_eq!(legacy_style.drop_shadow.mode, BlendMode::Normal, "legacy DesignCraft style drop shadow stays Normal");
+    assert_eq!(legacy_style.drop_shadow.mode, BlendMode::Normal, "legacy MOGA Diseño style drop shadow stays Normal");
     // Re-saving makes Normal explicit and keeps it on reopen.
     let legacy_reopened = import_idml(&export_idml(&legacy)).unwrap();
     assert_eq!(legacy_reopened.spreads[0].items[0].effects.drop_shadow.mode, BlendMode::Normal);
@@ -6019,7 +6019,7 @@ fn type_on_a_path_alignment_names() {
     ] {
         assert_eq!(crate::names::path_align_out(align), name);
         assert_eq!(crate::names::path_align_in(name), Some(align));
-        // Older DesignCraft exports.
+        // Older MOGA Diseño exports.
         assert_eq!(crate::names::path_align_in(&name.replace("TextAlignment", "Alignment")), Some(align));
     }
     let designmap = r#"<?xml version="1.0" encoding="UTF-8"?>

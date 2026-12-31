@@ -291,7 +291,7 @@ fn edges_meet(a0: Point, a1: Point, b0: Point, b1: Point) -> bool {
 
 /// Wind each subpath of a boolean result so the path fills by the non-zero rule as the result's
 /// regions are: an outline inside an even number of others runs clockwise, inside an odd number
-/// (a hole) anticlockwise. flo_curves returns holes wound either way, and DesignCraft fills
+/// (a hole) anticlockwise. flo_curves returns holes wound either way, and MOGA Diseño fills
 /// non-zero. The outlines of a result never cross, so one point tells whether an outline lies
 /// inside another.
 fn orient_for_nonzero(path: &mut PathData) {

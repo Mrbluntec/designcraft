@@ -606,7 +606,7 @@ fn load_user<T: PresetKind>(s: &Session, name: &str) -> Option<T> {
 }
 
 /// User preset `name` read from the place now, not from the cache, and checked: `None` when it can't be read or fails
-/// the check. Such a preset may come from a newer DesignCraft and is never replaced.
+/// the check. Such a preset may come from a newer MOGA Diseño and is never replaced.
 fn load_live<T: PresetKind>(folder: &PresetFolder<T>, name: &str) -> Option<T> {
     let mut v = folder.load(name).ok()?;
     v.check().ok()?;
@@ -687,7 +687,7 @@ pub fn locate_among<T: PresetKind>(saved: &[(String, T)], entries: &[PresetEntry
 
 /// Saves `value` as user preset `name`, checked, replacing a user preset of that name (ignoring
 /// case) unless `replace` is false. A user preset of that name that can't be read or fails the
-/// kind's check is never replaced: it may come from a newer DesignCraft. Returns the name as
+/// kind's check is never replaced: it may come from a newer MOGA Diseño. Returns the name as
 /// stored. The error is a message for the caller to prefix with its command id.
 pub fn save<T: PresetKind>(s: &mut Session, name: &str, mut value: T, replace: bool) -> std::result::Result<String, String> {
     let name = user_name::<T>(name)?;
@@ -696,7 +696,7 @@ pub fn save<T: PresetKind>(s: &mut Session, name: &str, mut value: T, replace: b
     let folder = folder::<T>(s);
     let exists = user_exists(&folder, &name);
     if exists && load_live(&folder, &name).is_none() {
-        return Err(format!("a preset named `{name}` exists but can't be read; it may come from a newer DesignCraft"));
+        return Err(format!("a preset named `{name}` exists but can't be read; it may come from a newer MOGA Diseño"));
     }
     if exists && !replace {
         return Err(format!("a preset named `{name}` exists"));
@@ -965,7 +965,7 @@ fn rename_user<T: PresetKind>(s: &mut Session, cmd: &str, name: &str, new_name: 
     let from = stored_name::<T>(s, name);
     // craft-settings moves the file before it checks it, so a hidden preset is refused here and stays in place.
     if load_live(&folder, &from).is_none() {
-        return Err(bad(cmd, format!("the preset `{from}` can't be read; it may come from a newer DesignCraft")));
+        return Err(bad(cmd, format!("the preset `{from}` can't be read; it may come from a newer MOGA Diseño")));
     }
     let renamed = folder.rename(&from, &to);
     // craft-settings moves the file before it rewrites it, so a failed rename may have moved it.

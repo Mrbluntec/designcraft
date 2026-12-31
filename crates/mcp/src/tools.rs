@@ -96,7 +96,7 @@ fn tool(name: &str, title: &str, desc: &str, schema: Value, read_only: bool) -> 
 }
 
 const APP_ONLY: &str =
-    " Needs the open DesignCraft window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).";
+    " Needs the open MOGA Diseño window (plain `designcraft-cli mcp` while the ArtCraft Launcher's AI agents switch lets agents in).";
 
 /// All tools, in `tools/list` order.
 pub fn tool_definitions() -> Vec<Value> {
@@ -107,7 +107,7 @@ pub fn tool_definitions() -> Vec<Value> {
         tool(
             "list_commands",
             "List commands",
-            "List DesignCraft commands: id, label, menu path, shortcut, parameter description and whether it can run right now. \
+            "List MOGA Diseño commands: id, label, menu path, shortcut, parameter description and whether it can run right now. \
              Every user-visible action is a command (frame.create, text.insert, type.char, style.paragraph.apply, layout.pages.insert, \
              object.fill, transform.move, edit.undo…); run them with execute or batch.",
             obj(
@@ -122,7 +122,7 @@ pub fn tool_definitions() -> Vec<Value> {
         tool(
             "execute",
             "Execute command",
-            "Run any DesignCraft command by id with JSON params (ids and params from list_commands). Examples: \
+            "Run any MOGA Diseño command by id with JSON params (ids and params from list_commands). Examples: \
              {\"command\":\"frame.create\",\"params\":{\"rect\":[36,36,576,300],\"content\":\"text\",\"text\":\"Hello\"}} → {id, story}; \
              {\"command\":\"type.char\",\"params\":{\"size\":24}}; {\"command\":\"edit.undo\"}. All lengths and coordinates are in points \
              (72 pt = 1 in, 72/25.4 pt = 1 mm) in spread space. In the desktop app the UI-only commands (view.*, window.*, help.*, \
@@ -423,10 +423,10 @@ pub fn tool_definitions() -> Vec<Value> {
                         "description": "An earlier interface level: picks its suite theme, mode and contrast"},
                     "theme": string("Interface theme id (ui_inspect → appearance.themes), for both modes if it has both variants"),
                     "appearanceMode": {"type": "string", "enum": ["light", "dark", "system"]},
-                    "contrast": {"type": "string", "enum": ["standard", "high", "system"], "description": "Interface contrast: for DesignCraft alone while it sets its own contrast or scope is app, else for every Craft app"},
-                    "motion": {"type": "string", "enum": ["full", "reduced", "system"], "description": "Interface motion: for DesignCraft alone while it sets its own motion or scope is app, else for every Craft app"},
+                    "contrast": {"type": "string", "enum": ["standard", "high", "system"], "description": "Interface contrast: for MOGA Diseño alone while it sets its own contrast or scope is app, else for every Craft app"},
+                    "motion": {"type": "string", "enum": ["full", "reduced", "system"], "description": "Interface motion: for MOGA Diseño alone while it sets its own motion or scope is app, else for every Craft app"},
                     "scope": {"type": "string", "enum": ["suite", "app"],
-                        "description": "Whose theme, mode, contrast, motion and brightness level change: every Craft app's (suite) or DesignCraft's alone (app). Default for theme, mode and level: app while DesignCraft has its own choice, else suite; for contrast and motion: app while DesignCraft sets that field itself, else suite"},
+                        "description": "Whose theme, mode, contrast, motion and brightness level change: every Craft app's (suite) or MOGA Diseño's alone (app). Default for theme, mode and level: app while MOGA Diseño has its own choice, else suite; for contrast and motion: app while MOGA Diseño sets that field itself, else suite"},
                     "rulers": {"type": "boolean"}, "guides": {"type": "boolean"}, "frameEdges": {"type": "boolean"},
                     "baselineGrid": {"type": "boolean"}, "documentGrid": {"type": "boolean"}, "textThreads": {"type": "boolean"},
                     "linkBadge": boolean("Show the badge on linked graphics' frames (View › Extras › Show/Hide Link Badge)"),

@@ -407,7 +407,7 @@ fn lines_graphics(cx: &SummaryCx<'_>) -> Result<Vec<Line>> {
 fn lines_color_management(cx: &SummaryCx<'_>) -> Result<Vec<Line>> {
     let sent = &cx.colors.sent;
     let handling = match cx.colors.handling {
-        Handling::App => "Let DesignCraft Determine Colors",
+        Handling::App => "Let MOGA Diseño Determine Colors",
         Handling::Printer => "Let Printer Determine Colors",
     };
     let mut lines = vec![Line::new("colorHandling", "Color Handling", handling)];

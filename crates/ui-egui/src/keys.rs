@@ -29,7 +29,7 @@ const PANEL_PREFIX: &str = "window.panel.show.";
 /// The id prefix of a tool's command in the keymap.
 const TOOL_PREFIX: &str = "tool.select.";
 
-/// InDesign's default keys for the panels DesignCraft has, where DesignCraft's own defaults leave
+/// InDesign's default keys for the panels MOGA Diseño has, where MOGA Diseño's own defaults leave
 /// the key free.
 const PANEL_KEYS: &[(&str, &str)] = &[
     ("swatches", "F5"),

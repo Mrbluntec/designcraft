@@ -158,7 +158,7 @@ fn perf_and_bench_report_budgets() {
     let dump = dir.file("dump");
     let (code, out, _) = run(&["perf", "--pages", "1", "--frames", "1", "--chars", "200", "--images", "0", "--runs", "1", "--dump", &dump]);
     assert_eq!(code, 0, "{out}");
-    assert!(out.contains("DesignCraft performance budgets"), "{out}");
+    assert!(out.contains("MOGA Diseño performance budgets"), "{out}");
     assert!(Path::new(&dump).is_dir());
 
     let doc = dir.file("b.designcraft");

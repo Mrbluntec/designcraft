@@ -23,9 +23,9 @@ mod tests;
 
 pub use sent::{PageColors, Pictures, SentColors};
 
-/// Said in the job's warnings and in the Print dialog when DesignCraft converts the colours.
+/// Said in the job's warnings and in the Print dialog when MOGA Diseño converts the colours.
 pub const DOUBLE_CONVERSION: &str =
-    "DesignCraft converts the colors. Turn off color management in the printer's own settings, or colors are converted twice.";
+    "MOGA Diseño converts the colors. Turn off color management in the printer's own settings, or colors are converted twice.";
 /// The job warning for an `output.destination` nothing converts into.
 const IDLE_DESTINATION: &str = "`output.destination` has no effect without `output.conversion`.";
 /// The job warning for grey pages.
@@ -109,7 +109,7 @@ impl ColorMode {
 /// `colorManagement.handling`: who converts the colours for the printer.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub(crate) enum Handling {
-    /// DesignCraft, into the printer profile.
+    /// MOGA Diseño, into the printer profile.
     #[default]
     App,
     /// The printer: colours go out in the document's own spaces.
@@ -197,7 +197,7 @@ impl ColorPlan {
                 Some(_) => return Err(bad(id, format!("`colorManagement.{key}` must be a boolean"))),
             };
             if *on && handling == Handling::Printer {
-                return Err(bad(id, format!("`colorManagement.{key}` needs colour handling by DesignCraft (`handling` app)")));
+                return Err(bad(id, format!("`colorManagement.{key}` needs colour handling by MOGA Diseño (`handling` app)")));
             }
         }
         if let Some(name) = profile {
@@ -323,7 +323,7 @@ impl ColorPlan {
         self.idle_destination.then_some(IDLE_DESTINATION)
     }
 
-    /// Whether DesignCraft converts the colours, so a printer that manages colour would convert
+    /// Whether MOGA Diseño converts the colours, so a printer that manages colour would convert
     /// them again.
     fn converts_twice(&self) -> bool {
         self.handling == Handling::App && self.sent.converted()
@@ -399,7 +399,7 @@ pub(super) fn with_all_spots(doc: &Arc<Document>, on: bool) -> Arc<Document> {
 /// Refuses printer profile `name` where `mode` can't print into it.
 fn check_profile(id: &str, name: &str, mode: ColorMode, handling: Handling) -> Result<()> {
     if handling == Handling::Printer {
-        return Err(bad(id, "`colorManagement.profile` needs colour handling by DesignCraft (`handling` app)"));
+        return Err(bad(id, "`colorManagement.profile` needs colour handling by MOGA Diseño (`handling` app)"));
     }
     if !matches!(mode, ColorMode::Rgb | ColorMode::Cmyk) {
         return Err(bad(id, "`colorManagement.profile` needs `colorMode` rgb or cmyk"));

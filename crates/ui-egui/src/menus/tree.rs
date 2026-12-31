@@ -80,7 +80,7 @@ pub const APPEARANCE: &str = "Appearance";
 
 /// The Appearance submenu's rows, the suite's shared ones (`craft_menu::ThemeMenu`): the mode radios (Sync with
 /// System, Light, Dark), a Light Theme and a Dark Theme submenu with the built-in themes that have that variant, and
-/// the mode toggle. Every row writes DesignCraft's own choice (`scope: app`); All Apps is Preferences' to choose. A
+/// the mode toggle. Every row writes MOGA Diseño's own choice (`scope: app`); All Apps is Preferences' to choose. A
 /// theme row sets its slot and the mode in one pick (`window.theme {theme, slot, mode}`); a mode row and the toggle are
 /// `window.appearanceMode {mode}`. The check marks come from `checked`, so the rows don't depend on the current choice. The shared menu's Import Theme… and Appearance Settings… rows are left out: Preferences ›
 /// Interface has both.
@@ -161,7 +161,7 @@ pub enum AppMenuItem {
 
 /// The macOS application menu. Settings… is `app.preferences`, which `native_menu_tree` leaves out of Edit.
 pub const MAC_APP_MENU: &[AppMenuItem] = &[
-    AppMenuItem::Cmd { id: "dc-about", label: "About DesignCraft", command: "help.about" },
+    AppMenuItem::Cmd { id: "dc-about", label: "About MOGA Diseño", command: "help.about" },
     AppMenuItem::Cmd { id: "dc-updates", label: "Check for Updates…", command: "help.checkForUpdates" },
     AppMenuItem::Cmd { id: "dc-discord", label: "Join the ArtCraft Discord…", command: "help.discord" },
     AppMenuItem::Sep,
@@ -176,7 +176,7 @@ pub const MAC_APP_MENU: &[AppMenuItem] = &[
     AppMenuItem::ShowAll,
     AppMenuItem::Sep,
     // Not the predefined Quit: it terminates the app at once, past the unsaved-changes prompt.
-    AppMenuItem::Cmd { id: "dc-quit", label: "Quit DesignCraft", command: "app.quit" },
+    AppMenuItem::Cmd { id: "dc-quit", label: "Quit MOGA Diseño", command: "app.quit" },
 ];
 
 /// A label as the macOS menu bar library takes it: it reads "&" as a mnemonic marker and drops

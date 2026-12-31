@@ -79,7 +79,7 @@ impl SentColors {
         Self { pages, pictures, preserved, by_mode, by_output: !by_mode && (into_srgb || into_cmyk) }
     }
 
-    /// Whether DesignCraft converts the document's colours. Pictures of unconverted pages in RGB don't
+    /// Whether MOGA Diseño converts the document's colours. Pictures of unconverted pages in RGB don't
     /// count: Print as Bitmap says so itself.
     pub fn converted(&self) -> bool {
         self.pages != PageColors::Document || !matches!(self.pictures, None | Some(Pictures::Rgb))

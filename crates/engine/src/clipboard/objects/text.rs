@@ -3,15 +3,15 @@
 //! Writing: each story with copied frames becomes one craft-objects story holding its whole text,
 //! shown by the copied frames in thread order (a frame of the middle of a thread pastes with the
 //! story's text from its start). Every run and paragraph carries its attributes resolved through
-//! DesignCraft's style chain, with its style's name as the hint; the style tables give each named
+//! MOGA Diseño's style chain, with its style's name as the hint; the style tables give each named
 //! style's attributes resolved (a character style over the defaults, as craft-objects' styles are
 //! complete). Markers are written by their plain meaning: tabs to the right indent become tabs,
 //! and page numbers, section markers, break characters (a paragraph separator follows each), and
 //! the anchors of notes, anchored objects, cross-references and index entries are left out. A
-//! table goes in the text flow as an inline table ([`story_out`]). DesignCraft frames are always
+//! table goes in the text flow as an inline table ([`story_out`]). MOGA Diseño frames are always
 //! area or on-path frames; there is no point text.
 //!
-//! Only DesignCraft draws, and only its private flavour keeps: CJK and Arabic settings, the
+//! Only MOGA Diseño draws, and only its private flavour keeps: CJK and Arabic settings, the
 //! composer, nested, line and GREP styles, lists, tables in table cells, footnotes, anchored
 //! objects, drop caps, paragraph rules, shading and borders, skew, underline and strikethrough
 //! looks, manual kerning, last-line indents, vertical stories, fixed-width columns, column rules
@@ -21,8 +21,8 @@
 //! Reading: named styles go into the clipping's styles with their attributes as their own (no
 //! Based On), so a paste uses the destination's style of the same name and adopts the rest. A run
 //! or paragraph with a style keeps, as local formatting, the attributes where it differs from that
-//! style. One without a style links to none (DesignCraft's default paragraph style, no character
-//! style) and keeps every attribute as local formatting: matching DesignCraft's own defaults is no
+//! style. One without a style links to none (MOGA Diseño's default paragraph style, no character
+//! style) and keeps every attribute as local formatting: matching MOGA Diseño's own defaults is no
 //! reason to take on the destination's default style. A paragraph style carries no character
 //! attributes in craft-objects, so runs without a character style keep their character attributes
 //! locally. Point text becomes an auto-sized frame without line breaks whose first baseline starts
@@ -206,11 +206,11 @@ fn map_text<'a>(text: &str, f: impl Fn(usize, char) -> Option<&'a str>) -> (Stri
     (out, at)
 }
 
-/// A DesignCraft marker character's plain meaning (`None` keeps other characters).
+/// A MOGA Diseño marker character's plain meaning (`None` keeps other characters).
 fn plain_marker(c: char) -> Option<&'static str> {
     match c {
         designcraft_doc::RIGHT_INDENT_TAB => Some("\t"),
-        // The rest of DesignCraft's private-use characters: markers of page numbers and sections,
+        // The rest of MOGA Diseño's private-use characters: markers of page numbers and sections,
         // breaks (each followed by a paragraph separator), and anchors of what the side lists hold.
         c if designcraft_doc::is_story_marker(c) => Some(""),
         _ => None,
@@ -324,7 +324,7 @@ impl Writer<'_> {
         id
     }
 
-    /// The character style table entry for `name`: its attributes over DesignCraft's defaults.
+    /// The character style table entry for `name`: its attributes over MOGA Diseño's defaults.
     fn char_style(&mut self, name: &str) -> co::CharStyleId {
         if let Some(id) = self.text.char_styles.get(name) {
             return *id;
@@ -388,7 +388,7 @@ fn char_attrs_out(w: &mut Writer, cp: &CharProps, bounds: Rect) -> co::CharAttrs
     if !cp.ligatures {
         features.push("-liga".into());
     }
-    // DesignCraft's list: `tag` on, `-tag` off, `tag=n` an alternate.
+    // MOGA Diseño's list: `tag` on, `-tag` off, `tag=n` an alternate.
     for f in &features {
         let (tag, value) = match (f.strip_prefix('-'), f.split_once('=')) {
             (Some(tag), _) => (tag, Some(0)),
@@ -403,7 +403,7 @@ fn char_attrs_out(w: &mut Writer, cp: &CharProps, bounds: Rect) -> co::CharAttrs
     a
 }
 
-/// The attributes of a paragraph holding `table` as DesignCraft places the table: centred or
+/// The attributes of a paragraph holding `table` as MOGA Diseño places the table: centred or
 /// right-aligned paragraphs centre it or put it at the right, any other alignment at the left,
 /// between the paragraph's indents; the table's own space before and after apply.
 fn table_para_attrs(attrs: &mut co::ParaAttrs, pp: &ParaProps, table: &Table) {
@@ -420,7 +420,7 @@ fn table_para_attrs(attrs: &mut co::ParaAttrs, pp: &ParaProps, table: &Table) {
 
 fn para_attrs_out(pp: &ParaProps) -> co::ParaAttrs {
     let rtl = pp.direction == TextDirection::RightToLeft;
-    // DesignCraft's alignments and indents are left and right; the format's follow the direction.
+    // MOGA Diseño's alignments and indents are left and right; the format's follow the direction.
     let (left, right) = if rtl { (co::TextAlign::End, co::TextAlign::Start) } else { (co::TextAlign::Start, co::TextAlign::End) };
     let (left_j, right_j) =
         if rtl { (co::TextAlign::JustifyEnd, co::TextAlign::JustifyStart) } else { (co::TextAlign::JustifyStart, co::TextAlign::JustifyEnd) };
@@ -604,11 +604,11 @@ pub(super) fn read_styles(r: &mut Reader) {
     }
 }
 
-/// `story` as a frameless DesignCraft story; `bounds` (of the first frame) is where gradient
+/// `story` as a frameless MOGA Diseño story; `bounds` (of the first frame) is where gradient
 /// fills of the text sit.
 ///
 /// Each table in the text flow becomes a table anchor in its paragraph, which keeps the
-/// paragraph's alignment and indents; the paragraph's space before and after become the table's. A table DesignCraft can't hold leaves its paragraph
+/// paragraph's alignment and indents; the paragraph's space before and after become the table's. A table MOGA Diseño can't hold leaves its paragraph
 /// empty (and [`super::table::table_in`] reports it).
 pub(super) fn story_in(r: &mut Reader, story: &co::Story, bounds: Rect) -> Story {
     let payload = r.payload;
@@ -628,7 +628,7 @@ pub(super) fn story_in(r: &mut Reader, story: &co::Story, bounds: Rect) -> Story
         let tid = r.doc.alloc();
         tables.insert(range.start, (pi, super::table::table_in(r, t, tid)));
     }
-    // DesignCraft reads its private-use characters as markers with side lists; text from
+    // MOGA Diseño reads its private-use characters as markers with side lists; text from
     // elsewhere has none of those.
     let anchor = designcraft_doc::TABLE_ANCHOR.to_string();
     let (text, at) = map_text(&story.text, |i, c| match tables.get(&i) {
@@ -640,7 +640,7 @@ pub(super) fn story_in(r: &mut Reader, story: &co::Story, bounds: Rect) -> Story
     st.paras = story.paragraphs.iter().map(|p| para_format_in(r, p)).collect();
     for (pi, table) in tables.into_values() {
         if let (Some(mut table), Some(p)) = (table, st.paras.get_mut(pi)) {
-            // DesignCraft spaces a table paragraph by its table's options alone.
+            // MOGA Diseño spaces a table paragraph by its table's options alone.
             let (pp, _) = r.doc.styles.resolve_para(p);
             table.options.space_before = within(pp.space_before, 0.0, range::MAX_PARA_SPACE);
             table.options.space_after = within(pp.space_after, 0.0, range::MAX_PARA_SPACE);
@@ -731,9 +731,9 @@ fn text_paint_in(r: &mut Reader, p: &co::Paint, bounds: Rect) -> (String, f32) {
     }
 }
 
-/// The ranges a pasted value is clamped to: DesignCraft's own (the commands' checks and the
+/// The ranges a pasted value is clamped to: MOGA Diseño's own (the commands' checks and the
 /// Properties fields'), so a payload from elsewhere can't put a value in the document that
-/// DesignCraft itself would refuse.
+/// MOGA Diseño itself would refuse.
 pub(super) mod range {
     pub(super) use crate::cmd::text::format::{MAX_CHAR_STROKE_WEIGHT, MAX_PARA_SPACE, MAX_TYPE_SIZE, MIN_TYPE_SIZE};
     /// The Leading field's.
@@ -756,7 +756,7 @@ pub(super) fn within(v: f64, lo: f64, hi: f64) -> f64 {
     v.max(lo).min(hi)
 }
 
-/// Every core attribute of `a`, as DesignCraft character attributes.
+/// Every core attribute of `a`, as MOGA Diseño character attributes.
 fn char_attrs_in(r: &mut Reader, a: &co::CharAttrs, bounds: Rect) -> CharAttrs {
     let (family, style) = font_in(r.payload, a.font);
     let (fill, fill_tint) = text_paint_in(r, &a.fill, bounds);
@@ -811,13 +811,13 @@ fn char_attrs_in(r: &mut Reader, a: &co::CharAttrs, bounds: Rect) -> CharAttrs {
         }),
         ligatures: Some(ligatures),
         otf_features: Some(features),
-        // DesignCraft takes a BCP 47 tag as a language.
+        // MOGA Diseño takes a BCP 47 tag as a language.
         language: Some(if a.language.is_empty() { "[No Language]".to_string() } else { a.language.clone() }),
         ..Default::default()
     }
 }
 
-/// Every core attribute of `a`, as DesignCraft paragraph attributes.
+/// Every core attribute of `a`, as MOGA Diseño paragraph attributes.
 fn para_attrs_in(a: &co::ParaAttrs) -> ParaAttrs {
     let rtl = a.direction == co::Direction::Rtl;
     let (start, end) = if rtl { (Align::Right, Align::Left) } else { (Align::Left, Align::Right) };
@@ -912,7 +912,7 @@ pub(super) fn text_from_objects(payload: &co::Payload) -> Option<crate::clipboar
         all.tables.extend(st.tables);
         all
     })?;
-    // As DesignCraft's own text copies: markers (table anchors) left out.
+    // As MOGA Diseño's own text copies: markers (table anchors) left out.
     let plain: String = designcraft_doc::without_markers(&slice.text).map(|c| if c == '\u{2028}' { '\n' } else { c }).collect();
     Some((Arc::new(slice), plain, Arc::new(r.doc)))
 }

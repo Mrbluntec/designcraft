@@ -118,7 +118,7 @@ fn wrap_on_a_placed_graphic_follows_its_crop_and_round_trips() {
 /// through the graphic's transform (so moving or scaling the graphic moves the boundary with it),
 /// and it comes back from an export. Measured in InDesign 2026 on a Photoshop image whose opaque part
 /// is smaller than its frame: lines stopped at the stored contour, 14 pt before the frame's edge,
-/// where DesignCraft let them run on to the frame.
+/// where MOGA Diseño let them run on to the frame.
 #[test]
 fn a_placed_graphics_stored_wrap_boundary_is_read_in_graphic_space() {
     use designcraft_doc::WrapSide;

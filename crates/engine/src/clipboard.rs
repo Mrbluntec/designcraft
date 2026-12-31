@@ -1,5 +1,5 @@
 //! What an object copy holds and how it travels: the snapshot a copy keeps for paste in this
-//! process, DesignCraft's own clipboard flavour for paste in another DesignCraft, and the
+//! process, MOGA Diseño's own clipboard flavour for paste in another MOGA Diseño, and the
 //! craft-objects payload for paste in another Craft app ([`objects`]).
 
 use std::sync::Arc;
@@ -20,7 +20,7 @@ pub struct ClipSnapshot {
     /// hyperlinks' page and anchor destinations, which mean something only in that document. `None` for a copy read
     /// from the system clipboard, which another process or app may have made.
     pub source: Option<(u64, u64)>,
-    /// Marks a copy made in a DesignCraft process ([`new_copy_mark`]), so the process knows its own copy again
+    /// Marks a copy made in a MOGA Diseño process ([`new_copy_mark`]), so the process knows its own copy again
     /// when it comes back as the private flavour (a clipboard manager may have taken the clipboard over);
     /// `None` for a clipping from elsewhere.
     pub copy: Option<u64>,
@@ -63,7 +63,7 @@ impl ClipOrigin {
     }
 }
 
-/// The MIME type of DesignCraft's own clipboard flavour.
+/// The MIME type of MOGA Diseño's own clipboard flavour.
 pub const PRIVATE_MIME: &str = "application/x-designcraft-clip-v1";
 
 /// The MIME type of the Craft apps' shared object flavour.
@@ -79,10 +79,10 @@ const PRIVATE_MAGIC: &[u8; 8] = b"DCCLIP\x00\x01";
 /// What comes before the copy's mark in the private flavour.
 const COPY_MARK: &[u8; 8] = b"DCCOPY\x00\x01";
 
-/// DesignCraft's own flavour of `snap`: the clipping as File › Save writes a document, and the
+/// MOGA Diseño's own flavour of `snap`: the clipping as File › Save writes a document, and the
 /// origin. `None` when the document can't be written.
 pub fn encode_private(snap: &ClipSnapshot) -> Option<Vec<u8>> {
-    let doc = crate::cmd::to_bytes(&snap.doc).map_err(|e| log::warn!("the copy's DesignCraft flavour: {e}")).ok()?;
+    let doc = crate::cmd::to_bytes(&snap.doc).map_err(|e| log::warn!("the copy's MOGA Diseño flavour: {e}")).ok()?;
     let mut out = Vec::with_capacity(PRIVATE_MAGIC.len() + 16 + doc.len());
     out.extend_from_slice(PRIVATE_MAGIC);
     out.extend_from_slice(&snap.origin.to_le_bytes());
@@ -98,14 +98,14 @@ pub fn encode_private(snap: &ClipSnapshot) -> Option<Vec<u8>> {
 /// The copy in [`encode_private`]'s bytes. They come from another process, so the document is
 /// read and checked as File › Open reads a file.
 pub fn decode_private(bytes: &[u8]) -> Result<ClipSnapshot, String> {
-    let rest = bytes.strip_prefix(PRIVATE_MAGIC).ok_or("not a DesignCraft clip")?;
-    let (origin, rest) = rest.split_first_chunk::<8>().ok_or("the DesignCraft clip is cut short")?;
-    let (len, rest) = rest.split_first_chunk::<8>().ok_or("the DesignCraft clip is cut short")?;
+    let rest = bytes.strip_prefix(PRIVATE_MAGIC).ok_or("not a MOGA Diseño clip")?;
+    let (origin, rest) = rest.split_first_chunk::<8>().ok_or("the MOGA Diseño clip is cut short")?;
+    let (len, rest) = rest.split_first_chunk::<8>().ok_or("the MOGA Diseño clip is cut short")?;
     let origin = f64::from_le_bytes(*origin);
     if !origin.is_finite() {
-        return Err("the DesignCraft clip's origin is not a number".into());
+        return Err("the MOGA Diseño clip's origin is not a number".into());
     }
-    let len = usize::try_from(u64::from_le_bytes(*len)).ok().filter(|len| *len <= rest.len()).ok_or("the DesignCraft clip is cut short")?;
+    let len = usize::try_from(u64::from_le_bytes(*len)).ok().filter(|len| *len <= rest.len()).ok_or("the MOGA Diseño clip is cut short")?;
     let (doc, rest) = rest.split_at(len);
     let copy = rest.strip_prefix(COPY_MARK).and_then(|mark| mark.first_chunk::<8>()).map(|mark| u64::from_le_bytes(*mark));
     let doc = crate::cmd::from_bytes(doc).map_err(|e| e.to_string())?;

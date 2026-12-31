@@ -179,7 +179,7 @@ fn update(app: &mut DesignApp) -> Option<DocKey> {
     Some(key)
 }
 
-/// The panel: the shared Layers panel over [`LayersModel`], with DesignCraft's selection squares, menu and footer.
+/// The panel: the shared Layers panel over [`LayersModel`], with MOGA Diseño's selection squares, menu and footer.
 pub fn show(app: &mut DesignApp, ui: &mut Ui) {
     let Some(key) = update(app) else { return };
     let (list, rect) = app.layers_view.list.unwrap_or((egui::Id::NULL, Rect::NOTHING));
@@ -222,7 +222,7 @@ pub fn show(app: &mut DesignApp, ui: &mut Ui) {
                 // click does.
                 let eye_tip = if at.info.visible { &hide } else { &show };
                 let lock_tip = if at.info.locks.all { &unlock } else { &lock };
-                // The panel's filled lock tells a full lock from a partial one, which DesignCraft doesn't have.
+                // The panel's filled lock tells a full lock from a partial one, which MOGA Diseño doesn't have.
                 let lock_face = ToggleCell::lock(LayerColumn::Lock.key(), true).face;
                 let lock_cell = |mut cell: ToggleCell| {
                     cell.face = lock_face;

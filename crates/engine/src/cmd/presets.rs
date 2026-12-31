@@ -113,7 +113,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Import Presets",
             [],
             None,
-            "{kind?, path?|base64?, name? (the file name; its stem names the preset), onConflict?: rename|replace|skip = rename, into?: user|document = user} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warning?}: a preset file (`kind` defaults to the file's), or the presets of `kind` a DesignCraft document keeps. A name a built-in has is always renamed. A preset that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. A preset with the same name and settings is left (`unchanged`). Importing into the document is an undo step. `warning` says when this version does nothing with presets of the kind",
+            "{kind?, path?|base64?, name? (the file name; its stem names the preset), onConflict?: rename|replace|skip = rename, into?: user|document = user} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warning?}: a preset file (`kind` defaults to the file's), or the presets of `kind` a MOGA Diseño document keeps. A name a built-in has is always renamed. A preset that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. A preset with the same name and settings is left (`unchanged`). Importing into the document is an undo step. `warning` says when this version does nothing with presets of the kind",
             always,
             import
         ),
@@ -203,12 +203,12 @@ fn export(s: &mut Session, p: &Value) -> Result<Value> {
     }
 }
 
-/// A DesignCraft document, packaged or JSON, by its content. The check reads the first MiB only.
+/// A MOGA Diseño document, packaged or JSON, by its content. The check reads the first MiB only.
 fn is_native(bytes: &[u8]) -> bool {
     matches!(craft_file_formats::detect("", bytes), Some(craft_file_formats::Format::DesignCraft | craft_file_formats::Format::DesignCraftJson))
 }
 
-/// A file name with a DesignCraft document's extension.
+/// A file name with a MOGA Diseño document's extension.
 fn native_name(name: &str) -> bool {
     Path::new(name)
         .extension()

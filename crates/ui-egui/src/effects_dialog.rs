@@ -677,7 +677,7 @@ pub(crate) mod form {
     }
 
     /// A length in points in the document's own spelling ("1p6", "0.0972 in"). The framework's length fields have no
-    /// pica or cicero spelling, so these fields read and write the measure format every other DesignCraft field uses.
+    /// pica or cicero spelling, so these fields read and write the measure format every other MOGA Diseño field uses.
     #[derive(Clone, Copy)]
     struct Measure {
         unit: Unit,

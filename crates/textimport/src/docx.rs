@@ -1,4 +1,4 @@
-//! DOCX to DesignCraft story adapter. Package, XML, styles and numbering are read by craft-docx;
+//! DOCX to MOGA Diseño story adapter. Package, XML, styles and numbering are read by craft-docx;
 //! this module maps the neutral Word model into the app's story and style model.
 
 use std::collections::{HashMap, HashSet};

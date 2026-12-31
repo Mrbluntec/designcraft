@@ -34,7 +34,7 @@ fn a_save_to_an_idml_name_writes_idml() {
     let path = dir.join("Brochure.idml");
     s.execute("file.saveAs", &json!({"path": path.to_str().unwrap()})).unwrap();
     let bytes = std::fs::read(&path).unwrap();
-    assert!(designcraft_idml::is_idml(&bytes), "an IDML package, not DesignCraft's format");
+    assert!(designcraft_idml::is_idml(&bytes), "an IDML package, not MOGA Diseño's format");
     assert!(!s.doc().unwrap().is_dirty(), "the document is saved");
     // Save again: the same file, as IDML.
     s.execute("file.save", &json!({})).unwrap();
@@ -43,7 +43,7 @@ fn a_save_to_an_idml_name_writes_idml() {
     let mut t = Session::new();
     t.execute("file.open", &json!({"path": path.to_str().unwrap()})).unwrap();
     assert!(texts(&t).contains("Hello IDML"), "{}", texts(&t));
-    // Any other name is DesignCraft's own format, as before.
+    // Any other name is MOGA Diseño's own format, as before.
     let native = dir.join("Brochure.designcraft");
     s.execute("file.saveAs", &json!({"path": native.to_str().unwrap()})).unwrap();
     assert!(!designcraft_idml::is_idml(&std::fs::read(&native).unwrap()));
@@ -71,7 +71,7 @@ fn with_idml_chosen_an_opened_idml_file_saves_back_to_itself() {
     document_with(&mut s, "First draft");
     s.execute("file.saveAs", &json!({"path": p})).unwrap();
 
-    // DesignCraft's own format chosen (the default): the opened .idml starts unsaved, so Save
+    // MOGA Diseño's own format chosen (the default): the opened .idml starts unsaved, so Save
     // never overwrites it unasked.
     let mut a = Session::new();
     a.execute("file.open", &json!({"path": p})).unwrap();
@@ -104,7 +104,7 @@ fn with_idml_chosen_an_opened_idml_file_saves_back_to_itself() {
 #[test]
 fn the_save_format_preference_takes_only_known_formats() {
     let mut s = Session::new();
-    assert_eq!(s.prefs.save_format, crate::SaveFormat::Designcraft, "DesignCraft's own format by default");
+    assert_eq!(s.prefs.save_format, crate::SaveFormat::Designcraft, "MOGA Diseño's own format by default");
     assert!(s.execute("prefs.set", &json!({"saveFormat": "pdf"})).is_err());
     assert_eq!(s.prefs.save_format, crate::SaveFormat::Designcraft, "a refused value changes nothing");
     // Preferences saved before the setting existed load with the default.
@@ -142,7 +142,7 @@ fn an_idml_save_that_would_lose_content_is_refused_unless_allowed() {
     }
     assert!(s.doc().unwrap().is_dirty() && s.doc().unwrap().path.is_none(), "the document is as it was");
 
-    // Saved as DesignCraft, nothing is lost and nothing is asked.
+    // Saved as MOGA Diseño, nothing is lost and nothing is asked.
     s.execute("file.saveAs", &json!({"path": dir.join("Notes.designcraft").to_string_lossy()})).unwrap();
     // Allowed, the IDML is written; the document's own file is then IDML, and ⌘S is refused again
     // while there is something to lose.

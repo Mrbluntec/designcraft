@@ -81,7 +81,7 @@ impl<'r> Importer<'r> {
                 size: ds.size.unwrap_or(def.size),
                 spread: ds.spread.unwrap_or(def.spread),
                 global_light: false,
-                // InDesign leaves out its default, Multiply; earlier DesignCraft exports omit the
+                // InDesign leaves out its default, Multiply; earlier MOGA Diseño exports omit the
                 // attribute (and write no xmp:CreatorTool) for shadows that rendered as Normal.
                 mode: ds
                     .blend_mode

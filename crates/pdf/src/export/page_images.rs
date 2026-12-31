@@ -45,7 +45,7 @@ impl CustomImage for Opaque {
 /// Assemble page images into a print PDF. Pull rasters in page order and stop at the first error.
 pub(super) fn page_images_pdf(pages: impl IntoIterator<Item = Result<PageImage>>, title: &str) -> Result<Vec<u8>> {
     write::guard(|| {
-        let metadata = Metadata { creator: "DesignCraft".into(), producer: "DesignCraft".into(), title: Some(title.into()), ..Default::default() };
+        let metadata = Metadata { creator: "MOGA Diseño".into(), producer: "MOGA Diseño".into(), title: Some(title.into()), ..Default::default() };
         let mut writer = Writer::new(krilla::SerializeSettings::default(), metadata);
         let mut pages = pages.into_iter().peekable();
         if pages.peek().is_none() {

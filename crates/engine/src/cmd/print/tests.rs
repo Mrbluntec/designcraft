@@ -612,7 +612,7 @@ fn preserved_rgb_numbers_print_as_they_are() {
 }
 
 /// Text As Black is black wherever the pages end up as RGB or grey. Pages rendered as pictures show why it isn't K alone,
-/// which the renderer draws as a dark grey. How dark [Black] is where DesignCraft converts the colours itself isn't checked.
+/// which the renderer draws as a dark grey. How dark [Black] is where MOGA Diseño converts the colours itself isn't checked.
 #[test]
 fn text_as_black_is_black_in_rgb_and_gray_pages() {
     let mut s = Session::new();
@@ -724,7 +724,7 @@ fn check_said(s: &mut Session, p: &Value, job: &Value, sent: &super::color::Sent
     let pictures = sent.pictures.map(|p| json!(if p == Pictures::Gray { "Gray pictures" } else { "RGB pictures" }));
     assert_eq!(line("colorManagement", "pictures"), pictures, "{what}: {summary}");
     assert_eq!(line("colorManagement", "preserveNumbers"), sent.preserved.map(|kept| json!(kept)), "{what}: {summary}");
-    assert_eq!(line("colorManagement", "colorHandling"), Some(json!("Let DesignCraft Determine Colors")), "{what}: {summary}");
+    assert_eq!(line("colorManagement", "colorHandling"), Some(json!("Let MOGA Diseño Determine Colors")), "{what}: {summary}");
     let as_it_is = sent.pictures.is_none() && sent.pages == PageColors::Document;
     assert_eq!(line("output", "colorMode") == Some(json!("Composite Leave Unchanged")), as_it_is, "{what}: {summary}");
     for told in [&summary["warnings"], &job["warnings"]] {

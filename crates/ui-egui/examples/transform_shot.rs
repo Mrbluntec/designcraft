@@ -1,4 +1,4 @@
-//! Headless proof of Properties > Transform in the whole DesignCraft window: a real pointer click into the
+//! Headless proof of Properties > Transform in the whole MOGA Diseño window: a real pointer click into the
 //! craft framework's W field, typed text and Return (egui events, as a person sends them), the frame's
 //! bounds and undo depth read from the document, and the window rendered offscreen (wgpu) before,
 //! after the edit and after `edit.undo`.

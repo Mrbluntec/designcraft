@@ -77,7 +77,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Load Trap Presets",
             [],
             None,
-            "{path?|base64?, name? (the file name; a preset file's stem names its preset), onConflict?: rename|replace|skip = rename, dryRun?: bool} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warnings?}: adds the trap presets a DesignCraft document keeps, or the one in a preset file (.json), to the active document. The built-ins aren't loaded: a document's own `[Default]` is skipped, and a warning says so. IDML trap presets aren't read. A preset of the document that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. `dryRun: true` loads nothing and returns {conflicts: [names]}, the names the active document has with other settings",
+            "{path?|base64?, name? (the file name; a preset file's stem names its preset), onConflict?: rename|replace|skip = rename, dryRun?: bool} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warnings?}: adds the trap presets a MOGA Diseño document keeps, or the one in a preset file (.json), to the active document. The built-ins aren't loaded: a document's own `[Default]` is skipped, and a warning says so. IDML trap presets aren't read. A preset of the document that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. `dryRun: true` loads nothing and returns {conflicts: [names]}, the names the active document has with other settings",
             has_doc,
             load
         ),
@@ -156,7 +156,7 @@ fn stored(doc: &Document, cmd: &str, name: &str) -> Result<(String, TrapSettings
     match (entry, builtin) {
         (Some(e), _) => decode(&e.settings)
             .map(|settings| (builtin.unwrap_or(&e.name).to_owned(), settings))
-            .ok_or_else(|| bad(cmd, format!("the document's preset `{}` can't be read; it may come from a newer DesignCraft", e.name))),
+            .ok_or_else(|| bad(cmd, format!("the document's preset `{}` can't be read; it may come from a newer MOGA Diseño", e.name))),
         (None, Some(builtin)) => Ok((builtin.to_owned(), TrapSettings::default())),
         (None, None) => Err(bad(cmd, format!("the document has no trap preset `{}`", name.trim()))),
     }

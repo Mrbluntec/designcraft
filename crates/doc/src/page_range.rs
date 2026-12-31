@@ -1,6 +1,6 @@
 //! Page ranges (`ii-iv`, `SecA:2-SecA:4`, `SecA`, `+7`, `1-3, 5`) read and written as the page
 //! box names pages: a document's sections and page names on craft-pages' range reader
-//! ([`craft_pages::print_range::PageResolver`]), with DesignCraft's own limits, `all` and messages.
+//! ([`craft_pages::print_range::PageResolver`]), with MOGA Diseño's own limits, `all` and messages.
 //!
 //! With [`PageNumbering::Section`] a reference is, by precedence: `+n`, the n-th page of the
 //! document; `Prefix:N`, the page numbered N in the section with that prefix (whether or not the
@@ -201,7 +201,7 @@ impl Names {
     }
 }
 
-/// craft-pages' refusal of range `text` in DesignCraft's words.
+/// craft-pages' refusal of range `text` in MOGA Diseño's words.
 fn error(e: RangeError, text: &str) -> PageRangeError {
     match e {
         RangeError::NotAPage(t) => PageRangeError::NoPage(format!("page `{t}` does not exist")),

@@ -674,7 +674,7 @@ fn writable_chapter(s: &Session, path: &str, command: &'static str) -> Result<()
         .and_then(std::ffi::OsStr::to_str)
         .is_some_and(|ext| craft_file_formats::from_extension(ext) == Some(craft_file_formats::Format::Idml))
     {
-        return Err(bad(command, format!("cannot change imported IDML chapter {path}; convert it to a native DesignCraft document first")));
+        return Err(bad(command, format!("cannot change imported IDML chapter {path}; convert it to a native MOGA Diseño document first")));
     }
     let target = crate::io::canonicalize(path).map_err(|e| EngineError::Other(format!("{path}: {e}")))?;
     if s.docs.iter().any(|doc| doc.path.as_ref().is_some_and(|open| crate::io::canonicalize(open).is_ok_and(|open| open == target))) {
@@ -1659,7 +1659,7 @@ fn list(_: &mut Session) -> Result<Value> {
 }
 
 /// The path `book.add` or `book.replace` stores for `path`, and whether it is a converted copy. A document is checked
-/// by loading it. An interchange file (IDML, or InDesign that is not a DesignCraft document) is refused without
+/// by loading it. An interchange file (IDML, or InDesign that is not a MOGA Diseño document) is refused without
 /// `convert_to`; with it, it is opened, saved as `convert_to` and closed through the file commands, so it imports as
 /// File › Open does. The source file is never written.
 #[cfg(not(target_arch = "wasm32"))]
@@ -1896,7 +1896,7 @@ pub fn specs() -> Vec<CommandSpec> {
             ok()
         }),
         cmd!(noundo "book.add", "Add Document", [], None,
-        "{path, at?: index, convertTo?: path, overwrite?: bool} or {paths: [path], at?: index} — insert the documents at `at` (default the end), in order; every file is checked before any is added. An interchange file (IDML, InDesign) needs convertTo with a single path: it is opened, saved there as a DesignCraft document (an existing file only with overwrite) and closed, and the copy is added; the source is never written → {added, convertedTo?}", has_book, add),
+        "{path, at?: index, convertTo?: path, overwrite?: bool} or {paths: [path], at?: index} — insert the documents at `at` (default the end), in order; every file is checked before any is added. An interchange file (IDML, InDesign) needs convertTo with a single path: it is opened, saved there as a MOGA Diseño document (an existing file only with overwrite) and closed, and the copy is added; the source is never written → {added, convertedTo?}", has_book, add),
         cmd!(noundo "book.replace", "Replace Document", [], None,
         "{index, path, convertTo?: path, overwrite?: bool} — the document at this zero-based index is replaced by `path` at the same position (and stays the style source if it was), checked and converted as book.add does; the same file changes nothing → {replaced, convertedTo?}", has_book, replace),
         cmd!(query "book.select", "Select Book Documents", [], None,

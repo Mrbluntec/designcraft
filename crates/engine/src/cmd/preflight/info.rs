@@ -171,7 +171,7 @@ pub static INFO: [Info; 27] = [
     info(
         "unsupportedTypography",
         "Setting not applied",
-        "The text has a typographic setting that DesignCraft keeps but does not apply, so it can look different from the application that made it.",
+        "The text has a typographic setting that MOGA Diseño keeps but does not apply, so it can look different from the application that made it.",
         &["Check the text on the page.", "Choose a setting that is supported."],
     )
     .styled(),

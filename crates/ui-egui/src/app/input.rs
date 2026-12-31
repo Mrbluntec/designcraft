@@ -21,7 +21,7 @@ impl DesignApp {
     }
 
     /// The framework's root values for this frame, from the app's: the layout direction of the interface language, and
-    /// the theme DesignCraft shows (with its rules), its variant, contrast and motion, so framework surfaces and the
+    /// the theme MOGA Diseño shows (with its rules), its variant, contrast and motion, so framework surfaces and the
     /// native ones draw from one resolved theme.
     fn root_env(&self) -> craft_ui_widgets::runtime::env::RootEnv {
         use craft_theme::{Contrast, ContrastChoice, MotionChoice};

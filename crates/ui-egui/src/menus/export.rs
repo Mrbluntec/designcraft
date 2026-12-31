@@ -41,7 +41,7 @@ pub(super) fn download_document(app: &mut DesignApp, after: super::run::After) -
     })
 }
 
-/// Download the document as `format`: an IDML package (images embedded), or DesignCraft's own
+/// Download the document as `format`: an IDML package (images embedded), or MOGA Diseño's own
 /// format.
 fn download_as(app: &mut DesignApp, format: designcraft_engine::SaveFormat) -> Result<Value, String> {
     let name = app.session.active().map(|d| format!("{}.{}", d.doc.title, format.extension())).ok_or("no document")?;

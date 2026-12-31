@@ -1,5 +1,5 @@
-//! What Copy of objects puts on the system clipboard for other processes: DesignCraft's own
-//! flavour (another DesignCraft pastes the objects exactly), craft-objects (the other Craft apps),
+//! What Copy of objects puts on the system clipboard for other processes: MOGA Diseño's own
+//! flavour (another MOGA Diseño pastes the objects exactly), craft-objects (the other Craft apps),
 //! a PDF of the objects on a page cropped to them (vector apps), a PNG picture of them (raster
 //! apps), and their stories' text when they hold any. A text copy of exactly one table, or of a
 //! selected cell range, also puts the table on it as craft-objects ([`copied_table`]).
@@ -14,7 +14,7 @@ use designcraft_geom::{Affine, Rect};
 use crate::Session;
 use crate::clipboard::{ClipSnapshot, objects};
 
-/// The system clipboard's formats for one copy, best first: DesignCraft's own flavour
+/// The system clipboard's formats for one copy, best first: MOGA Diseño's own flavour
 /// ([`PRIVATE_MIME`](crate::clipboard::PRIVATE_MIME)), craft-objects, PDF, PNG, text.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ClipboardFormats {
@@ -137,11 +137,11 @@ impl CopiedTable {
 }
 
 impl ClipboardFormats {
-    /// The flavours made without composing or rendering: DesignCraft's own and the text. Quick
+    /// The flavours made without composing or rendering: MOGA Diseño's own and the text. Quick
     /// enough for the UI thread, so Copy writes them at once and the rendered ones follow.
     pub fn unrendered(clip: &ClipSnapshot) -> Self {
         ClipboardFormats {
-            private: guarded("DesignCraft's own flavour", || crate::clipboard::encode_private(clip)),
+            private: guarded("MOGA Diseño's own flavour", || crate::clipboard::encode_private(clip)),
             text: guarded("text", || copied_text(&clip.doc)),
             ..Default::default()
         }
@@ -227,7 +227,7 @@ fn pdf(clip: &Document, cache: &Cache) -> Option<Vec<u8>> {
 const PNG_SCALE: f64 = 300.0 / 72.0;
 
 /// The picture's size in pixels for items with `bounds`, and the scale: 300 ppi, scaled down to
-/// the renderer's longest side and to the pixels DesignCraft's own Paste takes
+/// the renderer's longest side and to the pixels MOGA Diseño's own Paste takes
 /// ([`MAX_PASTED_PIXELS`](crate::cmd::MAX_PASTED_PIXELS)).
 fn png_size(bounds: Rect) -> Option<(u32, u32, f64)> {
     let (bw, bh) = (bounds.width().max(1.0), bounds.height().max(1.0));

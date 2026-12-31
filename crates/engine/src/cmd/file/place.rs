@@ -42,7 +42,7 @@ pub(super) fn file_place(s: &mut Session, p: &Value) -> Result<Value> {
     if color.is_some() && p.get("loadCursor").and_then(Value::as_bool) == Some(true) {
         return Err(bad("file.place", "colorProfile and renderingIntent apply to an image placed at once, not one loaded into the place cursor"));
     }
-    // A page of another layout (IDML or DesignCraft): its objects, as one group.
+    // A page of another layout (IDML or MOGA Diseño): its objects, as one group.
     let format = craft_file_formats::detect(&name, &bytes);
     if matches!(format, Some(craft_file_formats::Format::Idml | craft_file_formats::Format::DesignCraft)) {
         return place_layout_page(s, p, &bytes, format);
@@ -1023,7 +1023,7 @@ pub(super) fn place_contact_sheet(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"pages": count, "images": ids.len()}))
 }
 
-/// File › Place of an IDML or DesignCraft document: the objects of one page (`layoutPage`,
+/// File › Place of an IDML or MOGA Diseño document: the objects of one page (`layoutPage`,
 /// 1-based) grouped, top-left at x/y (default: the source position on the first page).
 fn place_layout_page(s: &mut Session, p: &Value, bytes: &[u8], format: Option<craft_file_formats::Format>) -> Result<Value> {
     const ID: &str = "file.place";

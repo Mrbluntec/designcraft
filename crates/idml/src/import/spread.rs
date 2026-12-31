@@ -113,7 +113,7 @@ impl<'r> Importer<'r> {
         if label.is_none() {
             // A colour given as numbers has no name to report.
             let shown = if value.chars().all(char::is_alphabetic) { value.as_str() } else { "custom" };
-            let warning = format!("the page colour label {shown} is not one DesignCraft has; its pages have no label of their own");
+            let warning = format!("the page colour label {shown} is not one MOGA Diseño has; its pages have no label of their own");
             if !self.warnings.contains(&warning) {
                 self.warnings.push(warning);
             }
@@ -264,7 +264,7 @@ impl<'r> Importer<'r> {
             let ov = p.override_list();
             let resolved: Vec<_> = ov.iter().map(|s| self.item_ids.get(*s).copied()).collect();
             pg.overridden = resolved.iter().flatten().copied().filter(|id| parent_items.contains(id)).collect();
-            // Old DesignCraft files listed parents only, even in lists of even length. Keep
+            // Old MOGA Diseño files listed parents only, even in lists of even length. Keep
             // those without warnings; otherwise require (parent, local copy or n) pairs.
             // Items of a kind that is not imported have no ItemId, but they are on the page.
             let unread: Vec<bool> = ov.iter().map(|s| self.unread_item_ids.contains(*s)).collect();
@@ -287,7 +287,7 @@ impl<'r> Importer<'r> {
                 }
             }
             if unresolved > 0 {
-                // A file written by DesignCraft since #2940 has an unused id for a deleted
+                // A file written by MOGA Diseño since #2940 has an unused id for a deleted
                 // override; when the page's copies are all linked already, nothing is lost.
                 if lost > 0 {
                     self.warnings.push(format!(

@@ -385,7 +385,7 @@ pub struct TextWrap {
     pub contour_path: Box<str>,
 }
 
-/// DesignCraft's default alpha threshold for Alpha Channel contour wraps.
+/// MOGA Diseño's default alpha threshold for Alpha Channel contour wraps.
 pub const DEFAULT_ALPHA_THRESHOLD: u8 = 25;
 
 // Two wraps sit in every graphic frame item: a larger wrap makes each item, and the stack of a

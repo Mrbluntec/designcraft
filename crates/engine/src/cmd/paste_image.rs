@@ -80,7 +80,7 @@ pub fn is_readable_vector(bytes: &[u8]) -> bool {
 }
 
 /// An image file's pixels: (width, height, unpremultiplied RGBA). `None` when it is not a raster
-/// DesignCraft reads or has more pixels than [`MAX_PASTED_PIXELS`].
+/// MOGA Diseño reads or has more pixels than [`MAX_PASTED_PIXELS`].
 pub fn pasted_pixels(bytes: &[u8]) -> Option<(u32, u32, Vec<u8>)> {
     let (w, h) = raster_size(bytes)?;
     check_pasted_size(w, h).ok()?;
@@ -134,7 +134,7 @@ fn paste_image(s: &mut Session, p: &Value) -> Result<Value> {
     let (pw, ph) = if vector {
         (0, 0)
     } else {
-        let (pw, ph) = raster_size(&bytes).ok_or_else(|| bad(ID, "the clipboard doesn't hold an image DesignCraft can read"))?;
+        let (pw, ph) = raster_size(&bytes).ok_or_else(|| bad(ID, "the clipboard doesn't hold an image MOGA Diseño can read"))?;
         check_pasted_size(pw, ph).map_err(|e| bad(ID, e))?;
         // The header can be whole while the pixels after it are cut off: decode the whole raster so
         // a damaged image is refused instead of stored.
@@ -178,7 +178,7 @@ fn paste_image(s: &mut Session, p: &Value) -> Result<Value> {
     let (nw, nh) = match natural {
         Some(size) => size,
         None if vector && designcraft_render::pdf_needs_password(&bytes) => return Err(bad(ID, designcraft_render::PASSWORD_PROTECTED)),
-        None if vector => return Err(bad(ID, "the clipboard doesn't hold a graphic DesignCraft can read")),
+        None if vector => return Err(bad(ID, "the clipboard doesn't hold a graphic MOGA Diseño can read")),
         None => (f64::from(pw), f64::from(ph)),
     };
     let w = nw.min(d.settings.page_width * 0.6);

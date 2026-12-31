@@ -204,7 +204,7 @@ impl<'r> Importer<'r> {
         };
     }
 
-    /// Custom footnote marks DesignCraft keeps in a document label (InDesign has no setting for
+    /// Custom footnote marks MOGA Diseño keeps in a document label (InDesign has no setting for
     /// them), with the numbering style under them. Marks past the caps, without text or naming a
     /// character style the file lacks are left out (a missing style: the mark keeps the
     /// reference's style alone). The label counts only while the file's style is still Symbols,

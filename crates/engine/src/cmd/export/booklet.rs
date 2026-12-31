@@ -112,7 +112,7 @@ fn request(s: &Session, p: &Value) -> Result<Request> {
         }
     }
     let p = &params;
-    // A booklet takes no colour handling: DesignCraft converts what `output` or grey asks for.
+    // A booklet takes no colour handling: MOGA Diseño converts what `output` or grey asks for.
     let colors = ColorPlan::parse(ID, p)?;
     if print {
         let said = colors.warnings().into_iter().filter(|w| Some(*w) != colors.idle_destination());

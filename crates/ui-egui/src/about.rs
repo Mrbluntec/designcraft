@@ -1,4 +1,4 @@
-//! Help › About DesignCraft: tabs About · Contributors · Models. About is the splash with the
+//! Help › About MOGA Diseño: tabs About · Contributors · Models. About is the splash with the
 //! ArtCraft mark, version, and community links (Discord first and largest), plus the other ArtCraft
 //! apps; Contributors and Models are the compiled-in credits (`crate::credits`).
 
@@ -137,7 +137,7 @@ mod framework {
         let mut next_tab = tab;
         let own = crate::dialogs::framework::own_windows(app);
         let shown = egui::Area::new(egui::Id::unique("about_framework_host")).order(egui::Order::Foreground).show(ctx, |ui| {
-            let dialog = FrameworkDialog::new(tr("About DesignCraft"))
+            let dialog = FrameworkDialog::new(tr("About MOGA Diseño"))
                 .id_salt("about_dialog")
                 .opened(Bind::bound(&mut opened))
                 .backdrop(Backdrop::None)
@@ -153,7 +153,7 @@ mod framework {
                 .show(ui, |ui, _| {
                     Stack::new().id_salt("about").fill_width().show(ui, |ui, _| {
                         let entries: Vec<Entry<String>> = ABOUT_TABS.iter().enumerate().map(|(i, l)| Entry::new(i.to_string(), tr(l))).collect();
-                        let out = Segmented::new(tr("About DesignCraft"), Bind::given(tab.to_string()), &entries).id_salt("about_tabs").show(ui);
+                        let out = Segmented::new(tr("About MOGA Diseño"), Bind::given(tab.to_string()), &entries).id_salt("about_tabs").show(ui);
                         if let Some(picked) = out.events.committed().and_then(|v| v.parse::<u8>().ok()) {
                             next_tab = picked;
                         }
@@ -182,10 +182,10 @@ mod framework {
             .id_salt("about_mark")
             .extent(PictureSize::Thumb(ThumbSize::Large))
             .show(ui);
-        // The channel's own name and version: DesignCraft (stable) or DesignCraft Nightly.
+        // The channel's own name and version: MOGA Diseño (stable) or MOGA Diseño Nightly.
         let channel = crate::channel::current();
         let app_name = match channel {
-            crate::channel::Channel::Stable => tr("DesignCraft"),
+            crate::channel::Channel::Stable => tr("MOGA Diseño"),
             crate::channel::Channel::NightlyV1 => channel.name().to_string(),
         };
         Text::new(app_name).role(TypeRole::Title).sizing(Sizing::FillWidth).show(ui);
@@ -213,7 +213,7 @@ mod framework {
             .sizing(Sizing::FillWidth)
             .show(ui);
         Row::new().id_salt("about_links").wrap(true).show(ui, |ui, _| {
-            for (text, key) in [("DesignCraft page", "appPage"), ("GitHub", "github"), ("getartcraft.com", "website"), ("Report an issue", "issues")]
+            for (text, key) in [("MOGA Diseño page", "appPage"), ("GitHub", "github"), ("getartcraft.com", "website"), ("Report an issue", "issues")]
             {
                 if Link::new(tr(text)).url(links::get(key).unwrap_or_default().to_string()).id_salt(key).show(ui).clicked() {
                     *open = Some(key);

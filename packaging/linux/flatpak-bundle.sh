@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repackage a DesignCraft Linux tarball as a single-file Flatpak bundle:
+# Repackage a MOGA Diseño Linux tarball as a single-file Flatpak bundle:
 #
 #   $DIST/designcraft-<version>-linux-<arch>.flatpak
 #
@@ -11,12 +11,12 @@
 # `appstreamcli compose`; the freedesktop runtime and SDK named in the manifest are
 # installed per-user from Flathub. Unless --no-test, the bundle is then installed per-user and
 # `designcraft-cli --version` is run inside the sandbox as a smoke test.
-# Manifest: packaging/linux/flatpak/ai.storyteller.designcraft.bundle.yml.
+# Manifest: packaging/linux/flatpak/ec.moga.diseno.bundle.yml.
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.designcraft
+APP_ID=ec.moga.diseno
 FLATPAK_ID="$APP_ID"
 # The remote indexes both app IDs on the stable ref branch; IDs isolate installations.
 FLATPAK_BRANCH=stable
@@ -51,7 +51,7 @@ for tool in flatpak flatpak-builder; do
   command -v "$tool" >/dev/null || { echo "error: $tool not found (apt install flatpak flatpak-builder librsvg2-common)" >&2; exit 1; }
 done
 
-echo "==> DesignCraft $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
+echo "==> MOGA Diseño $VERSION Flatpak bundle for $ARCH from $(basename "$TARBALL")"
 
 WORK="$CARGO_TARGET_DIR/flatpak-bundle"
 rm -rf "$WORK"
@@ -63,7 +63,7 @@ if [[ "$FLATPAK_ID" != "$APP_ID" ]]; then
   cat >"$WORK/stage/bin/designcraft" <<'WRAPPER'
 #!/bin/sh
 # Start the compiled nightly-v1 flavor inside the sandbox. The profile is the Launcher's protocol
-# and stays in this bundle's own per-app home (ai.storyteller.designcraft.nightly), never the
+# and stays in this bundle's own per-app home (ec.moga.diseno.nightly), never the
 # stable bundle's folder; the app refuses a DESIGNCRAFT_CONFIG_DIR override.
 set -eu
 real_bin=/app/libexec/designcraft
@@ -83,13 +83,13 @@ exec "$real_bin" --launch-profile nightly-v1 --profile-root "$profile_root" -- "
 WRAPPER
   chmod 755 "$WORK/stage/bin/designcraft"
   sed -e "s|^Icon=$APP_ID$|Icon=$FLATPAK_ID|" \
-      -e "s|^Name=DesignCraft$|Name=DesignCraft Nightly|" \
-      -e 's|^StartupWMClass=.*|StartupWMClass=ai.storyteller.designcraft.nightly-v1|' \
+      -e "s|^Name=MOGA Diseño$|Name=MOGA Diseño Nightly|" \
+      -e 's|^StartupWMClass=.*|StartupWMClass=ec.moga.diseno.nightly-v1|' \
       -e '/^MimeType=/d' \
       "$WORK/stage/share/applications/$APP_ID.desktop" >"$WORK/stage/share/applications/$FLATPAK_ID.desktop"
   rm -f "$WORK/stage/share/applications/$APP_ID.desktop"
   sed -e "s|<id>$APP_ID</id>|<id>$FLATPAK_ID</id>|g" \
-      -e "s|<name>DesignCraft</name>|<name>DesignCraft Nightly</name>|g" \
+      -e "s|<name>MOGA Diseño</name>|<name>MOGA Diseño Nightly</name>|g" \
       -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$FLATPAK_ID.desktop</launchable>|g" \
       -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$FLATPAK_ID</icon>|g" \
       "$WORK/stage/share/metainfo/$APP_ID.metainfo.xml" >"$WORK/stage/share/metainfo/$FLATPAK_ID.metainfo.xml"

@@ -327,7 +327,7 @@ fn labels_and_warnings_say_what_the_file_holds() {
                 let warned = |w: &str| summary["warnings"].as_array().unwrap().iter().any(|said| said == w);
                 assert_eq!(warned(DOUBLE_CONVERSION), !by_printer && (converted || mode == "gray"), "{what}: {summary}");
                 assert_eq!(warned(IDLE_DESTINATION), !converted && !destination.is_empty(), "{what}: {summary}");
-                let handling = if by_printer { "Let Printer Determine Colors" } else { "Let DesignCraft Determine Colors" };
+                let handling = if by_printer { "Let Printer Determine Colors" } else { "Let MOGA Diseño Determine Colors" };
                 assert_eq!(color_management(&summary, "colorHandling"), Some(handling), "{what}: {summary}");
                 assert_eq!(color_management(&summary, "printerProfile").is_some(), converted && mode != "gray", "{what}: {summary}");
                 assert_eq!(color_management(&summary, "pictures").is_some(), mode == "gray", "{what}: {summary}");

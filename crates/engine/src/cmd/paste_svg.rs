@@ -1,6 +1,6 @@
 //! Paste vector art copied in another app (Illustrator, VectorCraft, Figma, Inkscape) as editable
 //! paths, as InDesign pastes Illustrator art. Those apps put the copied objects on the system
-//! clipboard as SVG markup; each path becomes a DesignCraft path with its fill and stroke, groups
+//! clipboard as SVG markup; each path becomes a MOGA Diseño path with its fill and stroke, groups
 //! stay groups, gradients stay gradients, and text comes in as outlines.
 
 use std::collections::HashMap;
@@ -56,7 +56,7 @@ struct Paint {
     gradient: Option<GradientPaint>,
 }
 
-/// An SVG gradient as DesignCraft holds it: a gradient swatch plus a vector on the item, in points
+/// An SVG gradient as MOGA Diseño holds it: a gradient swatch plus a vector on the item, in points
 /// before the paste shift.
 #[derive(Clone)]
 struct GradientPaint {
@@ -120,9 +120,9 @@ struct StrokeStyle {
 struct Notes {
     /// Patterns, which paste as their first colour.
     patterns: usize,
-    /// Gradients with `spreadMethod` reflect or repeat (DesignCraft pads past the ends).
+    /// Gradients with `spreadMethod` reflect or repeat (MOGA Diseño pads past the ends).
     spread: usize,
-    /// Radial gradients with a focal point off their centre (DesignCraft's are centred).
+    /// Radial gradients with a focal point off their centre (MOGA Diseño's are centred).
     focus: usize,
     /// Radial gradients whose ellipse is rotated, sheared or too extreme to store.
     ellipses: usize,
@@ -604,7 +604,7 @@ mod tests {
         assert_eq!(circle.fill.radial_aspect, Some(1.0), "a circle stays a circle");
     }
 
-    /// A repeat spread, a focal point and a rotated ellipse aren't in DesignCraft's gradients:
+    /// A repeat spread, a focal point and a rotated ellipse aren't in MOGA Diseño's gradients:
     /// they paste as gradients, and say what they lost. A rotated circle loses nothing.
     #[test]
     fn gradient_features_beyond_the_model_paste_with_a_warning() {

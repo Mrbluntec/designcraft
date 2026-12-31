@@ -85,7 +85,7 @@ fn svg_fontdb() -> Arc<usvg::fontdb::Database> {
     .clone()
 }
 
-/// usvg options with DesignCraft's font database and family/PostScript fallback policy.
+/// usvg options with MOGA Diseño's font database and family/PostScript fallback policy.
 fn svg_options() -> usvg::Options<'static> {
     usvg::Options {
         fontdb: svg_fontdb(),

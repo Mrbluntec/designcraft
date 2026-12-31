@@ -1,14 +1,14 @@
 ---
 title: Command reference
-description: Every command DesignCraft scripts, the command line and AI assistants can run, with its parameters.
+description: Every command MOGA Diseño scripts, the command line and AI assistants can run, with its parameters.
 order: 10
 ---
 
 <!-- Generated from the command registry by `cargo xtask commands`. Edit the command's `params` text in crates/engine/src/cmd, not this page. -->
 
-Every command that a script, `designcraft-cli` or an AI assistant can run on a document, grouped by the first part of its id. [Automate DesignCraft with scripts](../guides/scripting.md) shows how to run them. The open DesignCraft window has more commands of its own, with ids that start with `app.`, `view.` or `window.`. A script run in the window can use those too, but this page doesn't list them.
+Every command that a script, `designcraft-cli` or an AI assistant can run on a document, grouped by the first part of its id. [Automate MOGA Diseño with scripts](../guides/scripting.md) shows how to run them. The open MOGA Diseño window has more commands of its own, with ids that start with `app.`, `view.` or `window.`. A script run in the window can use those too, but this page doesn't list them.
 
-This page is generated from DesignCraft's source code and can list commands that are newer than your installed version. To see the commands your version has, run `designcraft-cli commands`, or `designcraft-cli describe COMMAND` for one command.
+This page is generated from MOGA Diseño's source code and can list commands that are newer than your installed version. To see the commands your version has, run `designcraft-cli commands`, or `designcraft-cli describe COMMAND` for one command.
 
 How to read an entry:
 
@@ -178,7 +178,7 @@ How to read an entry:
 **Community & Project Links**
 
 ```text
-{} → {discord, website, appPage, github, issues} (ArtCraft Discord, website, DesignCraft page and repository)
+{} → {discord, website, appPage, github, issues} (ArtCraft Discord, website, MOGA Diseño page and repository)
 ```
 
 ## article
@@ -238,7 +238,7 @@ How to read an entry:
 **Add Document**
 
 ```text
-{path, at?: index, convertTo?: path, overwrite?: bool} or {paths: [path], at?: index} — insert the documents at `at` (default the end), in order; every file is checked before any is added. An interchange file (IDML, InDesign) needs convertTo with a single path: it is opened, saved there as a DesignCraft document (an existing file only with overwrite) and closed, and the copy is added; the source is never written → {added, convertedTo?}
+{path, at?: index, convertTo?: path, overwrite?: bool} or {paths: [path], at?: index} — insert the documents at `at` (default the end), in order; every file is checked before any is added. An interchange file (IDML, InDesign) needs convertTo with a single path: it is opened, saved there as a MOGA Diseño document (an existing file only with overwrite) and closed, and the copy is added; the source is never written → {added, convertedTo?}
 ```
 
 ### `book.close`
@@ -1246,7 +1246,7 @@ How to read an entry:
 **Export PowerPoint…** · menu: File
 
 ```text
-{path?, pages?: "1-3,5" | [1,3] (1-based positions; default all), pageNumbering?: absolute|section (how a string `pages` names pages: absolute, the default, by position; section, as the page box names them: page names such as ii, Prefix:N for page N of the section with that prefix, a prefix alone for its whole section, +n for the n-th page whatever its name; names match without case and Prefix:N- ends with that section), lineBreaks?: keep|reflow (keep: DesignCraft's lines, spacing and leading; reflow: one box per frame, PowerPoint sets the lines), rasterize?: bool (default true: objects PowerPoint can't show — placed PDF/EPS, type on a path, some effects — go in as 300 ppi images), embedFonts?: bool (default false, as PowerPoint's own save does; true embeds the TrueType fonts whose licences allow it), title?, author?} — every page as a slide of editable shapes, pictures, text boxes and tables → {path, bytes, slides, warnings} (no path: {base64, …}); skippedHidden: how many pages on hidden spreads were left out, when there are any
+{path?, pages?: "1-3,5" | [1,3] (1-based positions; default all), pageNumbering?: absolute|section (how a string `pages` names pages: absolute, the default, by position; section, as the page box names them: page names such as ii, Prefix:N for page N of the section with that prefix, a prefix alone for its whole section, +n for the n-th page whatever its name; names match without case and Prefix:N- ends with that section), lineBreaks?: keep|reflow (keep: MOGA Diseño's lines, spacing and leading; reflow: one box per frame, PowerPoint sets the lines), rasterize?: bool (default true: objects PowerPoint can't show — placed PDF/EPS, type on a path, some effects — go in as 300 ppi images), embedFonts?: bool (default false, as PowerPoint's own save does; true embeds the TrueType fonts whose licences allow it), title?, author?} — every page as a slide of editable shapes, pictures, text boxes and tables → {path, bytes, slides, warnings} (no path: {base64, …}); skippedHidden: how many pages on hidden spreads were left out, when there are any
 ```
 
 ### `file.exportPresets`
@@ -1334,7 +1334,7 @@ How to read an entry:
 **Open…** · menu: File · shortcut: `Cmd+O`
 
 ```text
-{path, askProfiles?: bool (apply no colour-management policy to a model whose case has its Ask toggle on, and list it under profileQuestions), profiles?: {rgb?, cmyk?: keep|convert|discard} (overrides the policies and Ask)} — a DesignCraft or IDML file (recognised by its content, so the extension may be missing), or an InDesign .indd/.indt (recognised by its signature or extension, converted to IDML; its conversion warnings join `warnings`); the fonts in a `Document Fonts` folder beside it load first → {index, documentFonts: faces loaded, warnings: font files skipped, GREP styles whose pattern can't compile, Based on Parent links cleared and, for IDML and InDesign files, package parts missing; warningItems (IDML and InDesign files): per warning, the id of the frame it is about, or null; colorProfiles: {rgb, cmyk: {document, working, action: none|kept|dropped|converted|missing}}, profileQuestions?: [{model: rgb|cmyk, kind: mismatch|missing, document, working}], wordListConflicts: words the document's hyphenation exceptions and the user dictionaries' (for a language its text uses, or All Languages) break differently, counted while Compose Using is `both`}
+{path, askProfiles?: bool (apply no colour-management policy to a model whose case has its Ask toggle on, and list it under profileQuestions), profiles?: {rgb?, cmyk?: keep|convert|discard} (overrides the policies and Ask)} — a MOGA Diseño or IDML file (recognised by its content, so the extension may be missing), or an InDesign .indd/.indt (recognised by its signature or extension, converted to IDML; its conversion warnings join `warnings`); the fonts in a `Document Fonts` folder beside it load first → {index, documentFonts: faces loaded, warnings: font files skipped, GREP styles whose pattern can't compile, Based on Parent links cleared and, for IDML and InDesign files, package parts missing; warningItems (IDML and InDesign files): per warning, the id of the frame it is about, or null; colorProfiles: {rgb, cmyk: {document, working, action: none|kept|dropped|converted|missing}}, profileQuestions?: [{model: rgb|cmyk, kind: mismatch|missing, document, working}], wordListConflicts: words the document's hyphenation exceptions and the user dictionaries' (for a language its text uses, or All Languages) break differently, counted while Compose Using is `both`}
 ```
 
 ### `file.openBytes`
@@ -1342,7 +1342,7 @@ How to read an entry:
 **Open Bytes**
 
 ```text
-{name, base64, askProfiles?, profiles? (as file.open)} — DesignCraft JSON, an IDML package or an InDesign .indd/.indt → {index, warnings, colorProfiles, profileQuestions? (as file.open)}
+{name, base64, askProfiles?, profiles? (as file.open)} — MOGA Diseño JSON, an IDML package or an InDesign .indd/.indt → {index, warnings, colorProfiles, profileQuestions? (as file.open)}
 ```
 
 ### `file.openIdml`
@@ -1358,7 +1358,7 @@ How to read an entry:
 **Open Package**
 
 ```text
-{files: [{path, base64}], askProfiles?, profiles? (as file.open)} — a package folder handed over as files (the web build can't look beside a file): opens its document (DesignCraft, IDML or InDesign; the one nearest the top) with the fonts of the `Document Fonts` folder beside it, for that document alone (as file.open loads them beside a file). A zip of a package given to file.openBytes opens the same way → {index, document: its path, documentFonts: faces loaded, warnings, colorProfiles, profileQuestions? (as file.open)}
+{files: [{path, base64}], askProfiles?, profiles? (as file.open)} — a package folder handed over as files (the web build can't look beside a file): opens its document (MOGA Diseño, IDML or InDesign; the one nearest the top) with the fonts of the `Document Fonts` folder beside it, for that document alone (as file.open loads them beside a file). A zip of a package given to file.openBytes opens the same way → {index, document: its path, documentFonts: faces loaded, warnings, colorProfiles, profileQuestions? (as file.open)}
 ```
 
 ### `file.openRecent`
@@ -3664,7 +3664,7 @@ How to read an entry:
 **Import Presets**
 
 ```text
-{kind?, path?|base64?, name? (the file name; its stem names the preset), onConflict?: rename|replace|skip = rename, into?: user|document = user} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warning?}: a preset file (`kind` defaults to the file's), or the presets of `kind` a DesignCraft document keeps. A name a built-in has is always renamed. A preset that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. A preset with the same name and settings is left (`unchanged`). Importing into the document is an undo step. `warning` says when this version does nothing with presets of the kind
+{kind?, path?|base64?, name? (the file name; its stem names the preset), onConflict?: rename|replace|skip = rename, into?: user|document = user} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warning?}: a preset file (`kind` defaults to the file's), or the presets of `kind` a MOGA Diseño document keeps. A name a built-in has is always renamed. A preset that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. A preset with the same name and settings is left (`unchanged`). Importing into the document is an undo step. `warning` says when this version does nothing with presets of the kind
 ```
 
 ### `preset.kinds`
@@ -5400,7 +5400,7 @@ How to read an entry:
 **Load Trap Presets**
 
 ```text
-{path?|base64?, name? (the file name; a preset file's stem names its preset), onConflict?: rename|replace|skip = rename, dryRun?: bool} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warnings?}: adds the trap presets a DesignCraft document keeps, or the one in a preset file (.json), to the active document. The built-ins aren't loaded: a document's own `[Default]` is skipped, and a warning says so. IDML trap presets aren't read. A preset of the document that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. `dryRun: true` loads nothing and returns {conflicts: [names]}, the names the active document has with other settings
+{path?|base64?, name? (the file name; a preset file's stem names its preset), onConflict?: rename|replace|skip = rename, dryRun?: bool} → {kind, added, replaced, renamed: [{from, to}], skipped, unchanged, errors: [{name, message}], warnings?}: adds the trap presets a MOGA Diseño document keeps, or the one in a preset file (.json), to the active document. The built-ins aren't loaded: a document's own `[Default]` is skipped, and a warning says so. IDML trap presets aren't read. A preset of the document that this version can't read is never replaced: the incoming one takes another name, or is left out with `skip`. `dryRun: true` loads nothing and returns {conflicts: [names]}, the names the active document has with other settings
 ```
 
 ### `trap.presetReset`

@@ -8,9 +8,9 @@ pub const APP: &str = "designcraft";
 pub const DISCORD: &str = "https://discord.gg/artcraft";
 /// The ArtCraft website.
 pub const WEBSITE: &str = "https://getartcraft.com";
-/// DesignCraft's page on the ArtCraft website.
+/// MOGA Diseño's page on the ArtCraft website.
 pub const APP_PAGE: &str = "https://getartcraft.com/apps/designcraft";
-/// DesignCraft's source repository.
+/// MOGA Diseño's source repository.
 pub const GITHUB: &str = "https://github.com/storytold/designcraft";
 /// Where to report bugs and request features.
 pub const ISSUES: &str = "https://github.com/storytold/designcraft/issues";

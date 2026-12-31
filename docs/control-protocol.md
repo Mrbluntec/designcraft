@@ -25,14 +25,14 @@ its request line is rejected first. At most 16 connections are served at once; f
 line and are closed. Clients that get an error reply should reconnect. The port has no authentication,
 so only enable it while you use it. Transport: `apps/designcraft/src/control_server.rs`.
 
-**The agents channel.** While agents may use DesignCraft (*Preferences › AI Agents › Let AI agents use this window*;
+**The agents channel.** While agents may use MOGA Diseño (*Preferences › AI Agents › Let AI agents use this window*;
 with the suite's AI-MCP flag, the ArtCraft Launcher's switch instead), the window also serves the same methods on a
 second loopback port, for agents (plain `designcraft-cli mcp`, [mcp.md](mcp.md#in-the-open-designcraft-window)).
 That port is the shared Craft server (`craft_automation::agents::AgentLink`): each connection must sign in first
 with the challenge handshake (`auth.challenge {clientNonce}` answered with `{serverNonce, serverProof}`, then
 `auth {proof}`) against the token in `agent-control.token` in the settings folder; `agent-connection.json` beside it
 names the port and the app's process id. A request line there is at most 1 MiB and a reply at most 8 MiB. Every
-request on it runs inside the agent folders (by default `Documents/ArtCraft/Agents/DesignCraft`): a file it reads or
+request on it runs inside the agent folders (by default `Documents/ArtCraft/Agents/MOGA Diseño`): a file it reads or
 writes elsewhere is refused (fixed paths that are not agent input, such as the installed fonts `file.package` copies,
 are not checked; the package it writes is), as is input it queues that would, and it can't change the agent settings
 (`app.agentSettings`, Preferences). A window started with `--control` doesn't open the agents channel.
@@ -128,9 +128,9 @@ to finish before retrying a request that would exceed the pending-event limit.
 
 ## Interface theme
 
-DesignCraft's interface colours come from the Craft suite's shared themes, so a theme picked here shows in every
+MOGA Diseño's interface colours come from the Craft suite's shared themes, so a theme picked here shows in every
 Craft app that follows the suite. These UI commands run through `engine.execute`; the Appearance menu (in Window
-on Windows and Linux, in the DesignCraft menu on macOS) and `ui.set` call them too. Each takes effect at once and is saved, as an OK in Preferences is; none
+on Windows and Linux, in the MOGA Diseño menu on macOS) and `ui.set` call them too. Each takes effect at once and is saved, as an OK in Preferences is; none
 has a draft or a Cancel.
 
 | Command | Params | What it does |
@@ -139,18 +139,18 @@ has a draft or a Cancel.
 | `window.appearanceMode` | `{mode: light\|dark\|system\|next, scope?}` | The mode. `next` is the other of light and dark from the mode shown (Appearance › Next Mode) |
 | `window.contrast` | `{contrast: standard\|high\|system\|toggle, scope?}` | The contrast (scope as below). `toggle` sets high, or standard while high is chosen |
 | `window.motion` | `{motion: full\|reduced\|system, scope?}` | Motion (scope as below) |
-| `window.appearance` | — | `{suite, app, applies, shown, notices, conflict, themes}`: the suite's choice with defaults filled in (`themeLight`, `themeDark`, `mode`, `contrast`, `motion`); DesignCraft's own choice (`themeLight`, `themeDark`, `mode`, `contrast`, `motion`, each null when not set) or null; `applies` (`app` while DesignCraft has its own choice); what shows (`theme`, `name`, `mode`, `contrast`, `motion`); `notices` (`unknownTheme`, `onlyVariant`, `systemSilent`: why the theme or mode shown differs from the choice); `conflict` (another Craft app's choice blocked the last change); `favorites` (the suite's favourite theme ids, shared by every Craft app); `themes` (`id`, `name`, `variants`, `source: builtin\|library`) |
+| `window.appearance` | — | `{suite, app, applies, shown, notices, conflict, themes}`: the suite's choice with defaults filled in (`themeLight`, `themeDark`, `mode`, `contrast`, `motion`); MOGA Diseño's own choice (`themeLight`, `themeDark`, `mode`, `contrast`, `motion`, each null when not set) or null; `applies` (`app` while MOGA Diseño has its own choice); what shows (`theme`, `name`, `mode`, `contrast`, `motion`); `notices` (`unknownTheme`, `onlyVariant`, `systemSilent`: why the theme or mode shown differs from the choice); `conflict` (another Craft app's choice blocked the last change); `favorites` (the suite's favourite theme ids, shared by every Craft app); `themes` (`id`, `name`, `variants`, `source: builtin\|library`) |
 | `window.appearanceApplyMine` | — | Sends the change another app's choice blocked again, as Preferences' Apply Mine does; an error when nothing was blocked |
 | `window.brightness` | `{brightness: dark\|mediumDark\|mediumLight\|light\|highContrast, scope?}` | The earlier interface levels: each picks its theme, mode and contrast. An unknown level is an error |
 
 `scope: "suite"` changes every Craft app that follows the suite, and clears the fields it sets from every app's own
-choice. `scope: "app"` changes DesignCraft alone: its own choice is its entry in the suite's selection, its fields lie
+choice. `scope: "app"` changes MOGA Diseño alone: its own choice is its entry in the suite's selection, its fields lie
 over the suite's, and a field it doesn't set follows the suite. Without `scope`, `window.theme`,
-`window.appearanceMode` and `window.brightness` change DesignCraft's own choice while it has one (`window.appearance`
+`window.appearanceMode` and `window.brightness` change MOGA Diseño's own choice while it has one (`window.appearance`
 reports `applies: "app"`), so a pick always shows; else the suite's. `window.contrast` and `window.motion` change
-DesignCraft's own field while it sets one, else the suite's. `ui.set` follows the same rule. The Appearance menu's rows always change DesignCraft's own choice
+MOGA Diseño's own field while it sets one, else the suite's. `ui.set` follows the same rule. The Appearance menu's rows always change MOGA Diseño's own choice
 (`scope: "app"`); Preferences' Appearance group chooses with its Apply to row.
-`window.theme {theme: null, scope: "app"}` clears DesignCraft's own choice, so it follows the suite in every field.
+`window.theme {theme: null, scope: "app"}` clears MOGA Diseño's own choice, so it follows the suite in every field.
 
 ## Control panel
 
@@ -239,7 +239,7 @@ read as `anchor`.
   `move {target, zone?, before?}`, `setStackOpen {open}`, `resizeStack {height}` and
   `resizeSplit {path, size}`, with `rect` as `[x, y, width, height]`.
 - `window.panel.window` (a panel into or out of its own window) and `window.workspace.lock` are
-  not available in DesignCraft and return an error.
+  not available in MOGA Diseño and return an error.
 - `window.collapseToIcons` collapses every dock column to icons.
 
 Panel IDs are stable across themes. Invalid IDs, non-finite or invalid geometry, and

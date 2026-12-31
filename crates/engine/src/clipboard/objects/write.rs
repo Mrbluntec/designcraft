@@ -1,6 +1,6 @@
 //! A clipping's objects as a craft-objects payload.
 //!
-//! The core leaves out what only DesignCraft draws; it rides in DesignCraft's private flavour:
+//! The core leaves out what only MOGA Diseño draws; it rides in MOGA Diseño's private flavour:
 //! effects, stripe, wavy and hashed stroke types (written as solid strokes), gap colours,
 //! overprint, text wrap, object styles, layers, nonprinting, live corners as options (their shape
 //! is baked into the path), interactive features (buttons, form fields, media, object states),
@@ -35,7 +35,7 @@ pub(super) struct Writer<'a> {
 }
 
 pub(super) fn payload(snap: &ClipSnapshot, cache: &designcraft_compose::Cache) -> co::Payload {
-    let generator = co::Generator { app: "DesignCraft".into(), version: env!("CARGO_PKG_VERSION").into() };
+    let generator = co::Generator { app: "MOGA Diseño".into(), version: env!("CARGO_PKG_VERSION").into() };
     let doc = on_path_text_on_one_subpath(&snap.doc);
     let doc = doc.as_ref().unwrap_or(&snap.doc);
     let mut w = Writer::new(doc, cache, generator);
@@ -73,7 +73,7 @@ fn source_page(sp: &Spread, bounds: Option<Rect>) -> Option<&Page> {
 /// out, on the page it overlaps most, in that page's points; a table laid out in no frame sits at
 /// the origin with no page.
 pub(super) fn table_payload(doc: &Document, cache: &designcraft_compose::Cache, host: StoryId, table: &Table) -> co::Payload {
-    let generator = co::Generator { app: "DesignCraft".into(), version: env!("CARGO_PKG_VERSION").into() };
+    let generator = co::Generator { app: "MOGA Diseño".into(), version: env!("CARGO_PKG_VERSION").into() };
     let mut w = Writer::new(doc, cache, generator);
     let (written, _) = super::table::table_out(&mut w, host, table);
     let size = Rect::new(0.0, 0.0, written.columns.iter().sum(), written.rows.iter().map(|r| r.height).sum());
@@ -148,7 +148,7 @@ fn table_png(doc: &Document, cache: &designcraft_compose::Cache, table: &Table, 
     Some((png, to_table))
 }
 
-/// craft-objects lays text on a path along one subpath; DesignCraft along all of a compound path's.
+/// craft-objects lays text on a path along one subpath; MOGA Diseño along all of a compound path's.
 /// The clipping with each on-path text frame cut to its first subpath, so the frame written, the
 /// start and end measured on it and the outlines composed along it agree; `None` when no on-path
 /// text frame has more than one subpath.
@@ -207,7 +207,7 @@ pub(super) fn blend(b: designcraft_color::BlendMode) -> co::BlendMode {
     }
 }
 
-/// A DesignCraft colour in the format's terms. DesignCraft's grey is ink (0 is white), the
+/// A MOGA Diseño colour in the format's terms. MOGA Diseño's grey is ink (0 is white), the
 /// format's is light (0 is black).
 pub(super) fn colour(c: Color) -> co::Colour {
     let (space, components) = match c {
@@ -327,7 +327,7 @@ impl<'a> Writer<'a> {
         Some(self.path(subpaths(&path), fills, strokes))
     }
 
-    /// `content` in frame `it`: the frame's fill below it and its stroke above, as DesignCraft
+    /// `content` in frame `it`: the frame's fill below it and its stroke above, as MOGA Diseño
     /// draws a frame. The nodes are in the frame's inner space.
     pub(super) fn framed(&mut self, it: &Item, content: co::Node) -> co::Node {
         let (path, bp) = outline(it);

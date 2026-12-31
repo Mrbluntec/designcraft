@@ -1,4 +1,4 @@
-//! DesignCraft's own icon set, embedded: `assets/icons/<name>.svg`, recorded in `ASSETS.md`.
+//! MOGA Diseño's own icon set, embedded: `assets/icons/<name>.svg`, recorded in `ASSETS.md`.
 
 use craft_ui::primitives::AppIcons;
 

@@ -278,7 +278,7 @@ impl RasterPdf {
         let kids: Vec<String> = (0..self.pages).map(|page| format!("{} 0 R", FIXED_OBJECTS + page * PAGE_OBJECTS + 1)).collect();
         self.object(2, &format!("<</Type/Pages/Count {}/Kids[{}]>>", self.pages, kids.join(" ")));
         let title: String = title.encode_utf16().map(|unit| format!("{unit:04X}")).collect();
-        self.object(3, &format!("<</Title<FEFF{title}>/Creator(DesignCraft)/Producer(DesignCraft)>>"));
+        self.object(3, &format!("<</Title<FEFF{title}>/Creator(MOGA Diseño)/Producer(MOGA Diseño)>>"));
         let start = self.bytes.len();
         let mut end = format!("xref\n0 {}\n0000000000 65535 f \n", self.offsets.len() + 1);
         for offset in &self.offsets {

@@ -425,7 +425,7 @@ fn page_and_bounds_are_in_the_points_of_the_page_the_objects_are_on() {
     }
 }
 
-/// The format's grey is light (0 black, 1 white) and DesignCraft's is ink (0 white). The payload is
+/// The format's grey is light (0 black, 1 white) and MOGA Diseño's is ink (0 white). The payload is
 /// built by hand, so a conversion left out of both the writer and the reader can't pass.
 #[test]
 fn grey_is_light_in_the_payload_and_ink_in_the_document() {

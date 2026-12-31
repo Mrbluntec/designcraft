@@ -126,7 +126,7 @@ pub fn profile_fact(used: &Resolved) -> String {
         Source::Document => "kept in the document",
     };
     if let Some(unreadable) = &used.unreadable {
-        return format!("{} ({source}; the document's own profile {unreadable} can't be read, it may come from a newer DesignCraft)", used.name);
+        return format!("{} ({source}; the document's own profile {unreadable} can't be read, it may come from a newer MOGA Diseño)", used.name);
     }
     match &used.missing {
         Some(missing) => format!("{} ({source}; the profile {missing} chosen for the document was not found)", used.name),
@@ -291,7 +291,7 @@ impl Report {
         out
     }
 
-    /// The report as an A4 PDF, set by DesignCraft itself. A character the font lacks is a "?".
+    /// The report as an A4 PDF, set by MOGA Diseño itself. A character the font lacks is a "?".
     pub fn pdf(&self) -> Result<Vec<u8>> {
         let lines = self.lines();
         let face = FontDb::global().face(FAMILY, "Regular");

@@ -13,7 +13,7 @@ use crate::fonts::Fonts;
 use crate::model::{Media, Slide};
 use crate::{PptxError, PptxOptions, Result};
 
-/// Preserve fractional DesignCraft opacity in DrawingML instead of rounding it through 8-bit alpha.
+/// Preserve fractional MOGA Diseño opacity in DrawingML instead of rounding it through 8-bit alpha.
 pub(crate) fn color_with_opacity(color: designcraft_color::Color, opacity: f32) -> craft_pptx::ColorRef {
     let [r, g, b, _] = color.to_rgba8(1.0);
     let color = craft_pptx::ColorRef::rgb(craft_pptx::Rgba::rgb(r, g, b));
@@ -359,7 +359,7 @@ impl<'a> Exporter<'a> {
         })
     }
 
-    /// An sRGB color in the shared PresentationML model, with DesignCraft tint and opacity applied.
+    /// An sRGB color in the shared PresentationML model, with MOGA Diseño tint and opacity applied.
     pub(crate) fn model_color(&self, swatch: &str, tint: f32, alpha: f32) -> Option<craft_pptx::ColorRef> {
         if let Some(gradient) = resolve_gradient(&self.doc.swatches, swatch) {
             let (_, color, gradient_alpha) = gradient.expanded_stops().into_iter().next()?;

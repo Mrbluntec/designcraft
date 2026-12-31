@@ -822,9 +822,9 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
         "script" => &[OpenFilter { name: "Script", extensions: &["dcscript", "txt", "json"] }],
         "shortcuts" => &[OpenFilter { name: "Shortcut set (JSON, InDesign text)", extensions: &["json", "txt"] }],
         // A preset file, or a document whose embedded presets Import… takes: every extension
-        // `craft_file_formats` gives a DesignCraft document.
+        // `craft_file_formats` gives a MOGA Diseño document.
         "presets" => &[
-            OpenFilter { name: "DesignCraft presets", extensions: &["json", "designcraft", "dcdoc"] },
+            OpenFilter { name: "MOGA Diseño presets", extensions: &["json", "designcraft", "dcdoc"] },
             OpenFilter { name: "All files", extensions: &[ALL_FILES] },
         ],
         "icc" => &[OpenFilter { name: "ICC profile", extensions: &["icc", "icm"] }],
@@ -878,15 +878,15 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
         ],
         // A document the Book panel adds, or a document to load styles from: a book is not one.
         "document" | "styles" => &[
-            OpenFilter { name: "DesignCraft, IDML or InDesign", extensions: &["designcraft", "idml", "indd", "indt"] },
-            OpenFilter { name: "DesignCraft", extensions: &["designcraft"] },
+            OpenFilter { name: "MOGA Diseño, IDML or InDesign", extensions: &["designcraft", "idml", "indd", "indt"] },
+            OpenFilter { name: "MOGA Diseño", extensions: &["designcraft"] },
             OpenFilter { name: "InDesign Markup (IDML)", extensions: &["idml"] },
             OpenFilter { name: "InDesign document or template (INDD, INDT)", extensions: &["indd", "indt"] },
             OpenFilter { name: "All files", extensions: &[ALL_FILES] },
         ],
         _ => &[
-            OpenFilter { name: "DesignCraft, Book, IDML or InDesign", extensions: &["designcraft", "dcbook", "idml", "indd", "indt"] },
-            OpenFilter { name: "DesignCraft", extensions: &["designcraft"] },
+            OpenFilter { name: "MOGA Diseño, Book, IDML or InDesign", extensions: &["designcraft", "dcbook", "idml", "indd", "indt"] },
+            OpenFilter { name: "MOGA Diseño", extensions: &["designcraft"] },
             OpenFilter { name: "Book", extensions: &["dcbook"] },
             OpenFilter { name: "InDesign Markup (IDML)", extensions: &["idml"] },
             OpenFilter { name: "InDesign document or template (INDD, INDT)", extensions: &["indd", "indt"] },

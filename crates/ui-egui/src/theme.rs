@@ -1,4 +1,4 @@
-//! DesignCraft's interface colours (a view over the resolved suite theme, see [`crate::appearance`]), fonts and
+//! MOGA Diseño's interface colours (a view over the resolved suite theme, see [`crate::appearance`]), fonts and
 //! egui style.
 
 use std::sync::Arc;
@@ -102,13 +102,13 @@ fn color(c: craft_theme::Rgba) -> Color32 {
 }
 
 impl Tokens {
-    /// The tokens of an old brightness level: the suite theme it maps to, with DesignCraft's rules
+    /// The tokens of an old brightness level: the suite theme it maps to, with MOGA Diseño's rules
     /// ([`crate::appearance::level_look`]).
     pub fn for_brightness(b: Brightness) -> Self {
         crate::appearance::level_look(b).tokens
     }
 
-    /// DesignCraft's colours from a resolved suite theme shown in `mode` and `contrast`; `ruler` is the ruler fill,
+    /// MOGA Diseño's colours from a resolved suite theme shown in `mode` and `contrast`; `ruler` is the ruler fill,
     /// which no suite token carries.
     pub fn from_resolved(t: &craft_theme::Tokens, mode: craft_theme::Mode, contrast: craft_theme::Contrast, ruler: craft_theme::Rgba) -> Self {
         use craft_theme::ColorToken as C;
@@ -990,10 +990,10 @@ mod japanese_font_tests {
             // (egui's has_glyph reports false for characters of the face that also supplies the
             // replacement glyph, as Source Sans Semibold does in the semibold stack.)
             let body = egui::FontId::new(13.0, egui::FontFamily::Proportional);
-            assert!(fonts.has_glyphs(&body, "DesignCraft"));
+            assert!(fonts.has_glyphs(&body, "MOGA Diseño"));
             for family in families() {
                 let font = egui::FontId::new(13.0, family);
-                let galley = fonts.layout_no_wrap("日本語 DesignCraft".into(), font, egui::Color32::WHITE);
+                let galley = fonts.layout_no_wrap("日本語 MOGA Diseño".into(), font, egui::Color32::WHITE);
                 assert!(galley.size().x > 0.0);
             }
         });

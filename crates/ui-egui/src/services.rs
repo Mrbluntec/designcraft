@@ -66,7 +66,7 @@ pub type ClipboardWriteFn = Box<dyn FnMut(designcraft_engine::cmd::ClipboardForm
 /// it; while it does, its window answers the failed write's copy, the copy made last.
 pub type ClipboardOwnFn = Box<dyn FnMut() -> Option<designcraft_engine::clipboard::OwnCopy>>;
 
-/// The first of the given object flavours the system clipboard holds (DesignCraft's own,
+/// The first of the given object flavours the system clipboard holds (MOGA Diseño's own,
 /// craft-objects), with its MIME type, read within what is left of [`CLIPBOARD_WAIT`] (the
 /// duration); `None` when it holds none or does not answer in time.
 pub type ClipboardObjectsFn = Box<dyn FnMut(&'static [&'static str], std::time::Duration) -> Option<(String, Vec<u8>)>>;
@@ -124,7 +124,7 @@ pub struct Services {
     /// The copy made in this process, while the system clipboard still holds it, so Paste pastes
     /// it exactly rather than one of its flavours.
     pub clipboard_own: Option<ClipboardOwnFn>,
-    /// Objects another DesignCraft or another Craft app copied, read before the public formats.
+    /// Objects another MOGA Diseño or another Craft app copied, read before the public formats.
     pub clipboard_objects: Option<ClipboardObjectsFn>,
     /// Keeps the undecorated window borderless, so the content and the pointer stay aligned
     /// (Windows custom title bar, #1295). `None` when the window is decorated or the platform

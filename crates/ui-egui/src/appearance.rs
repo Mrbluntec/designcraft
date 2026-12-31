@@ -1,12 +1,12 @@
-//! The interface theme: the Craft suite's shared selection, DesignCraft's own record of it, and the one resolved
-//! theme that both the framework's widgets and DesignCraft's own drawing take their colours from.
+//! The interface theme: the Craft suite's shared selection, MOGA Diseño's own record of it, and the one resolved
+//! theme that both the framework's widgets and MOGA Diseño's own drawing take their colours from.
 //!
-//! What shows, field by field: DesignCraft's own choice (its entry in the suite's selection), else the suite's chosen
-//! field, else DesignCraft's record of an earlier choice (a migrated brightness level, or what it showed last), else
-//! [`defaults`]. The framework's widgets follow the chosen size and text size ([`Appearance::frame`]); DesignCraft's
+//! What shows, field by field: MOGA Diseño's own choice (its entry in the suite's selection), else the suite's chosen
+//! field, else MOGA Diseño's record of an earlier choice (a migrated brightness level, or what it showed last), else
+//! [`defaults`]. The framework's widgets follow the chosen size and text size ([`Appearance::frame`]); MOGA Diseño's
 //! own drawing stays Compact at the default text size.
 //!
-//! DesignCraft adjusts a few colours of every theme the same way (selected rows, pasteboard, pressed tools, the
+//! MOGA Diseño adjusts a few colours of every theme the same way (selected rows, pasteboard, pressed tools, the
 //! ruler): they are computed from the theme's own panel, accent and text, and laid over the theme as `apps.designcraft`
 //! pins on a copy of it, which the framework resolves too. High contrast shows the suite's own colours.
 
@@ -39,7 +39,7 @@ fn theme_id(id: &str) -> ThemeId {
     ThemeId::parse(id).unwrap_or_else(|_| ThemeId::suite_default())
 }
 
-/// What DesignCraft shows for every field nobody chose: ArtCraft in the dark mode (InDesign's Medium Dark), Pro in
+/// What MOGA Diseño shows for every field nobody chose: ArtCraft in the dark mode (InDesign's Medium Dark), Pro in
 /// the light mode, the dark mode, Compact.
 pub fn defaults() -> AppDefaults {
     AppDefaults {
@@ -85,7 +85,7 @@ pub fn level_pick(level: Brightness) -> SelectionChange {
     })
 }
 
-/// The old level nearest to what shows, which `ui.json` keeps in `brightness` for earlier DesignCraft versions and the
+/// The old level nearest to what shows, which `ui.json` keeps in `brightness` for earlier MOGA Diseño versions and the
 /// level swatches and menu checks read: Medium Dark for a theme that is none of the four.
 pub fn nearest_level(theme: &ThemeId, mode: Mode, contrast: Contrast) -> Brightness {
     if contrast == Contrast::High {
@@ -100,9 +100,9 @@ pub fn nearest_level(theme: &ThemeId, mode: Mode, contrast: Contrast) -> Brightn
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// DesignCraft's record, in ui.json (desktop) and local storage (web)
+// MOGA Diseño's record, in ui.json (desktop) and local storage (web)
 
-/// DesignCraft's record of the theme choice, kept in its own saved state: what it shows when the suite has no choice
+/// MOGA Diseño's record of the theme choice, kept in its own saved state: what it shows when the suite has no choice
 /// for a field (in memory on the web, in a nightly and without saved preferences), and the base the first sync merges
 /// with. Values are the suite's names; a value this version doesn't know reads as no choice, so a newer file never
 /// fails to load.
@@ -122,7 +122,7 @@ pub struct ThemeRecord {
     /// The old `brightness` has been read into the fields above; it is never read again.
     #[serde(deserialize_with = "lenient_bool")]
     pub theme_migrated: bool,
-    /// DesignCraft's own choice, which the suite keeps in its selection: read into the suite once a run, and kept here
+    /// MOGA Diseño's own choice, which the suite keeps in its selection: read into the suite once a run, and kept here
     /// only while the suite is in memory (the web, a nightly), which forgets it at quit.
     #[serde(skip_serializing_if = "Option::is_none", deserialize_with = "lenient_app_choice")]
     pub app_theme: Option<AppThemeRecord>,
@@ -132,7 +132,7 @@ pub struct ThemeRecord {
     pub favorite_themes: Vec<String>,
 }
 
-/// DesignCraft's own choice as `ui.json` keeps it; each field may be missing.
+/// MOGA Diseño's own choice as `ui.json` keeps it; each field may be missing.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct AppThemeRecord {
@@ -153,7 +153,7 @@ pub struct AppThemeRecord {
 }
 
 impl AppThemeRecord {
-    /// DesignCraft's own fields of `own`, its entry in the suite.
+    /// MOGA Diseño's own fields of `own`, its entry in the suite.
     fn of(own: &SuiteChoice) -> Self {
         AppThemeRecord {
             light: own.theme_light.as_ref().map(|id| id.as_str().to_owned()),
@@ -203,7 +203,7 @@ fn choice_name<T: Serialize>(value: &Option<T>) -> Option<String> {
 }
 
 impl ThemeRecord {
-    /// The fields as a suite choice; unknown values are no choice. Size and text size are not DesignCraft's to keep.
+    /// The fields as a suite choice; unknown values are no choice. Size and text size are not MOGA Diseño's to keep.
     pub fn choice(&self) -> SuiteChoice {
         let id = |s: &Option<String>| s.as_deref().and_then(|s| ThemeId::parse(s).ok());
         SuiteChoice {
@@ -216,7 +216,7 @@ impl ThemeRecord {
         }
     }
 
-    /// Records `choice`'s theme, mode, contrast and motion, keeping the migration mark and DesignCraft's own choice.
+    /// Records `choice`'s theme, mode, contrast and motion, keeping the migration mark and MOGA Diseño's own choice.
     fn record(&mut self, choice: &SuiteChoice) {
         self.theme_light = choice.theme_light.as_ref().map(|id| id.as_str().to_owned());
         self.theme_dark = choice.theme_dark.as_ref().map(|id| id.as_str().to_owned());
@@ -237,7 +237,7 @@ impl ThemeRecord {
         self.theme_migrated = true;
     }
 
-    /// DesignCraft's own choice as a change of its entry in the suite; unknown values are no choice.
+    /// MOGA Diseño's own choice as a change of its entry in the suite; unknown values are no choice.
     fn own_change(&self) -> SelectionChange {
         let Some(own) = self.app_theme.as_ref() else { return SelectionChange::default() };
         let id = |s: &Option<String>| s.as_deref().and_then(|s| ThemeId::parse(s).ok());
@@ -266,7 +266,7 @@ fn merged(chosen: &SuiteChoice, record: &SuiteChoice) -> SuiteChoice {
     }
 }
 
-/// What DesignCraft resolves for `choice`: the defaults fill the rest, then size and text size are fixed.
+/// What MOGA Diseño resolves for `choice`: the defaults fill the rest, then size and text size are fixed.
 fn selection(choice: &SuiteChoice) -> Selection {
     let mut sel = choice.with_defaults(&defaults());
     sel.size = Size::Compact;
@@ -277,21 +277,21 @@ fn selection(choice: &SuiteChoice) -> Selection {
 // ---------------------------------------------------------------------------------------------------------------
 // The resolved look
 
-/// One theme as DesignCraft shows it.
+/// One theme as MOGA Diseño shows it.
 #[derive(Clone, Debug)]
 pub struct Look {
     /// The theme shown (the selection's, a default, or the suite default when neither is known).
     pub theme: ThemeId,
     /// Its display name.
     pub name: String,
-    /// The theme with DesignCraft's rules as `apps.designcraft` pins: what the framework resolves too. `None` when no
+    /// The theme with MOGA Diseño's rules as `apps.designcraft` pins: what the framework resolves too. `None` when no
     /// theme was found, not even a built-in: the framework shows its own default.
     pub def: Option<Arc<ThemeDef>>,
     /// The variant shown.
     pub mode: Mode,
     pub contrast: Contrast,
     pub reduced_motion: bool,
-    /// DesignCraft's interface colours.
+    /// MOGA Diseño's interface colours.
     pub tokens: Tokens,
     /// The resolved suite tokens, the same values the framework draws with.
     pub resolved: Arc<Resolved>,
@@ -305,7 +305,7 @@ impl Look {
         nearest_level(&self.theme, self.mode, self.contrast)
     }
 
-    /// Contrast pairs that fail with DesignCraft's rule colours and not without them.
+    /// Contrast pairs that fail with MOGA Diseño's rule colours and not without them.
     pub fn rule_warnings(&self, without: &Resolved) -> Vec<ContrastCheck> {
         self.resolved.warnings.iter().filter(|w| !without.warnings.contains(w)).cloned().collect()
     }
@@ -321,7 +321,7 @@ fn mix(a: Rgba, b: Rgba, t: f32) -> Rgba {
 const BLACK: Rgba = Rgba([0, 0, 0, 255]);
 const WHITE: Rgba = Rgba([255, 255, 255, 255]);
 
-/// DesignCraft's rule colours from a resolve without them: selected rows, pasteboard, pressed and active-tool fills,
+/// MOGA Diseño's rule colours from a resolve without them: selected rows, pasteboard, pressed and active-tool fills,
 /// and the ruler, each from the theme's panel `P`, accent `A` and text `T`.
 struct Rules {
     selected: Rgba,
@@ -341,7 +341,7 @@ impl Rules {
         }
     }
 
-    /// `def` with these colours as DesignCraft's pins in `mode`, over any `apps.designcraft` pins it has.
+    /// `def` with these colours as MOGA Diseño's pins in `mode`, over any `apps.designcraft` pins it has.
     fn pinned(&self, def: &ThemeDef, mode: Mode, app: &AppId) -> ThemeDef {
         let mut def = def.clone();
         let app = def.apps.entry(app.clone()).or_default();
@@ -363,7 +363,7 @@ impl Rules {
     }
 }
 
-/// Resolves `sel` for DesignCraft with its rules, looking themes up in `lookup` (built-ins and the suite's library).
+/// Resolves `sel` for MOGA Diseño with its rules, looking themes up in `lookup` (built-ins and the suite's library).
 pub fn resolve_look(sel: &Selection, system: SystemAppearance, lookup: &mut dyn FnMut(&ThemeId) -> Option<ThemeDef>) -> Look {
     let defaults = defaults();
     let app = app_id();
@@ -437,15 +437,15 @@ pub fn level_look(level: Brightness) -> &'static Look {
 // ---------------------------------------------------------------------------------------------------------------
 // The suite
 
-/// DesignCraft's app id, its entry in the suite's selection: the suite's own list of its apps names it, parsed.
+/// MOGA Diseño's app id, its entry in the suite's selection: the suite's own list of its apps names it, parsed.
 pub fn designcraft() -> AppId {
     let mut apps = craft_theme::suite_apps().into_iter().map(|(id, _)| id);
     let listed = apps.find(|id| id.as_str() == APP_ID);
-    // The list always names DesignCraft (a test checks it); the parse is the fallback should it not.
+    // The list always names MOGA Diseño (a test checks it); the parse is the fallback should it not.
     listed.or_else(app_id).unwrap_or_else(|| craft_theme::suite_apps().swap_remove(0).0)
 }
 
-/// The suite's selection as DesignCraft follows it, and the look it shows now.
+/// The suite's selection as MOGA Diseño follows it, and the look it shows now.
 pub struct Appearance {
     /// The suite: its client, the Import and Remove steps of the Appearance group, and `.crafttheme` drops.
     follow: SuiteFollow,
@@ -459,9 +459,9 @@ pub struct Appearance {
     system: SystemAppearance,
     /// What Preferences' Appearance group holds before OK: shown at once, written at OK, dropped by Cancel.
     draft: Option<AppearanceDraft>,
-    /// DesignCraft's own choice and favourites from `ui.json` have gone to the suite this run.
+    /// MOGA Diseño's own choice and favourites from `ui.json` have gone to the suite this run.
     carried: bool,
-    /// DesignCraft held a choice of its own at the last sync.
+    /// MOGA Diseño held a choice of its own at the last sync.
     had_own: bool,
     /// The group changed the draft: the next look it brings is not announced (the group says it itself).
     quiet: bool,
@@ -529,7 +529,7 @@ impl Appearance {
 
     /// The frame's suite work, before the pass: the Import and Remove steps go on (their questions on the main
     /// window, the file picker through `input`'s host), `.crafttheme` drops are claimed, and the framework's widgets
-    /// take the chosen size and text size. The theme, mode, contrast and motion at the root stay DesignCraft's, which
+    /// take the chosen size and text size. The theme, mode, contrast and motion at the root stay MOGA Diseño's, which
     /// [`sync`](Self::sync) resolves with its rules.
     pub fn frame(&mut self, ctx: &egui::Context, input: &mut FrameInput) {
         let root = &mut input.root;
@@ -548,7 +548,7 @@ impl Appearance {
         self.follow.take_dropped(output);
     }
 
-    /// Hands the suite DesignCraft's own choice and favourites from `ui.json`, once a run, when the suite has been
+    /// Hands the suite MOGA Diseño's own choice and favourites from `ui.json`, once a run, when the suite has been
     /// read. A suite on disk keeps them from then on, so the record lets them go; a suite in memory forgets them at
     /// quit, so the record keeps them for the next start.
     fn carry_own(&mut self, record: &mut ThemeRecord) {
@@ -565,7 +565,7 @@ impl Appearance {
         }
     }
 
-    /// Brings the record's copy of DesignCraft's own choice and favourites up to the suite's. A suite on disk keeps
+    /// Brings the record's copy of MOGA Diseño's own choice and favourites up to the suite's. A suite on disk keeps
     /// them, so the record lets each go once the suite has stored it (a failed write leaves it for the next start);
     /// one in memory forgets them at quit, so the record copies the suite's.
     fn keep_own(&self, record: &mut ThemeRecord) {
@@ -587,7 +587,7 @@ impl Appearance {
         record.favorite_themes = client.accepted().favorites.iter().map(|id| id.as_str().to_owned()).collect();
     }
 
-    /// Takes the suite's news and brings `record` up to what shows: DesignCraft's own choice over the suite's chosen
+    /// Takes the suite's news and brings `record` up to what shows: MOGA Diseño's own choice over the suite's chosen
     /// fields, else the record's. Resolves again when the selection, the OS's appearance or the suite's themes
     /// changed. Returns whether the look changed.
     pub fn sync(&mut self, record: &mut ThemeRecord, system: SystemAppearance) -> bool {
@@ -597,7 +597,7 @@ impl Appearance {
         // Until the suite's selection is read, nobody's choice is known: the record shows.
         let read = self.client().selection_read();
         let chosen = if read { self.client().shown(&StoreScope::App(self.app.clone())) } else { SuiteChoice::default() };
-        // DesignCraft's own choice cleared since the last sync (here or by another app): what it showed of its own is
+        // MOGA Diseño's own choice cleared since the last sync (here or by another app): what it showed of its own is
         // no fallback either.
         let own = read && self.own_on();
         if self.had_own && !own {
@@ -615,7 +615,7 @@ impl Appearance {
         self.follow.preview(self.draft.as_ref());
         let sel = match &self.draft {
             Some(draft) => {
-                // Use the Same as All Apps previews as OK will show it: without DesignCraft's own fields as fallback.
+                // Use the Same as All Apps previews as OK will show it: without MOGA Diseño's own fields as fallback.
                 let mut fallback = record.clone();
                 if draft.same_as_all_apps {
                     fallback.record(&self.client().shown(&StoreScope::Suite));
@@ -673,8 +673,8 @@ impl Appearance {
         draft
     }
 
-    /// What the Appearance group shows: the suite's choice, DesignCraft's own, the library, and what DesignCraft
-    /// shows, every field filled (`record`'s earlier choice, else DesignCraft's defaults), so the rows show it.
+    /// What the Appearance group shows: the suite's choice, MOGA Diseño's own, the library, and what MOGA Diseño
+    /// shows, every field filled (`record`'s earlier choice, else MOGA Diseño's defaults), so the rows show it.
     pub fn view(&self, record: &ThemeRecord) -> SuiteView {
         let mut view = self.follow.view();
         let full = merged(&view.shown, &record.choice()).with_defaults(&defaults());
@@ -700,7 +700,7 @@ impl Appearance {
         self.follow.run(action);
     }
 
-    /// OK: the draft goes to the suite in one commit (DesignCraft's own choice, or All Apps).
+    /// OK: the draft goes to the suite in one commit (MOGA Diseño's own choice, or All Apps).
     pub fn commit_draft(&mut self, record: &mut ThemeRecord) {
         let Some(mut draft) = self.draft.take() else { return };
         // A theme installed while Preferences showed another section is picked, as it would be on this one.
@@ -708,7 +708,7 @@ impl Appearance {
             draft.change = std::mem::take(&mut draft.change).then(SelectionChange::pick_theme(&def));
         }
         if draft.same_as_all_apps {
-            // DesignCraft follows the suite again: what it showed of its own is no fallback either.
+            // MOGA Diseño follows the suite again: what it showed of its own is no fallback either.
             record.record(&self.client().shown(&StoreScope::Suite));
         }
         // Nothing asked: no write, which would also clear other apps' notices.
@@ -731,12 +731,12 @@ impl Appearance {
         }
     }
 
-    /// Whether DesignCraft holds a choice of its own in any field, over the suite's.
+    /// Whether MOGA Diseño holds a choice of its own in any field, over the suite's.
     pub fn own_on(&self) -> bool {
         self.own() != SuiteChoice::default()
     }
 
-    /// DesignCraft's own fields, changes on their way included.
+    /// MOGA Diseño's own fields, changes on their way included.
     pub fn own(&self) -> SuiteChoice {
         self.client().app_view(&self.app).own
     }
@@ -747,7 +747,7 @@ impl Appearance {
         self.announcement.take()
     }
 
-    /// A pick made in DesignCraft for the suite or for DesignCraft alone: it goes to the suite, and to the record,
+    /// A pick made in MOGA Diseño for the suite or for MOGA Diseño alone: it goes to the suite, and to the record,
     /// and shows at once. Returns whether the look changed.
     pub fn pick(&mut self, change: SelectionChange, scope: Scope, record: &mut ThemeRecord) -> bool {
         // A pick from a command or the menu while Preferences holds a draft wins over the draft's unsaved pick of the
@@ -778,7 +778,7 @@ impl Appearance {
         self.sync(record, self.system)
     }
 
-    /// `window.brightness`: an old level's theme, mode and contrast for the suite or for DesignCraft alone.
+    /// `window.brightness`: an old level's theme, mode and contrast for the suite or for MOGA Diseño alone.
     pub fn pick_level(&mut self, level: Brightness, scope: Scope, record: &mut ThemeRecord) {
         self.pick(level_pick(level), scope, record);
     }
@@ -788,7 +788,7 @@ impl Appearance {
         self.selection().is_some_and(|sel| sel.contrast == ContrastChoice::High)
     }
 
-    /// The selection shown now, DesignCraft's own choice over the suite's (`None` before the first sync).
+    /// The selection shown now, MOGA Diseño's own choice over the suite's (`None` before the first sync).
     pub fn selection(&self) -> Option<&Selection> {
         self.resolved_for.as_ref().map(|(sel, _)| sel)
     }
@@ -811,9 +811,9 @@ impl Appearance {
     }
 
     /// `window.theme`: puts theme `theme` in `slot` (both slots for a theme with both variants, else its own) for the
-    /// suite or for DesignCraft alone, and sets `mode` in the same pick (an Appearance menu row: the theme in one
+    /// suite or for MOGA Diseño alone, and sets `mode` in the same pick (an Appearance menu row: the theme in one
     /// slot, shown in that mode). Without `slot` or `mode`, a single-variant theme also sets the mode to its variant
-    /// when the other variant shows, so the pick shows. `theme: None` with [`Scope::App`] clears DesignCraft's own
+    /// when the other variant shows, so the pick shows. `theme: None` with [`Scope::App`] clears MOGA Diseño's own
     /// choice: it follows the suite in every field.
     pub fn set_theme(
         &mut self,
@@ -826,7 +826,7 @@ impl Appearance {
         let Some(theme) = theme else {
             return match scope {
                 Scope::App => {
-                    // Preferences' unsaved edits for DesignCraft would bring the choice back at OK.
+                    // Preferences' unsaved edits for MOGA Diseño would bring the choice back at OK.
                     if let Some(draft) = self.draft.as_mut().filter(|draft| draft.target == craft_theme_store::Target::ThisApp) {
                         draft.change = SelectionChange::default();
                     }
@@ -836,7 +836,7 @@ impl Appearance {
                     self.sync(record, self.system);
                     Ok(())
                 }
-                Scope::Suite => Err("a theme is needed; `theme: null` clears DesignCraft's own choice with `scope: \"app\"`".to_owned()),
+                Scope::Suite => Err("a theme is needed; `theme: null` clears MOGA Diseño's own choice with `scope: \"app\"`".to_owned()),
             };
         };
         let given_mode = mode.map(parse_mode).transpose()?;
@@ -863,7 +863,7 @@ impl Appearance {
         Ok(())
     }
 
-    /// `window.appearanceMode`: the mode for the suite or for DesignCraft alone; `next` is the other of light and dark
+    /// `window.appearanceMode`: the mode for the suite or for MOGA Diseño alone; `next` is the other of light and dark
     /// from the mode shown (the Appearance menu's toggle row).
     pub fn set_mode(&mut self, mode: &str, scope: Scope, record: &mut ThemeRecord) -> Result<(), String> {
         let choice = if mode == "next" {
@@ -877,7 +877,7 @@ impl Appearance {
         Ok(())
     }
 
-    /// `window.contrast`: the contrast for the suite or for DesignCraft alone; `toggle` is high, or standard while
+    /// `window.contrast`: the contrast for the suite or for MOGA Diseño alone; `toggle` is high, or standard while
     /// high is chosen.
     pub fn set_contrast(&mut self, contrast: &str, scope: Scope, record: &mut ThemeRecord) -> Result<(), String> {
         let choice: ContrastChoice = if contrast == "toggle" {
@@ -890,7 +890,7 @@ impl Appearance {
         Ok(())
     }
 
-    /// `window.motion`: the motion for the suite or for DesignCraft alone.
+    /// `window.motion`: the motion for the suite or for MOGA Diseño alone.
     pub fn set_motion(&mut self, motion: &str, scope: Scope, record: &mut ThemeRecord) -> Result<(), String> {
         let choice = match motion {
             "full" => MotionChoice::Full,
@@ -914,10 +914,10 @@ impl Appearance {
         Ok(())
     }
 
-    /// `window.appearance`: the suite's choice, DesignCraft's own, which applies, what shows, and the themes to pick.
+    /// `window.appearance`: the suite's choice, MOGA Diseño's own, which applies, what shows, and the themes to pick.
     pub fn report(&self) -> Value {
         let client = self.client();
-        // The suite's own choice (nothing written to it yet reads as the defaults), not the record DesignCraft follows.
+        // The suite's own choice (nothing written to it yet reads as the defaults), not the record MOGA Diseño follows.
         let suite = if client.selection_read() { client.shown(&StoreScope::Suite) } else { SuiteChoice::default() }.with_defaults(&defaults());
         let own = client.app_view(&self.app).own;
         let has_own = own != SuiteChoice::default();
@@ -975,7 +975,7 @@ impl Appearance {
     }
 }
 
-/// Whose choice a theme command changes: the suite's (every Craft app that follows it) or DesignCraft's alone.
+/// Whose choice a theme command changes: the suite's (every Craft app that follows it) or MOGA Diseño's alone.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scope {
     Suite,
@@ -1020,7 +1020,7 @@ mod tests {
         tokens.expect("a frame ran")
     }
 
-    /// Every DesignCraft colour that is a plain suite token has the value the framework draws that token with.
+    /// Every MOGA Diseño colour that is a plain suite token has the value the framework draws that token with.
     fn assert_one_path(app: &mut DesignApp, what: &str) {
         let t = app.appearance.look().tokens;
         let f = framework_tokens(app);
@@ -1054,7 +1054,7 @@ mod tests {
             app.run("window.brightness", json!({"brightness": level.id()})).expect("a known level");
             assert_one_path(&mut app, level.id());
         }
-        // A library theme from the suite, which no DesignCraft table knows.
+        // A library theme from the suite, which no MOGA Diseño table knows.
         let client = app.appearance.client_mut();
         client.watch().request(Op::Import {
             bytes: craft_theme_store::testing::SAMPLE_THEME_JSON.as_bytes().into(),
@@ -1118,7 +1118,7 @@ mod tests {
             assert!(appearance.client().accepted().suite.is_empty(), "{level:?}: migration writes nothing to the suite");
             assert!(ui.theme.theme_migrated);
         }
-        // Without a saved level: DesignCraft's defaults.
+        // Without a saved level: MOGA Diseño's defaults.
         let mut ui = crate::UiState::from_preferences_json(b"{}").expect("an empty ui.json reads");
         let mut appearance = Appearance::memory();
         appearance.sync(&mut ui.theme, SystemAppearance::default());
@@ -1142,13 +1142,13 @@ mod tests {
         let ctx = crate::test_window::context();
         app.ui_setup(&ctx);
         let before = crate::theme::Tokens::get(&ctx);
-        // As another app's pick reaches the suite: no DesignCraft command runs.
+        // As another app's pick reaches the suite: no MOGA Diseño command runs.
         app.appearance.client_mut().change(StoreScope::Suite, SelectionChange::mode(ModeChoice::Light));
         app.ui_setup(&ctx);
         let after = crate::theme::Tokens::get(&ctx);
         assert!(before.dark && !after.dark, "the next frame shows the light mode");
         assert_ne!(before.panel, after.panel);
-        assert_eq!(app.ui.theme.appearance_mode.as_deref(), Some("light"), "DesignCraft's record follows the suite");
+        assert_eq!(app.ui.theme.appearance_mode.as_deref(), Some("light"), "MOGA Diseño's record follows the suite");
     }
 
     #[test]
@@ -1171,8 +1171,8 @@ mod tests {
         let suite = app.appearance.client().accepted().suite.clone();
         let suite_look = app.appearance.look().clone();
 
-        app.run("window.theme", json!({"theme": PRO, "scope": "app"})).expect("DesignCraft's own pick");
-        assert_ne!(app.appearance.look().theme, suite_look.theme, "DesignCraft shows its own theme");
+        app.run("window.theme", json!({"theme": PRO, "scope": "app"})).expect("MOGA Diseño's own pick");
+        assert_ne!(app.appearance.look().theme, suite_look.theme, "MOGA Diseño shows its own theme");
         assert_eq!(app.appearance.client().accepted().suite, suite, "the suite keeps its choice");
         let report = app.run("window.appearance", json!({})).expect("a report");
         assert_eq!(report["applies"], "app");
@@ -1187,12 +1187,12 @@ mod tests {
     #[test]
     fn a_pick_without_scope_goes_to_designcrafts_own_choice_while_it_is_on() {
         let mut app = app();
-        app.run("window.theme", json!({"theme": "craft.graphite", "scope": "app"})).expect("DesignCraft's own pick");
+        app.run("window.theme", json!({"theme": "craft.graphite", "scope": "app"})).expect("MOGA Diseño's own pick");
         let suite = app.appearance.client().accepted().suite.clone();
         let own_look = app.appearance.look().clone();
 
         app.run("window.theme", json!({"theme": PRO})).expect("a pick without scope");
-        assert_ne!(app.appearance.look().theme, own_look.theme, "DesignCraft shows the pick");
+        assert_ne!(app.appearance.look().theme, own_look.theme, "MOGA Diseño shows the pick");
         assert_eq!(app.appearance.client().accepted().suite, suite, "the suite keeps its choice");
     }
 
@@ -1224,7 +1224,7 @@ mod tests {
     #[test]
     fn a_contrast_without_scope_reaches_designcrafts_own_contrast_once_it_has_one() {
         let mut app = app();
-        app.run("window.contrast", json!({"contrast": "high", "scope": "app"})).expect("DesignCraft's own contrast");
+        app.run("window.contrast", json!({"contrast": "high", "scope": "app"})).expect("MOGA Diseño's own contrast");
         assert!(app.appearance.high_contrast_chosen());
         app.run("window.contrast", json!({"contrast": "toggle"})).expect("toggle");
         assert!(!app.appearance.high_contrast_chosen(), "the toggle changes the contrast that shows");
@@ -1283,9 +1283,9 @@ mod tests {
         page_picks_dark(&mut app, PRO, Target::ThisApp);
         app.appearance.commit_draft(&mut app.ui.theme);
         assert_eq!(app.appearance.client().accepted().suite, suite, "for this app the suite is unchanged");
-        assert_eq!(app.appearance.look().theme.as_str(), PRO, "DesignCraft shows its own pick");
+        assert_eq!(app.appearance.look().theme.as_str(), PRO, "MOGA Diseño shows its own pick");
         let own = app.appearance.client().accepted().entry(&StoreScope::App(designcraft()));
-        assert_eq!(own.theme_dark.as_ref().map(ThemeId::as_str), Some(PRO), "the suite keeps DesignCraft's own choice");
+        assert_eq!(own.theme_dark.as_ref().map(ThemeId::as_str), Some(PRO), "the suite keeps MOGA Diseño's own choice");
         assert!(app.appearance.own_on());
     }
 
@@ -1296,7 +1296,7 @@ mod tests {
         let mut appearance = Appearance::memory();
         appearance.sync(&mut ui.theme, SystemAppearance::default());
         let own = appearance.client().accepted().entry(&StoreScope::App(designcraft()));
-        assert_eq!(own.theme_dark.as_ref().map(ThemeId::as_str), Some("craft.graphite"), "the own theme is DesignCraft's entry");
+        assert_eq!(own.theme_dark.as_ref().map(ThemeId::as_str), Some("craft.graphite"), "the own theme is MOGA Diseño's entry");
         assert!(appearance.client().accepted().suite.is_empty(), "the suite's own choice is left alone");
         assert!(appearance.client().accepted().favorites.contains(&theme_id(PRO)), "the favourite is the suite's");
         assert_eq!(appearance.look().theme.as_str(), "craft.graphite");

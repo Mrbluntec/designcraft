@@ -44,7 +44,7 @@ impl<R: BufRead> BufRead for CountedInput<R> {
     }
 }
 
-const INSTRUCTIONS: &str = "DesignCraft is a page-layout app (an InDesign clone). Coordinates are points in spread \
+const INSTRUCTIONS: &str = "MOGA Diseño is a page-layout app (an InDesign clone). Coordinates are points in spread \
 space (y down; on a single-page spread the page's top-left is (0,0); a default Letter page is 612×792). Every action \
 is a command: find ids and parameters with list_commands and run them with execute (or several with batch). Typical \
 flow: new_document → execute frame.create {rect:[x0,y0,x1,y1], content:\"text\", text:\"…\"} → set_story_text / \
@@ -104,7 +104,7 @@ pub struct Server(craft_mcp_server::Server<DesignCraftTools>);
 
 impl Server {
     pub fn new(backend: Box<dyn Backend>) -> Self {
-        let info = Info { name: "designcraft", title: "DesignCraft", version: env!("CARGO_PKG_VERSION"), max_line: MAX_LINE_BYTES };
+        let info = Info { name: "designcraft", title: "MOGA Diseño", version: env!("CARGO_PKG_VERSION"), max_line: MAX_LINE_BYTES };
         let options =
             Options { website_url: Some(designcraft_engine::links::APP_PAGE.to_string()), tool_errors_as_results: true, strict_request_ids: true };
         Self(craft_mcp_server::Server::new(info, DesignCraftTools { backend }).with_options(options))
@@ -124,7 +124,7 @@ impl Server {
     pub fn serve(&mut self, input: impl BufRead, mut output: impl Write) -> std::io::Result<()> {
         let mut input = CountedInput { inner: input, consumed: 0 };
         while let Some(incoming) = craft_mcp_server::read_message(&mut input, MAX_LINE_BYTES)? {
-            // The shared limit excludes LF; DesignCraft's historical limit includes it.
+            // The shared limit excludes LF; MOGA Diseño's historical limit includes it.
             let incoming = if input.consumed > MAX_LINE_BYTES {
                 Incoming::Refused(json!({"jsonrpc":"2.0", "id":null, "error":{"code":-32600,"message":"request line is too long"}}).to_string())
             } else {

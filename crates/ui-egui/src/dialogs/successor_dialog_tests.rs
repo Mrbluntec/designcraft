@@ -771,7 +771,7 @@ fn preferences_form_file_handling_shows_the_recent_items_count_as_a_whole_number
     assert!(!shown.iter().any(|value| value.trim() == "20.0"), "no decimal shown: {shown:?}");
 }
 
-/// File Handling can switch a stored IDML preference back to DesignCraft.
+/// File Handling can switch a stored IDML preference back to MOGA Diseño.
 #[test]
 fn preferences_form_save_format_can_switch_back_from_idml() {
     let mut app = kit::app(1, false);
@@ -784,7 +784,7 @@ fn preferences_form_save_format_can_switch_back_from_idml() {
     let mut h = kit::harness_sized(app, vec2(1000.0, 700.0));
     assert_eq!(kit::draft(&h).s("saveFormat"), "idml");
     for (caption, format) in
-        [("DesignCraft (.designcraft)", "designcraft"), ("InDesign Markup (.idml)", "idml"), ("DesignCraft (.designcraft)", "designcraft")]
+        [("MOGA Diseño (.designcraft)", "designcraft"), ("InDesign Markup (.idml)", "idml"), ("MOGA Diseño (.designcraft)", "designcraft")]
     {
         kit::pick(&mut h, "Save documents as:", caption);
         assert_eq!(kit::draft(&h).s("saveFormat"), format);

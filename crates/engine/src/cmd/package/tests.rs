@@ -190,7 +190,7 @@ fn package_report_names_placed_pdf_layer_choices() {
     let r = s.execute("file.package", &json!({"dir": dir.to_string_lossy(), "idml": true, "pdf": false})).unwrap();
     let report = r["report"].as_str().unwrap();
     assert!(report.contains("Placed PDF layers"), "{report}");
-    // The DesignCraft copy keeps the choice; only the linked IDML copy shows file defaults.
+    // The MOGA Diseño copy keeps the choice; only the linked IDML copy shows file defaults.
     let packed = super::super::from_bytes(&std::fs::read(dir.join("LayeredPackage.designcraft")).unwrap()).unwrap();
     let item = packed.item(designcraft_doc::ItemId(id.as_u64().unwrap())).unwrap();
     assert_eq!(item.pdf_hidden_layers, vec!["Red".to_string()]);
@@ -398,7 +398,7 @@ fn package_copies_the_fonts_their_licences_allow() {
     let report = r["report"].as_str().unwrap();
     assert!(report.contains(&format!("{RESTRICTED} Regular — not copied: its licence doesn't allow it")), "{report}");
     assert!(report.contains(&format!("{FREE} Regular\n")), "{report}");
-    assert!(report.contains(&format!("{} Regular — included with DesignCraft", designcraft_fonts::DEFAULT_FAMILY)), "{report}");
+    assert!(report.contains(&format!("{} Regular — included with MOGA Diseño", designcraft_fonts::DEFAULT_FAMILY)), "{report}");
     // The packaged document opens with its fonts.
     let doc = r["files"][0].as_str().unwrap().to_string();
     assert_eq!(Session::new().execute("file.open", &json!({"path": doc})).unwrap()["documentFonts"], 1);

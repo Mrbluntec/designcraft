@@ -633,7 +633,7 @@ impl DesignApp {
     /// A file dropped on the window: documents open, a book opens in the Book panel, the swatches
     /// in a swatch exchange (.ase) file are loaded, and placeable files are placed on the spread
     /// in view (a parent spread while parents are being edited), or queued when the place cursor
-    /// already holds images. A file without an extension opens when its content is a DesignCraft
+    /// already holds images. A file without an extension opens when its content is a MOGA Diseño
     /// or IDML document.
     pub fn open_dropped(&mut self, path: &str) -> Result<Value, String> {
         self.open_dropped_at(path, None)
@@ -1092,7 +1092,7 @@ pub(crate) fn is_cursor_image(name: &str) -> bool {
     })
 }
 
-/// Files that open as documents (when dropped or picked) rather than being placed: DesignCraft,
+/// Files that open as documents (when dropped or picked) rather than being placed: MOGA Diseño,
 /// IDML, and InDesign documents and templates (converted to IDML on open).
 pub fn opens_as_document(name: &str) -> bool {
     matches!(

@@ -27,7 +27,7 @@ pub fn export_sheets(pdf: Vec<u8>, pages: &[PageBox], plan: &SheetPlan, title: &
             return Err(PdfError::Write(format!("{} pages were planned and the PDF has {count}", pages.len())));
         }
         let source = PdfDocument::new(Arc::new(source));
-        let metadata = Metadata { creator: "DesignCraft".into(), producer: "DesignCraft".into(), title: Some(title.into()), ..Default::default() };
+        let metadata = Metadata { creator: "MOGA Diseño".into(), producer: "MOGA Diseño".into(), title: Some(title.into()), ..Default::default() };
         let mut writer = Writer::new(krilla::SerializeSettings::default(), metadata);
         let out = writer.document_mut();
         for sheet in &plan.sheets {

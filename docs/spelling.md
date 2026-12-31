@@ -1,6 +1,6 @@
 # Spelling
 
-DesignCraft checks spelling with the suite's shared proofing engine,
+MOGA Diseño checks spelling with the suite's shared proofing engine,
 [`craft-proof`](https://github.com/storytold/craft-libs/tree/main/crates/proof).
 
 ## What is checked
@@ -65,13 +65,13 @@ first when the document has removed words, exceptions, or Compose Using other th
 
 Hunspell dictionaries are looked for in this order:
 
-1. The `dictionaries` folder in DesignCraft's settings folder. DesignCraft doesn't create it; add
+1. The `dictionaries` folder in MOGA Diseño's settings folder. MOGA Diseño doesn't create it; add
    the folder and put the `.aff` and `.dic` files in it (for example `fr_FR.aff` and `fr_FR.dic`).
    It isn't read when `DESIGNCRAFT_NO_PREFS` is set. A Nightly build uses its own settings folder.
 2. The other places `craft-proof` documents, including the system's Hunspell and LibreOffice
    dictionaries.
 
-Dictionaries are found when DesignCraft starts: a dictionary added while it runs is read after a
+Dictionaries are found when MOGA Diseño starts: a dictionary added while it runs is read after a
 restart. The web build has no dictionaries folder and reads no system dictionaries: only English is checked
 there. Hyphenation doesn't use these dictionaries; it keeps its own patterns.
 

@@ -1,4 +1,4 @@
-//! DesignCraft's `craft-nightly` isolation specification.
+//! MOGA Diseño's `craft-nightly` isolation specification.
 //!
 //! Nightly builds self-isolate into `craft_nightly::canonical_profile_root("designcraft")` on
 //! direct launch and also accept ArtCraft Launcher's `--launch-profile nightly-v1 --profile-root`
@@ -11,12 +11,12 @@ use craft_nightly::AppProfileSpec;
 
 const FOLDER_ONLY_ENTRIES: &[&str] = &["Recovery", "logs"];
 
-/// Builds DesignCraft's [`AppProfileSpec`] for `craft-nightly` startup parsing and fencing.
+/// Builds MOGA Diseño's [`AppProfileSpec`] for `craft-nightly` startup parsing and fencing.
 pub fn spec() -> AppProfileSpec {
     AppProfileSpec {
         app_id: "designcraft",
-        display_name: "DesignCraft",
-        stable_dir_names: &["DesignCraft", "designcraft"],
+        display_name: "MOGA Diseño",
+        stable_dir_names: &["MOGA Diseño", "designcraft"],
         stable_package_id: designcraft_ui_egui::channel::APP_ID,
         nightly_package_id: designcraft_ui_egui::channel::NIGHTLY_PACKAGE_ID,
         profile_root_env: None,
@@ -38,11 +38,11 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
     {
         let mut roots = Vec::new();
         if let Some(local) = abs_env(&env, "LOCALAPPDATA") {
-            roots.push(local.join("Programs").join("ArtCraft").join("DesignCraft"));
+            roots.push(local.join("Programs").join("ArtCraft").join("MOGA Diseño"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = abs_env(&env, key) {
-                roots.push(base.join("ArtCraft").join("DesignCraft"));
+                roots.push(base.join("ArtCraft").join("MOGA Diseño"));
             }
         }
         roots
@@ -52,20 +52,20 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>) -> Vec<Pat
     {
         let mut roots = vec![PathBuf::from("/usr/bin/designcraft"), PathBuf::from("/usr/local/bin/designcraft"), PathBuf::from("/opt/designcraft")];
         if let Some(home) = abs_env(&env, "HOME") {
-            roots.push(home.join(".var/app/ai.storyteller.designcraft"));
+            roots.push(home.join(".var/app/ec.moga.diseno"));
         }
         roots
     }
 
     #[cfg(target_os = "macos")]
     {
-        let mut roots = vec![PathBuf::from("/Applications/DesignCraft.app")];
+        let mut roots = vec![PathBuf::from("/Applications/MOGA Diseño.app")];
         if let Some(home) = abs_env(&env, "HOME") {
             let library = home.join("Library");
-            roots.push(library.join("Preferences/DesignCraft.plist"));
-            roots.push(library.join("Preferences/ai.storyteller.designcraft.plist"));
-            roots.push(library.join("Saved Application State/ai.storyteller.designcraft.savedState"));
-            roots.push(home.join("Applications/DesignCraft.app"));
+            roots.push(library.join("Preferences/MOGA Diseño.plist"));
+            roots.push(library.join("Preferences/ec.moga.diseno.plist"));
+            roots.push(library.join("Saved Application State/ec.moga.diseno.savedState"));
+            roots.push(home.join("Applications/MOGA Diseño.app"));
         }
         roots
     }
@@ -102,8 +102,8 @@ mod tests {
     fn spec_preserves_designcraft_isolation_boundaries() {
         let s = spec();
         assert_eq!(s.app_id, "designcraft");
-        assert_eq!(s.display_name, "DesignCraft");
-        assert_eq!(s.stable_dir_names, &["DesignCraft", "designcraft"]);
+        assert_eq!(s.display_name, "MOGA Diseño");
+        assert_eq!(s.stable_dir_names, &["MOGA Diseño", "designcraft"]);
         assert_eq!(s.stable_package_id, designcraft_ui_egui::channel::APP_ID);
         assert_eq!(s.nightly_package_id, designcraft_ui_egui::channel::NIGHTLY_PACKAGE_ID);
         assert_eq!(s.profile_root_env, None);

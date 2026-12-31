@@ -33,7 +33,7 @@ fn main() {
     }
 }
 
-/// The DesignCraft catalog filename under `locales/<locale>/` in `storytold/craft-i18n`.
+/// The MOGA Diseño catalog filename under `locales/<locale>/` in `storytold/craft-i18n`.
 const APP_CATALOG: &str = "designcraft.tsv";
 
 /// Generates `CRAFT_I18N` from `CRAFT_I18N_DIR` (`storytold/craft-i18n` checkout).
@@ -58,7 +58,7 @@ fn craft_i18n() -> String {
             Vec::new()
         }
     };
-    let mut o = String::from("/// (locale, shared catalog, DesignCraft catalog), one entry per embedded locale; `\"\"` when absent.\n");
+    let mut o = String::from("/// (locale, shared catalog, MOGA Diseño catalog), one entry per embedded locale; `\"\"` when absent.\n");
     o.push_str("pub static CRAFT_I18N: &craft_i18n::Embedded = &[\n");
     let mut sv_app = None;
     let mut sv_shared = None;

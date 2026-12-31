@@ -130,7 +130,7 @@ fn plain_mcp_works_in_the_window_the_connection_file_names() {
         std::fs::set_permissions(dir.join(TOKEN_FILE), std::fs::Permissions::from_mode(0o600)).unwrap();
     }
     let (port, seen) = fake_window(token, json!({"read_folder": "R", "write_folder": "W"}));
-    write_connection(&dir, &Connection::new(port, dir.join(TOKEN_FILE), "DesignCraft test")).unwrap();
+    write_connection(&dir, &Connection::new(port, dir.join(TOKEN_FILE), "MOGA Diseño test")).unwrap();
     let mut server = live(&dir, yes, None);
     let (failed, text) = tool(&mut server, "inspect_document", json!({}));
     assert!(!failed, "{text}");
@@ -158,7 +158,7 @@ fn mcp_with_roots_uses_the_window_only_inside_them() {
         std::fs::set_permissions(settings_dir.join(TOKEN_FILE), std::fs::Permissions::from_mode(0o600)).unwrap();
     }
     let (port, seen) = fake_window(token, json!({}));
-    write_connection(&settings_dir, &Connection::new(port, settings_dir.join(TOKEN_FILE), "DesignCraft test")).unwrap();
+    write_connection(&settings_dir, &Connection::new(port, settings_dir.join(TOKEN_FILE), "MOGA Diseño test")).unwrap();
     let server_with = |folder: &Path| {
         let mut settings = AgentSettings::default();
         settings.read_root = folder.to_string_lossy().into_owned();
@@ -208,7 +208,7 @@ fn without_a_window_plain_mcp_works_headless_only_inside_roots() {
     let (_, folders) = tool(&mut server, "agent_folders", json!({}));
     assert!(folders.contains("work") && !folders.contains("unrestricted"), "{folders}");
     let (failed, text) = tool(&mut server, "menu_list", json!({}));
-    assert!(failed && text.contains("no DesignCraft window"), "{text}");
+    assert!(failed && text.contains("no MOGA Diseño window"), "{text}");
     let _ = std::fs::remove_dir_all(dir);
 }
 
@@ -338,7 +338,7 @@ fn connect_works_in_the_windows_agent_folders_only() {
     agents::write_settings(&settings_dir, &settings, true).unwrap();
     let publish = |answer: Value| {
         let (port, seen) = fake_window(token.clone(), answer);
-        write_connection(&settings_dir, &Connection::new(port, settings_dir.join(TOKEN_FILE), "DesignCraft test")).unwrap();
+        write_connection(&settings_dir, &Connection::new(port, settings_dir.join(TOKEN_FILE), "MOGA Diseño test")).unwrap();
         (port, seen)
     };
 
@@ -362,6 +362,6 @@ fn connect_works_in_the_windows_agent_folders_only() {
 
     std::fs::remove_file(settings_dir.join(CONNECTION_FILE)).unwrap();
     let none = agents::connect_window(&settings_dir, port, None, None).err().expect("served with no window taking agents");
-    assert!(none.contains("no DesignCraft window takes agents"), "{none}");
+    assert!(none.contains("no MOGA Diseño window takes agents"), "{none}");
     let _ = std::fs::remove_dir_all(base);
 }

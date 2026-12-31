@@ -198,7 +198,7 @@ pub fn replace_checked(path: impl AsRef<Path>, staged: impl AsRef<Path>, verify:
     copy_staged(path, staged.as_ref(), verify)
 }
 
-/// The cross-session write lock on `path`, shared by every DesignCraft process of this user, so a
+/// The cross-session write lock on `path`, shared by every MOGA Diseño process of this user, so a
 /// second writer's check runs only after the first has renamed. `None` when it can't be taken
 /// (no lock folder, or no file locks on this system): the write then goes ahead unlocked, as
 /// `craft_atomic::atomic_write_checked_locked` does.

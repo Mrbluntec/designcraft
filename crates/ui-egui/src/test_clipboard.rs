@@ -12,7 +12,7 @@ pub struct FakeClip {
     pub svg: Option<String>,
     /// A PDF or EPS the clipboard holds: its name and bytes.
     pub graphic: Option<(String, Vec<u8>)>,
-    /// DesignCraft's own flavour.
+    /// MOGA Diseño's own flavour.
     pub private: Option<Vec<u8>>,
     /// A craft-objects bundle.
     pub objects: Option<Vec<u8>>,

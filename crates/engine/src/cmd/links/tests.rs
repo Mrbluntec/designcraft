@@ -1532,7 +1532,7 @@ fn an_old_link_without_a_sheet_updates_to_the_same_table() {
     let mut s = Session::new();
     s.execute("file.new", &json!({})).unwrap();
     let sid = placed_sheet(&mut s, &path, Value::Null);
-    // The link as an older DesignCraft saved it.
+    // The link as an older MOGA Diseño saved it.
     let st = s.doc_mut().unwrap();
     Arc::make_mut(&mut st.doc).story_mut(sid).unwrap().file_link.as_mut().unwrap().sheet = None;
     let shape = |t: &designcraft_doc::Table| (t.nrows(), t.ncols(), t.plain_text());

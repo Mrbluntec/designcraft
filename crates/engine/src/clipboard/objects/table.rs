@@ -4,10 +4,10 @@
 //! caller puts the `co::Table` in a node of its own or in a story's table paragraph, and a pasted
 //! table in a story.
 //!
-//! DesignCraft keeps a cell's styles applied in its own attributes, so a cell's values are already
+//! MOGA Diseño keeps a cell's styles applied in its own attributes, so a cell's values are already
 //! its cell style's over its table style's; writing adds the table's alternating fills and
 //! strokes and its border as the renderer resolves them. Columns are in reading order in
-//! DesignCraft and as drawn in craft-objects, so a right-to-left table's columns and cells are
+//! MOGA Diseño and as drawn in craft-objects, so a right-to-left table's columns and cells are
 //! reversed. Cell insets and edge strokes are physical (top, left, bottom, right) in both.
 
 use std::collections::HashMap;
@@ -120,7 +120,7 @@ pub(super) fn table_out(w: &mut Writer, host: StoryId, table: &Table) -> (co::Ta
                 VerticalJustification::Center => co::VerticalAlign::Centre,
                 VerticalJustification::Bottom => co::VerticalAlign::Bottom,
                 // craft-objects has no Justify: its text is set from the top. A cell whose lines
-                // DesignCraft spreads is flagged lost (see `spread_cells`).
+                // MOGA Diseño spreads is flagged lost (see `spread_cells`).
                 VerticalJustification::Top | VerticalJustification::Justify => co::VerticalAlign::Top,
             };
             let story = (cell.graphic.is_none() && !cell.text.text.is_empty()).then(|| {
@@ -171,7 +171,7 @@ fn spread_cells(cs: &designcraft_compose::ComposedStory, table: &Table) -> std::
 /// Table fragment `frag` of a composed frame as nodes of the format's 1.0 kinds, as the renderer
 /// draws it: the cell fills, then each cell's diagonals, graphic or text, then the edges and the
 /// border. `xf` maps the frame's text space into the nodes' space. A text node's outline fallback
-/// draws its tables with these, so readers without tables see them as DesignCraft shows them.
+/// draws its tables with these, so readers without tables see them as MOGA Diseño shows them.
 pub(super) fn drawn(w: &mut Writer, frag: &TableFrag, xf: Affine) -> Vec<co::Node> {
     let mut nodes = Vec::new();
     // The renderer fills every cell in the table's gradient space.
@@ -326,9 +326,9 @@ fn span(n: usize) -> NonZeroU32 {
     NonZeroU32::new(u32::try_from(n).unwrap_or(u32::MAX)).unwrap_or(NonZeroU32::MIN)
 }
 
-/// Craft-objects table `t` as a DesignCraft table with id `id`; its cells' stories come from the
+/// Craft-objects table `t` as a MOGA Diseño table with id `id`; its cells' stories come from the
 /// reader's payload, with their styles read into the clipping like other pasted text. `None`, with
-/// [`Feature::Table`] in the report, for a table over DesignCraft's limits
+/// [`Feature::Table`] in the report, for a table over MOGA Diseño's limits
 /// ([`designcraft_doc::MAX_TABLE_ROWS`], [`designcraft_doc::MAX_TABLE_COLS`],
 /// [`designcraft_doc::MAX_TABLE_CELLS`]) or with no rows or columns.
 ///
@@ -338,7 +338,7 @@ fn span(n: usize) -> NonZeroU32 {
 /// stroke craft-objects draws there, and the bottom or right edge of a merged cell whose neighbours
 /// there have different strokes takes none, so the neighbours' strokes win. Reported: a cell with
 /// more than one fill (the topmost is kept), paints below full opacity, a gradient fill whose
-/// geometry is not the one DesignCraft draws across the table, a gradient edge (drawn in one
+/// geometry is not the one MOGA Diseño draws across the table, a gradient edge (drawn in one
 /// colour), and dash offsets.
 pub(super) fn table_in(r: &mut Reader, t: &co::Table, id: u64) -> Option<Table> {
     let (nr, nc) = (t.rows.len(), t.columns.len());
@@ -467,7 +467,7 @@ pub(super) fn table_in(r: &mut Reader, t: &co::Table, id: u64) -> Option<Table> 
 
 /// A table placed as a node, `xf` being the node's transform into its parent's space: a text frame
 /// at the table's size whose story holds only the table. The frame auto-sizes its height from the
-/// top, so rows DesignCraft sets taller than the payload's stay in it. DesignCraft's frames take any
+/// top, so rows MOGA Diseño sets taller than the payload's stay in it. MOGA Diseño's frames take any
 /// transform, rotated and skewed ones included. `None` when [`table_in`] refuses the table.
 pub(super) fn table_frame(r: &mut Reader, t: &co::Table, xf: Affine) -> Option<Item> {
     let id = r.doc.alloc();
@@ -494,7 +494,7 @@ pub(super) fn table_story(table: Table) -> Story {
     st
 }
 
-/// Edge stroke `s` (`None` for no stroke) as a DesignCraft edge.
+/// Edge stroke `s` (`None` for no stroke) as a MOGA Diseño edge.
 fn border_in(r: &mut Reader, s: Option<&co::Stroke>, bounds: Rect) -> CellStroke {
     let Some(s) = s else { return CellStroke::none() };
     let Some((fill, opacity)) = r.paint(&s.paint, bounds) else { return CellStroke::none() };
@@ -520,7 +520,7 @@ fn border_in(r: &mut Reader, s: Option<&co::Stroke>, bounds: Rect) -> CellStroke
     CellStroke { weight, color: fill.swatch, tint: fill.tint, kind, ..CellStroke::default() }
 }
 
-/// Whether DesignCraft draws `fill` (read with its gradient geometry) as the paint gave it: a
+/// Whether MOGA Diseño draws `fill` (read with its gradient geometry) as the paint gave it: a
 /// table's cells share one gradient across the table's box, along the cell's angle.
 fn drawn_gradient(r: &Reader, fill: &Fill, table_box: Rect) -> bool {
     if fill.gradient_vector.is_none() {

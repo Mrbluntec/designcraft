@@ -5,7 +5,7 @@ signer (`nightly-sign.yml`, on the dedicated `nightly-signer` branch) keep only 
 guards and run when one of the reviewed manual actors dispatches them. There is no schedule and no
 automatic dispatch transport yet. The installed policy
 [`.github/nightly-signing-policy.json`](../.github/nightly-signing-policy.json) is the v3 policy for
-DesignCraft. Its `producer_workflow_id` is `nightly.yml`'s registration on `main`:
+MOGA Diseño. Its `producer_workflow_id` is `nightly.yml`'s registration on `main`:
 
 ```bash
 gh api repos/storytold/designcraft/actions/workflows/nightly.yml --jq .id
@@ -83,7 +83,7 @@ moved (including SonarCloud debt/conditions) before `nightly-signer` is advanced
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `DesignCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `MOGA Diseño unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level signer registration, enabled for manual dispatch on
   `nightly-signer`, which carries a reviewed main commit. It rejects wrong repository/event/actual branch,
@@ -96,7 +96,7 @@ moved (including SonarCloud debt/conditions) before `nightly-signer` is advanced
 
 ## Local regression checks
 
-`python3 packaging/nightly-release-tests.py` verifies the DesignCraft nightly callers and policy
+`python3 packaging/nightly-release-tests.py` verifies the MOGA Diseño nightly callers and policy
 contract locally: exact context guards, manual-actor parity, no registered schedule, no-cache and
 no-platform-secret boundaries, signer root concurrency serialization, shared tooling pin parity,
 and v3 policy structure/identities. It also checks that the signer runs on `nightly-signer` with the

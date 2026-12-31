@@ -1,6 +1,6 @@
 ---
 title: Reference
-description: Lists of DesignCraft's commands and settings.
+description: Lists of MOGA Diseño's commands and settings.
 order: 50
 ---
 

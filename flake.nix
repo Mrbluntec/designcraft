@@ -1,8 +1,8 @@
 {
-  description = "DesignCraft — page layout and publishing, a free alternative to InDesign, in pure Rust";
+  description = "MOGA Diseño — page layout and publishing, a free alternative to InDesign, in pure Rust";
 
   inputs = {
-    # DesignCraft needs edition 2024 and rustc ≥ 1.95, so the flake tracks unstable. Consumers on a
+    # MOGA Diseño needs edition 2024 and rustc ≥ 1.95, so the flake tracks unstable. Consumers on a
     # release channel can retarget it: `inputs.designcraft.inputs.nixpkgs.follows = "nixpkgs";`
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

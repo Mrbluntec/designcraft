@@ -82,7 +82,7 @@ fn validate_pdf(a: &ValidatePdfArgs, io: &mut Io) -> Result<(), CliError> {
 
 /// `thumbnail FILE OUT [SIZE]`: the first-page preview saved in a `.designcraft` file, as a PNG
 /// whose longer side is at most SIZE pixels (never enlarged). It is the freedesktop thumbnailer
-/// (`packaging/linux/ai.storyteller.designcraft.thumbnailer`), so it only reads the preview: a file
+/// (`packaging/linux/ec.moga.diseno.thumbnailer`), so it only reads the preview: a file
 /// without one fails, and the file manager keeps the file type's icon.
 fn thumbnail(a: &ThumbnailArgs) -> Result<(), CliError> {
     let ThumbnailArgs { input, out, size } = a;
@@ -133,9 +133,9 @@ fn fit_png(png: Vec<u8>, size: Option<u32>) -> Result<Vec<u8>, String> {
 const NEEDS_ROOTS: &str = "Give both --automation-read-root DIR and --automation-write-root DIR (docs/mcp.md)";
 
 /// `mcp`: the MCP server on stdio. It refuses to start without both automation roots (AGENTS.md
-/// rule 18), whatever the window's agent settings are. With them, it works in the open DesignCraft
+/// rule 18), whatever the window's agent settings are. With them, it works in the open MOGA Diseño
 /// window while agents may use it (Preferences › AI Agents › Let AI agents use this window; with the
-/// suite's `AI-MCP` flag, the ArtCraft Launcher's switch; with DesignCraft closed, its closed-app
+/// suite's `AI-MCP` flag, the ArtCraft Launcher's switch; with MOGA Diseño closed, its closed-app
 /// choice) and the window's agent folders lie inside the roots (`designcraft_mcp::agents::Live`),
 /// and headless inside the roots otherwise; `--headless` (or `--sample`, a headless document) is
 /// always headless. `--connect PORT` works in the window that takes agents on that port, inside its
@@ -158,11 +158,11 @@ fn mcp(a: &McpArgs, io: &mut Io) -> Result<(), CliError> {
     // `--connect` works inside the folders the window keeps agents to, which it enforces itself.
     if let Some(port) = &a.connect {
         let port: u16 = port.parse().map_err(|_| {
-            CliError::Engine(format!("--connect {port}: expected the port DesignCraft serves agents on (Preferences › AI Agents › Control Port)"))
+            CliError::Engine(format!("--connect {port}: expected the port MOGA Diseño serves agents on (Preferences › AI Agents › Control Port)"))
         })?;
         let dir = designcraft_engine::profile::settings_dir().ok_or_else(|| {
             CliError::Engine(format!(
-                "DesignCraft has no settings folder here, so the window that takes agents on port {port} and its agent folders can't be found"
+                "MOGA Diseño has no settings folder here, so the window that takes agents on port {port} and its agent folders can't be found"
             ))
         })?;
         let default = craft_control::agents::default_folder(agents::APP_NAME);
@@ -196,12 +196,12 @@ fn mcp(a: &McpArgs, io: &mut Io) -> Result<(), CliError> {
             // A `--sample` session is headless by choice: the closed-app choice has nothing to decide.
             if let Some(choice) = a.when_closed.filter(|c| !a.sample && *c != craft_control::agents::WhenAppClosed::Headless) {
                 return Err(CliError::Engine(format!(
-                    "--when-closed {}: DesignCraft has no settings folder here, so the open window can't be found or started; use --headless",
+                    "--when-closed {}: MOGA Diseño has no settings folder here, so the open window can't be found or started; use --headless",
                     choice.name()
                 )));
             }
             if !(a.headless || a.sample) {
-                errln!(io, "designcraft-cli: DesignCraft has no settings folder here, so the open window can't be found; working headless");
+                errln!(io, "designcraft-cli: MOGA Diseño has no settings folder here, so the open window can't be found; working headless");
             }
             let mut h = Headless::with_document();
             // `--sample` is the operator's own choice, made before the roots come into force.

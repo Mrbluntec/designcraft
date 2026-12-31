@@ -1,5 +1,5 @@
 //! Photoshop's merged composite, decoded by the shared PSD implementation and colour managed by
-//! DesignCraft with a document's colour context.
+//! MOGA Diseño with a document's colour context.
 
 use craft_psd::header::ColorMode;
 

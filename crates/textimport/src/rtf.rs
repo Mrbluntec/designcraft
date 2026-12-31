@@ -1,4 +1,4 @@
-//! Adapter from craft-rtf's neutral document model to a DesignCraft story.
+//! Adapter from craft-rtf's neutral document model to a MOGA Diseño story.
 
 use designcraft_doc::{CharAttrs, CharFormat, Story, StoryId};
 

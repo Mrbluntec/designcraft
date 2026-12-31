@@ -1,4 +1,4 @@
-//! DesignCraft's icons: the SVG set of `icon_data.rs`, registered with the framework by [`register`] and named by
+//! MOGA Diseño's icons: the SVG set of `icon_data.rs`, registered with the framework by [`register`] and named by
 //! [`id`]. Components show an icon through `IconSpec::svg(id(name))`; [`paint`], [`paint_in`] and [`paint_with`] paint
 //! one in a colour of the theme tokens where a glyph or a hand-laid row draws it.
 //!
@@ -93,7 +93,7 @@ pub fn boxed_id(name: &str) -> IconId {
     #[cfg(test)]
     {
         register();
-        assert!(craft_ui_widgets::primitives::has_icon(&id), "`{name}` is not in DesignCraft's icon set");
+        assert!(craft_ui_widgets::primitives::has_icon(&id), "`{name}` is not in MOGA Diseño's icon set");
     }
     id
 }
@@ -142,7 +142,7 @@ pub fn id(name: &str) -> IconId {
     #[cfg(test)]
     {
         register();
-        assert!(craft_ui_widgets::primitives::has_icon(&id), "`{name}` is not in DesignCraft's icon set");
+        assert!(craft_ui_widgets::primitives::has_icon(&id), "`{name}` is not in MOGA Diseño's icon set");
     }
     id
 }

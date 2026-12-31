@@ -2,7 +2,7 @@
 //!
 //! The window's panels and the canvas are one dock layout (`craft_behavior::dock`): a horizontal split of the
 //! protected `canvas` panel and a dock at the logical end edge (the right in left-to-right languages, the left in
-//! right-to-left ones). The framework's `DockArea` draws it. DesignCraft owns the panel registry, the workspace
+//! right-to-left ones). The framework's `DockArea` draws it. MOGA Diseño owns the panel registry, the workspace
 //! defaults, its JSON docking commands ([`command`]) and what it saves: the layout in `UiState::docking` and the closed
 //! and floated panels' places in `UiState::docking_hidden`, in the shapes earlier versions saved.
 
@@ -79,7 +79,7 @@ fn shown_generation_key() -> egui::Id {
 /// Ends a docking drag that started on the workspace before the one in use: another workspace replaced the arrangement,
 /// so the panel or group the drag names may be gone or somewhere else, and its release would move it in the workspace
 /// that replaced the one the person aimed at. The framework ends such a drag itself when the generation of the
-/// workspace it shows moves, and DesignCraft builds the workspace it shows from the layout in use
+/// workspace it shows moves, and MOGA Diseño builds the workspace it shows from the layout in use
 /// (`Workspace::from_parts`), whose generation never moves: a workspace switch moves `UiState::docking_generation`,
 /// and the pass that draws the replaced workspace ends the drag here, before the dock reads the pointer.
 fn end_switched_gesture(app: &DesignApp, ctx: &egui::Context) {
@@ -522,9 +522,9 @@ fn number(params: &Value, key: &str, default: f32) -> Result<f32, String> {
     }
 }
 
-/// The shared docking command a DesignCraft command id names. `window.floatPanel` and
-/// `window.dockPanel` are DesignCraft's names for Float Panel and Dock Panel. `window.workspace`
-/// stays DesignCraft's own command (same id and params), with the other workspace commands.
+/// The shared docking command a MOGA Diseño command id names. `window.floatPanel` and
+/// `window.dockPanel` are MOGA Diseño's names for Float Panel and Dock Panel. `window.workspace`
+/// stays MOGA Diseño's own command (same id and params), with the other workspace commands.
 fn shared_id(id: &str) -> Option<&'static str> {
     match id {
         "window.floatPanel" => Some("window.panel.float"),
@@ -577,7 +577,7 @@ fn close_flyout(app: &mut DesignApp) -> Value {
     json!({"layout": layout_of(app), "closed": [], "floating": floating_panels(app)})
 }
 
-/// Command params with DesignCraft's panel names resolved (a panel id or English name, in any
+/// Command params with MOGA Diseño's panel names resolved (a panel id or English name, in any
 /// case) and `onto` read as `anchor`.
 fn resolve_panels(params: &Value) -> Result<Value, String> {
     let mut params = if params.is_null() { json!({}) } else { params.clone() };
@@ -598,7 +598,7 @@ fn resolve_panels(params: &Value) -> Result<Value, String> {
 
 /// A shared docking command (`window.panel.*`, `window.workspace.*`, `ui.dock`) on the layout in
 /// use, all or nothing. [`command::DockCommand`] parses it and makes the layout actions;
-/// DesignCraft resolves panel names, shows a hidden panel before moving, floating or docking
+/// MOGA Diseño resolves panel names, shows a hidden panel before moving, floating or docking
 /// it.
 fn shared_command(app: &mut DesignApp, id: &str, params: &Value) -> Result<Value, String> {
     let mut params = resolve_panels(params)?;
@@ -611,7 +611,7 @@ fn shared_command(app: &mut DesignApp, id: &str, params: &Value) -> Result<Value
         DockCommand::NewWorkspace { name } => return app.run("window.newWorkspace", json!({"name": name})),
         DockCommand::DeleteWorkspace { name } => return app.run("window.deleteWorkspace", json!({"name": name})),
         DockCommand::ResetWorkspace {} => return app.run("window.resetWorkspace", json!({})),
-        DockCommand::Lock { .. } => return Err("Lock Workspace is not available in DesignCraft".into()),
+        DockCommand::Lock { .. } => return Err("Lock Workspace is not available in MOGA Diseño".into()),
         DockCommand::Window { .. } => {
             return Err(
                 "Move Panel to New Window is not available: a floating panel has its own window on the desktop and stays in the page on the web"
@@ -620,7 +620,7 @@ fn shared_command(app: &mut DesignApp, id: &str, params: &Value) -> Result<Value
         }
         _ => {}
     }
-    // A zone is a side of `anchor`. DesignCraft's docks are columns beside the canvas, so a dock at
+    // A zone is a side of `anchor`. MOGA Diseño's docks are columns beside the canvas, so a dock at
     // a window edge is a `side`, not a frame on the outer edge (`DockPlacement::Edge`).
     if let DockCommand::Dock { anchor: None, side: None, zone: Some(_), .. } = &command {
         return Err("zone needs an anchor: dock beside a panel with anchor, or in a new dock column with side (Start or End)".into());
@@ -699,7 +699,7 @@ fn shared_command(app: &mut DesignApp, id: &str, params: &Value) -> Result<Value
     Ok(txn.commit(app, closed, reveal))
 }
 
-/// Where floating windows may go: the window, below the title-bar strip when DesignCraft draws
+/// Where floating windows may go: the window, below the title-bar strip when MOGA Diseño draws
 /// its own title bar under macOS's transparent one. A floating window in that strip would take
 /// presses that move the whole app window.
 fn float_bounds(app: &DesignApp, ctx: &egui::Context) -> Rect {
@@ -918,7 +918,7 @@ fn known(action: &Action<String>) -> bool {
         | Action::ResizeFlyoutWidth { panel, .. }
         | Action::MoveFlyoutTop { panel, .. }
         | Action::SetNative { panel, .. } => registered(panel),
-        // Actions newer than this list are rejected until DesignCraft checks them.
+        // Actions newer than this list are rejected until MOGA Diseño checks them.
         _ => false,
     }
 }
@@ -1056,7 +1056,7 @@ fn open_floating_group(app: &mut DesignApp, params: &Value) -> Option<Result<Val
     Some(open(app))
 }
 
-/// Forget what DesignCraft keeps about panels that just closed: the focus, the panel last
+/// Forget what MOGA Diseño keeps about panels that just closed: the focus, the panel last
 /// opened (for `ui.set closePanel`) and a pending raise.
 fn release_closed(app: &mut DesignApp, closed: &[String]) {
     for slot in [&mut app.ui.docking_focused, &mut app.ui.docking_opened, &mut app.ui.docking_raise, &mut app.ui.docking_flyout] {
@@ -1194,7 +1194,7 @@ fn specs(language: &str, titles: Vec<(String, String)>) -> Arc<Tracked<Specs>> {
     })
 }
 
-/// How DesignCraft's dock behaves, as InDesign's: new docks at the docked area's free sides but no full-height column
+/// How MOGA Diseño's dock behaves, as InDesign's: new docks at the docked area's free sides but no full-height column
 /// from the window's edges, a drop on no target (the canvas) floats, a floating window's title bar docks the whole
 /// window, a panel menu button on every group (as InDesign's panel menus, with their three-line mark) with Minimize and
 /// the group order in it, flyouts that stay open on canvas work unless Auto-Collapse Iconic Panels is on (the framework's
@@ -1415,7 +1415,7 @@ pub(crate) fn inspect(app: &DesignApp, _ctx: &egui::Context) -> Value {
     })
 }
 
-/// The wording legacy craft-ui's docking labels had in DesignCraft, translated through `i18n::tr`. The framework's
+/// The wording legacy craft-ui's docking labels had in MOGA Diseño, translated through `i18n::tr`. The framework's
 /// dock shows its own words now; the translation tables keep these, which the i18n tests check.
 #[cfg(test)]
 pub(crate) const DOCK_LABELS: &[(&str, &str)] = &[

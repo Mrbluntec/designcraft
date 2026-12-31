@@ -32,7 +32,7 @@ pub fn recovery_dir() -> Option<PathBuf> {
     recovery_dir_with(designcraft_engine::profile::root(), designcraft_engine::recovery::default_dir).and_then(own_run)
 }
 
-/// This run's folder in the recovery folder `root`. A second running DesignCraft has its own, so
+/// This run's folder in the recovery folder `root`. A second running MOGA Diseño has its own, so
 /// neither writes over the other's documents nor takes them for a crash's.
 fn own_run(root: PathBuf) -> Option<PathBuf> {
     match designcraft_engine::recovery::run_dir(&root) {

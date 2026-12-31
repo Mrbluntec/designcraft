@@ -2,7 +2,7 @@
 //! (`Services::clipboard_write`): a copy goes with what marks it as this process's (an object copy's
 //! snapshot, a text copy's slice), which Paste takes back (`clipboard_own`) while the clipboard still
 //! holds that copy, in any window of the process. Edit ›
-//! Paste otherwise reads another DesignCraft's or Craft app's objects (`clipboard_objects`: the
+//! Paste otherwise reads another MOGA Diseño's or Craft app's objects (`clipboard_objects`: the
 //! private flavour, else craft-objects), then SVG under its own type, text, a PDF or EPS, a bitmap or
 //! copied files (`clipboard_svg`, `clipboard_text`, `clipboard_image`), none of them larger than Paste
 //! takes ([`LIMITS`]). Every read except the text's,
@@ -27,8 +27,8 @@ use designcraft_engine::clipboard::{OwnCopy, PRIVATE_MIME};
 use designcraft_engine::cmd::ClipboardFormats;
 use designcraft_ui_egui::ClipboardImage;
 
-/// DesignCraft's own clipboard flavour: another DesignCraft pastes the copy exactly.
-pub static PRIVATE: ClipFormat = ClipFormat { mime: PRIVATE_MIME, macos: "com.storytold.designcraft.clip.v1", windows: "DesignCraft Clip v1" };
+/// MOGA Diseño's own clipboard flavour: another MOGA Diseño pastes the copy exactly.
+pub static PRIVATE: ClipFormat = ClipFormat { mime: PRIVATE_MIME, macos: "com.storytold.designcraft.clip.v1", windows: "MOGA Diseño Clip v1" };
 
 /// The largest image, PDF or EPS Paste reads from the clipboard or a copied file list, in bytes: the most
 /// Paste takes.

@@ -61,7 +61,7 @@ pub struct CharacterStyle {
 }
 
 /// Anchored-object options kept on an object style. Attribute strings preserve the settings that
-/// DesignCraft does not interpret for layout, while `enabled` retains the category's inheritance
+/// MOGA Diseño does not interpret for layout, while `enabled` retains the category's inheritance
 /// boundary (`None` means the flag was absent).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]

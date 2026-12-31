@@ -78,7 +78,7 @@ fn with_no_arguments_it_prints_the_usage_and_fails_with_2() {
 #[test]
 fn help_goes_to_stdout_and_succeeds_in_all_three_spellings() {
     let long = run(&["--help"]).succeeded("--help");
-    assert!(long.starts_with("Headless DesignCraft"), "{long:?}");
+    assert!(long.starts_with("Headless MOGA Diseño"), "{long:?}");
     assert!(long.contains("Community:") && long.contains("discord"), "{long:?}");
     assert!(long.contains("Exit status:"), "{long:?}");
     let short = run(&["-h"]).succeeded("-h");

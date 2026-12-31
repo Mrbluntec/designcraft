@@ -122,8 +122,8 @@ include!(concat!(env!("OUT_DIR"), "/craft_i18n.rs"));
 
 /// Effective Swedish catalog combining optional `craft-i18n` catalogs (`CRAFT_I18N_DIR`) with
 /// the app-local Swedish tables:
-/// 1. DesignCraft's canonical Swedish rows (`locales/sv/designcraft.tsv`),
-/// 2. App-local `sv::TABLE` / `sv::CONTEXT` (keeping DesignCraft-specific wording over generic
+/// 1. MOGA Diseño's canonical Swedish rows (`locales/sv/designcraft.tsv`),
+/// 2. App-local `sv::TABLE` / `sv::CONTEXT` (keeping MOGA Diseño-specific wording over generic
 ///    shared rows until full cutover),
 /// 3. Shared Craft Swedish rows (`locales/sv/common.tsv`).
 struct SwedishCatalog {
@@ -542,9 +542,9 @@ mod swedish_tests {
         // App-catalog-only row from craft-i18n is found by both lookup and `has`.
         assert_eq!(catalog.get("Adjust Layout…"), Some("Anpassa layout…"));
         assert!(catalog.has("Adjust Layout…"));
-        // DesignCraft's craft-i18n app row wins over the app-local table.
+        // MOGA Diseño's craft-i18n app row wins over the app-local table.
         assert_eq!(catalog.get("File"), Some("Arkiv (app)"));
-        // App-local DesignCraft wording beats a conflicting generic shared `common.tsv` row.
+        // App-local MOGA Diseño wording beats a conflicting generic shared `common.tsv` row.
         assert_eq!(catalog.get("Type"), Some("Text"));
         assert!(catalog.has("Type"));
         // Keys absent from both app catalog and local table fall back to shared `common.tsv`.

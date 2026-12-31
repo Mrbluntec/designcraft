@@ -470,7 +470,7 @@ fn table_from_raw(raw: &[RawRow]) -> Result<Table, String> {
     Ok(Table { fields, rows, warnings, delimiter: Delimiter::Comma })
 }
 
-/// Parse delimited text with the shared CSV grammar, then apply DesignCraft's table limits and row policy.
+/// Parse delimited text with the shared CSV grammar, then apply MOGA Diseño's table limits and row policy.
 fn parse_delimited(s: &str, delim: char) -> Result<Vec<RawRow>, String> {
     let mut rows = Vec::new();
     let mut line = 1usize;

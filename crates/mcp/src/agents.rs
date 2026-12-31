@@ -1,15 +1,15 @@
-//! Agents in the open window: DesignCraft's side of the ArtCraft Launcher's switch.
+//! Agents in the open window: MOGA Diseño's side of the ArtCraft Launcher's switch.
 //!
-//! While the person lets agents use DesignCraft (Preferences › AI Agents › Let AI agents use this window; with
+//! While the person lets agents use MOGA Diseño (Preferences › AI Agents › Let AI agents use this window; with
 //! the suite's `AI-MCP` flag, the ArtCraft Launcher's *Settings › AI agents* switch instead), the
 //! desktop app serves agents on loopback and publishes where in its settings folder
 //! (`craft_automation::agents::AgentLink`). Plain `designcraft-cli mcp` reads that file
 //! before every tool call ([`live`], over the shared `craft_control::agents::Live`), so an MCP
 //! client's configuration holds no port and no token, and the app may start, quit or move to
-//! another port while the client stays connected. Adding DesignCraft to MCP clients is the
-//! launcher's job (one entry for every Craft app); DesignCraft writes no client configuration.
+//! another port while the client stays connected. Adding MOGA Diseño to MCP clients is the
+//! launcher's job (one entry for every Craft app); MOGA Diseño writes no client configuration.
 //!
-//! What is DesignCraft's here: its launcher id, its agent settings file ([`SETTINGS_FILE`], which
+//! What is MOGA Diseño's here: its launcher id, its agent settings file ([`SETTINGS_FILE`], which
 //! the app writes and the CLI reads), the folders a session is confined to ([`roots_for`]) and
 //! the `agent_folders` answer ([`folders_answer`]).
 
@@ -27,18 +27,18 @@ use serde_json::{Value, json};
 use crate::backend::{Backend, Remote};
 use crate::headless::Headless;
 
-/// The id the ArtCraft Launcher's app list names DesignCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names MOGA Diseño by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "designcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/DesignCraft`).
-pub const APP_NAME: &str = "DesignCraft";
+/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/MOGA Diseño`).
+pub const APP_NAME: &str = "MOGA Diseño";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "designcraft";
 /// The agent settings in the settings folder: `{"controlPort", "readRoot", "writeRoot",
-/// "whenAppClosed", "allowAgentControl"}` (`craft_control::agents::AgentSettings`) and DesignCraft's
+/// "whenAppClosed", "allowAgentControl"}` (`craft_control::agents::AgentSettings`) and MOGA Diseño's
 /// own consent ([`CONSENT_KEY`]). The app writes it when they change, so `designcraft-cli mcp`
 /// reads the current choice before every tool call.
 pub const SETTINGS_FILE: &str = "agents.json";
-/// The key of DesignCraft's own consent in [`SETTINGS_FILE`]: without the suite's `AI-MCP` flag,
+/// The key of MOGA Diseño's own consent in [`SETTINGS_FILE`]: without the suite's `AI-MCP` flag,
 /// Preferences › AI Agents › Let AI agents use this window lets agents into the open window (off
 /// until the person turns it on). With the flag the launcher's switch decides instead.
 pub const CONSENT_KEY: &str = "connectAgents";
@@ -67,7 +67,7 @@ pub fn read_settings(dir: &Path) -> AgentSettings {
     settings
 }
 
-/// DesignCraft's own consent saved in `dir` ([`CONSENT_KEY`]): on only when it is saved as `true`.
+/// MOGA Diseño's own consent saved in `dir` ([`CONSENT_KEY`]): on only when it is saved as `true`.
 /// A missing key, any other value, or a file that can't be read is off; a saved Control Port is
 /// configuration, not consent.
 pub fn read_consent(dir: &Path) -> bool {
@@ -87,7 +87,7 @@ fn read_saved(dir: &Path) -> Option<serde_json::Map<String, Value>> {
     }
 }
 
-/// Saves `settings` and DesignCraft's own `consent` ([`CONSENT_KEY`]) in `dir` (created when
+/// Saves `settings` and MOGA Diseño's own `consent` ([`CONSENT_KEY`]) in `dir` (created when
 /// missing), replacing the file in one step so a `designcraft-cli mcp` reading it at the same time
 /// sees the old or the new settings, never half.
 pub fn write_settings(dir: &Path, settings: &AgentSettings, consent: bool) -> std::io::Result<()> {
@@ -101,7 +101,7 @@ pub fn write_settings(dir: &Path, settings: &AgentSettings, consent: bool) -> st
     designcraft_engine::file_access::unconfined(|| designcraft_engine::atomic::write_atomic(&dir.join(SETTINGS_FILE), &text))
 }
 
-/// Whether the person lets agents use DesignCraft now, with the settings saved in `dir`: with the
+/// Whether the person lets agents use MOGA Diseño now, with the settings saved in `dir`: with the
 /// suite's `AI-MCP` flag, the launcher's switch; without it, Let AI agents use this window
 /// ([`CONSENT_KEY`]).
 pub fn allowed_now(dir: &Path) -> bool {

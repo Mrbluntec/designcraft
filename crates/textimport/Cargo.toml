@@ -3,7 +3,7 @@ name = "designcraft-textimport"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "DesignCraft text import: plain text, Word (.docx), RTF and HTML into stories"
+description = "MOGA Diseño text import: plain text, Word (.docx), RTF and HTML into stories"
 
 [lints]
 workspace = true

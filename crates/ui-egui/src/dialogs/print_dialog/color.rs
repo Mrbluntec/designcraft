@@ -30,7 +30,7 @@ const MODES: [(&str, &str); 5] = [
     ("cmyk", "Composite CMYK"),
     ("separations", "Separations"),
 ];
-const HANDLING: [(&str, &str); 2] = [("app", "Let DesignCraft Determine Colors"), ("printer", "Let Printer Determine Colors")];
+const HANDLING: [(&str, &str); 2] = [("app", "Let MOGA Diseño Determine Colors"), ("printer", "Let Printer Determine Colors")];
 
 /// Why the printer can't determine the colours while the PDF standard or the stored output settings convert them.
 const SETTINGS_CONVERT: &str =
@@ -142,7 +142,7 @@ fn converts(d: &Dialog) -> bool {
     matches!(mode(d).as_str(), "rgb" | "cmyk")
 }
 
-/// Whether the printer profile is a choice: DesignCraft converts, into CMYK.
+/// Whether the printer profile is a choice: MOGA Diseño converts, into CMYK.
 fn takes_profile(d: &Dialog) -> bool {
     chosen(d, "colorHandling", "app") == "app" && mode(d) == "cmyk"
 }
@@ -150,12 +150,12 @@ fn takes_profile(d: &Dialog) -> bool {
 /// What the note says when the printer handles the colours: what the pages it gets are written as.
 fn printer_note(sent: &PrintSentColors) -> &'static str {
     match (sent.pictures, &sent.pages) {
-        (Some(PrintPictures::Gray | PrintPictures::Plates), _) => "DesignCraft sends the pages as gray pictures. The printer handles the rest.",
-        (Some(PrintPictures::Rgb | PrintPictures::Proof), _) => "DesignCraft sends the pages as RGB pictures. The printer handles the rest.",
-        (Some(PrintPictures::Cmyk), _) => "DesignCraft sends the pages as CMYK pictures. The printer handles the rest.",
-        (None, PrintPageColors::Srgb) => "DesignCraft writes the pages in sRGB. The printer handles the rest.",
-        (None, PrintPageColors::Cmyk(_)) => "DesignCraft writes the pages in the document's CMYK. The printer handles the rest.",
-        (None, PrintPageColors::Document) => "The printer converts the colors; DesignCraft sends them unchanged.",
+        (Some(PrintPictures::Gray | PrintPictures::Plates), _) => "MOGA Diseño sends the pages as gray pictures. The printer handles the rest.",
+        (Some(PrintPictures::Rgb | PrintPictures::Proof), _) => "MOGA Diseño sends the pages as RGB pictures. The printer handles the rest.",
+        (Some(PrintPictures::Cmyk), _) => "MOGA Diseño sends the pages as CMYK pictures. The printer handles the rest.",
+        (None, PrintPageColors::Srgb) => "MOGA Diseño writes the pages in sRGB. The printer handles the rest.",
+        (None, PrintPageColors::Cmyk(_)) => "MOGA Diseño writes the pages in the document's CMYK. The printer handles the rest.",
+        (None, PrintPageColors::Document) => "The printer converts the colors; MOGA Diseño sends them unchanged.",
     }
 }
 

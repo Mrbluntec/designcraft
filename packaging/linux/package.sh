@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and package DesignCraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
+# Build and package MOGA Diseño for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
 #   $DIST/designcraft-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
 #   $DIST/designcraft-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
@@ -9,7 +9,7 @@
 #
 # The Arch package (.pkg.tar.zst) is not built here. The release workflow builds it with
 # craft-common-actions/actions/arch-package from this script's tarball, which names it after the
-# .desktop bundle id (ai.storyteller.designcraft, not designcraft, so an AUR helper does not claim
+# .desktop bundle id (ec.moga.diseno, not designcraft, so an AUR helper does not claim
 # it) and declares provides/conflicts against the AUR packages. Building a second one here under
 # the same asset name is what made the published package depend on upload order.
 #
@@ -23,7 +23,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=ai.storyteller.designcraft
+APP_ID=ec.moga.diseno
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar"
@@ -49,7 +49,7 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export DESIGNCRAFT_MAINTAINER="${DESIGNCRAFT_MAINTAINER:-DesignCraft maintainers <designcraft@storyteller.ai>}"
+export DESIGNCRAFT_MAINTAINER="${DESIGNCRAFT_MAINTAINER:-MOGA Diseño maintainers <designcraft@storyteller.ai>}"
 IS_NIGHTLY=0
 if [[ "${DESIGNCRAFT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1
@@ -63,7 +63,7 @@ if [[ -n "$ARCH_TAR_DIR" && "$IS_NIGHTLY" != 1 ]]; then
   exit 2
 fi
 
-echo "==> DesignCraft $VERSION for Linux $ARCH ($FORMATS, channel=${DESIGNCRAFT_BUILD_CHANNEL:-stable})"
+echo "==> MOGA Diseño $VERSION for Linux $ARCH ($FORMATS, channel=${DESIGNCRAFT_BUILD_CHANNEL:-stable})"
 
 has() {
   local fmt="$1"
@@ -113,7 +113,7 @@ install -Dm644 "$WORK/cli-docs/_designcraft-cli" "$STAGE/usr/share/zsh/site-func
 install -Dm644 "$WORK/cli-docs/designcraft-cli.fish" "$STAGE/usr/share/fish/vendor_completions.d/designcraft-cli.fish"
 install -Dm644 "$HERE/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
 if [[ "$IS_NIGHTLY" = 1 ]]; then
-  sed -e 's|^StartupWMClass=.*|StartupWMClass=ai.storyteller.designcraft.nightly-v1|' \
+  sed -e 's|^StartupWMClass=.*|StartupWMClass=ec.moga.diseno.nightly-v1|' \
       "$STAGE/usr/share/applications/$APP_ID.desktop" >"$STAGE/usr/share/applications/$APP_ID.desktop.tmp"
   mv "$STAGE/usr/share/applications/$APP_ID.desktop.tmp" "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
@@ -205,12 +205,12 @@ WRAPPER
     sed -e "s#^Exec=designcraft\([[:space:]]\|$\)#Exec=$NFPM_BIN\1#" \
         -e "s|^TryExec=designcraft$|TryExec=$NFPM_BIN|" \
         -e "s|^Icon=$APP_ID$|Icon=$NIGHTLY_DESK_ID|" \
-        -e "s|^Name=DesignCraft$|Name=DesignCraft Nightly|" \
+        -e "s|^Name=MOGA Diseño$|Name=MOGA Diseño Nightly|" \
         -e '/^MimeType=/d' \
         "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop" >"$NFPM_STAGE/usr/share/applications/$NIGHTLY_DESK_ID.desktop"
     rm -f "$NFPM_STAGE/usr/share/applications/$APP_ID.desktop"
     sed -e "s|<id>$APP_ID</id>|<id>$NIGHTLY_DESK_ID</id>|g" \
-        -e "s|<name>DesignCraft</name>|<name>DesignCraft Nightly</name>|g" \
+        -e "s|<name>MOGA Diseño</name>|<name>MOGA Diseño Nightly</name>|g" \
         -e "s|<launchable type=\"desktop-id\">$APP_ID.desktop</launchable>|<launchable type=\"desktop-id\">$NIGHTLY_DESK_ID.desktop</launchable>|g" \
         -e "s|<icon type=\"stock\">$APP_ID</icon>|<icon type=\"stock\">$NIGHTLY_DESK_ID</icon>|g" \
         -e "s|<binary>designcraft</binary>|<binary>$NFPM_BIN</binary>|g" \
@@ -258,7 +258,7 @@ if has appimage; then
     # No pinned download (e.g. riscv64): set APPIMAGETOOL or put appimagetool on PATH.
     *) APPIMAGETOOL_SHA256="" ;;
   esac
-  APPDIR="$WORK/DesignCraft.AppDir"
+  APPDIR="$WORK/MOGA Diseño.AppDir"
   cp -R "$STAGE" "$APPDIR"
   # Keep sctk-adwaita's MIT notice in the AppImage.
   install -Dm644 "$ROOT/NOTICE" "$APPDIR/usr/share/doc/designcraft/NOTICE"
@@ -287,7 +287,7 @@ exec "$real_bin" --launch-profile nightly-v1 --profile-root "$profile_root" -- "
 APPRUN
     chmod 755 "$APPDIR/AppRun"
     sed -e "s|^Icon=$APP_ID$|Icon=$APPIMAGE_ID|" \
-        -e "s|^Name=DesignCraft$|Name=DesignCraft Nightly|" \
+        -e "s|^Name=MOGA Diseño$|Name=MOGA Diseño Nightly|" \
         -e '/^MimeType=/d' \
         "$APPDIR/usr/share/applications/$APP_ID.desktop" >"$APPDIR/usr/share/applications/$APPIMAGE_ID.desktop"
     rm -f "$APPDIR/usr/share/applications/$APP_ID.desktop"

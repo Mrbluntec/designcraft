@@ -372,7 +372,7 @@ fn override_pairs_with_unresolved_copies_keep_the_whole_page_legacy_and_warn() {
 
 #[test]
 fn unused_copy_ids_warn_only_when_the_page_loses_links() {
-    // A deleted override written by DesignCraft since #2940: an unused id in the copy slot, while
+    // A deleted override written by MOGA Diseño since #2940: an unused id in the copy slot, while
     // the item attribute already links the live copy.
     let report = import_idml_report(&fixture(["parent-a copy-1 parent-b u999", "", ""], r#"OverriddenPageItem="parent-a""#, ""), &|_| None).unwrap();
     assert!(report.warnings.is_empty(), "{:?}", report.warnings);

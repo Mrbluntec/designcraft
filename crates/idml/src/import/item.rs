@@ -319,7 +319,7 @@ impl<'r> Importer<'r> {
     /// Alt text and decoration from an `ObjectExportOption`, as InDesign writes them. Typed-in
     /// alt text (`SourceCustom`) is read; a decorative image (`SourceDecorativeImage`, or an
     /// artifact in tagged PDF) is an artifact with none. InDesign works out alt text from an image's
-    /// XMP metadata when it exports, which DesignCraft doesn't: such an item gets none, and a
+    /// XMP metadata when it exports, which MOGA Diseño doesn't: such an item gets none, and a
     /// warning says so. `SourceXMLStructure`, InDesign's default, is no alt text of its own.
     fn object_export_option(&mut self, x: &El, it: &mut Item, who: &str) {
         let source = x.get("AltTextSourceType").unwrap_or_default();

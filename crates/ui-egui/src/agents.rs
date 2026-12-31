@@ -3,10 +3,10 @@
 //!
 //! The switch, the control server, its token and the connection file `designcraft-cli mcp` finds
 //! the window by are the framework's (`craft_automation::agents::AgentSwitch` and `AgentLink`).
-//! DesignCraft supplies its agent settings (saved by the desktop app, `app.agentSettings`), runs
+//! MOGA Diseño supplies its agent settings (saved by the desktop app, `app.agentSettings`), runs
 //! the requests that arrive through its own control methods ([`crate::control::handle`]), and
 //! keeps them inside the agent folders: the folders set on the Agents page of Preferences, or
-//! `Documents/ArtCraft/Agents/DesignCraft` for an empty one ([`AgentScope`], made by the desktop
+//! `Documents/ArtCraft/Agents/MOGA Diseño` for an empty one ([`AgentScope`], made by the desktop
 //! app with the same folder checks a headless agent session runs under).
 
 use std::path::PathBuf;
@@ -31,7 +31,7 @@ impl crate::DesignApp {
     }
 }
 
-/// Saves the agent settings and DesignCraft's own consent (Let AI agents use this window, without
+/// Saves the agent settings and MOGA Diseño's own consent (Let AI agents use this window, without
 /// the `AI-MCP` flag) where `designcraft-cli mcp` reads them; `Err` says why it couldn't.
 pub type SaveFn = Box<dyn Fn(&AgentSettings, bool) -> Result<(), String>>;
 /// The scope agent requests run in for these folders; `Err` when they can't be used.
@@ -45,7 +45,7 @@ pub struct Agents {
     launch: AgentLinkStatus,
     switch: AgentSwitch,
     settings: AgentSettings,
-    /// DesignCraft's own consent: without the flag, Let AI agents use this window lets agents in.
+    /// MOGA Diseño's own consent: without the flag, Let AI agents use this window lets agents in.
     consent: bool,
     save: SaveFn,
     scope_for: ScopeFn,
@@ -71,7 +71,7 @@ impl Agents {
             scope_for,
             channel: None,
             scope: None,
-            default_folder: craft_control::agents::default_folder("DesignCraft"),
+            default_folder: craft_control::agents::default_folder("MOGA Diseño"),
         }
     }
 
@@ -121,12 +121,12 @@ impl Agents {
         self.switch.mcp_flag()
     }
 
-    /// DesignCraft's own consent (Let AI agents use this window, without the flag).
+    /// MOGA Diseño's own consent (Let AI agents use this window, without the flag).
     pub fn consent(&self) -> bool {
         self.consent
     }
 
-    /// Whether agents may use DesignCraft now: with the flag the launcher's switch, without it
+    /// Whether agents may use MOGA Diseño now: with the flag the launcher's switch, without it
     /// Let AI agents use this window. Allow Agent Control off still keeps them out (the link checks it).
     pub fn allowed(&self) -> bool {
         self.switch.allows(self.consent)
@@ -166,7 +166,7 @@ impl Agents {
     /// `synthetic` input from the `--control` channel.
     fn persons_own(synthetic: bool) -> Result<(), String> {
         if synthetic || designcraft_engine::file_access::current().is_some() {
-            return Err("only the person can choose whether agents may use DesignCraft, in Preferences › AI Agents".into());
+            return Err("only the person can choose whether agents may use MOGA Diseño, in Preferences › AI Agents".into());
         }
         Ok(())
     }
@@ -249,7 +249,7 @@ mod tests {
     fn agents(dir: &std::path::Path, switch: AgentSwitch) -> Agents {
         let mut settings = AgentSettings::default();
         settings.control_port = 0;
-        Agents::new(Some(dir.to_path_buf()), "DesignCraft test".into(), switch, settings, Box::new(|_, _| Ok(())), Box::new(scope))
+        Agents::new(Some(dir.to_path_buf()), "MOGA Diseño test".into(), switch, settings, Box::new(|_, _| Ok(())), Box::new(scope))
             .with_default_folder(Some(dir.join("Agents")))
             .inline()
     }
@@ -333,7 +333,7 @@ mod tests {
         settings.control_port = 0;
         let agents = Agents::new(
             Some(dir.path().to_path_buf()),
-            "DesignCraft test".into(),
+            "MOGA Diseño test".into(),
             AgentSwitch::fixed(true, true),
             settings,
             Box::new(|_, _| Ok(())),

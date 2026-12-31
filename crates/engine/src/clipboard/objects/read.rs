@@ -3,7 +3,7 @@
 //! A path's fill and stroke paint opacities become its fill and stroke levels, and a node's
 //! opacity its object level.
 //!
-//! What DesignCraft cannot hold goes in the report: a path keeps its topmost fill and stroke; a
+//! What MOGA Diseño cannot hold goes in the report: a path keeps its topmost fill and stroke; a
 //! radial gradient is centred, and its ellipse follows the object's box; even-odd paths become
 //! non-zero ones of the same area; a clip group whose clipping object is not one path keeps its
 //! objects unclipped; stroke dash offsets and arrowhead scales are left out; colours keep their
@@ -51,7 +51,7 @@ pub(super) fn clipping(decoded: craft_objects::Decoded) -> Result<(ClipSnapshot,
     super::text::thread_read(&mut r);
     let Reader { mut doc, report, .. } = r;
     if items.is_empty() {
-        return Err("the copied objects hold nothing DesignCraft can paste".into());
+        return Err("the copied objects hold nothing MOGA Diseño can paste".into());
     }
     for it in items {
         doc.insert_item(SpreadRef::Doc(0), it, None).map_err(|e| e.to_string())?;
@@ -251,7 +251,7 @@ impl<'a> Reader<'a> {
         Some(it)
     }
 
-    /// The path's subpaths. DesignCraft fills non-zero, so a filled even-odd path becomes the
+    /// The path's subpaths. MOGA Diseño fills non-zero, so a filled even-odd path becomes the
     /// non-zero path of the same area; one it can't become keeps its outline and is reported.
     fn path_data(&mut self, p: &co::Path, filled: bool) -> PathData {
         self.outline(&p.subpaths, p.fill_rule, filled)
@@ -367,7 +367,7 @@ impl<'a> Reader<'a> {
         (self.swatches.color(&mut self.doc, color), 1.0)
     }
 
-    /// A gradient's swatch and its vector in the object's space. DesignCraft's radial gradients
+    /// A gradient's swatch and its vector in the object's space. MOGA Diseño's radial gradients
     /// are centred circles stretched to the object's box: a focal point, or an ellipse of another
     /// shape, is approximated and reported.
     fn gradient(&mut self, g: &co::Gradient, bounds: Rect) -> (String, [f64; 4]) {

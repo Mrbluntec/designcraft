@@ -1,4 +1,4 @@
-//! DesignCraft model adapter for the shared Tagged Text codec.
+//! MOGA Diseño model adapter for the shared Tagged Text codec.
 
 use designcraft_doc::{CharFormat, Document, Story, StoryId, attrs::CharAttrs, story::NO_CHAR_STYLE};
 
