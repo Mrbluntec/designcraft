@@ -38,7 +38,11 @@ pub(crate) struct Intent {
 }
 
 fn text(d: &Dict<'_>, key: &[u8]) -> Option<String> {
-    d.get::<craft_pdf::syntax::object::String>(key).map(|s| String::from_utf8_lossy(s.as_bytes()).into_owned())
+    d.get::<craft_pdf::syntax::object::String>(key).map(|s| match s.as_bytes() {
+        // A text string outside PDFDocEncoding, such as one with `ñ`, is UTF-16BE after its mark.
+        [0xFE, 0xFF, utf16 @ ..] => String::from_utf16_lossy(&utf16.chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).collect::<Vec<_>>()),
+        bytes => String::from_utf8_lossy(bytes).into_owned(),
+    })
 }
 
 /// The catalog's `GTS_PDFX` output intent.
