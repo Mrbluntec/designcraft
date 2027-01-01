@@ -21,6 +21,8 @@ egui = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 log = { workspace = true }
+# The system's language, for the interface language of a first launch.
+sys-locale = "0.3"
 # Non-exhaustive identity errors for the nightly process identity (`src/process_identity.rs`).
 thiserror = { workspace = true }
 

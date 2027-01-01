@@ -213,9 +213,13 @@ fn load_prefs(app: &mut DesignApp) {
     if no_prefs() {
         return;
     }
-    if let Some(p) = prefs_path()
-        && let Ok(bytes) = std::fs::read(&p)
-    {
+    let stored = prefs_path().map(|p| (std::fs::read(&p), p));
+    // First launch: follow the system's language. Once `ui.json` exists, the choice in it stands, English included.
+    if matches!(&stored, Some((Err(e), _)) if e.kind() == std::io::ErrorKind::NotFound) {
+        let tags: Vec<String> = sys_locale::get_locales().collect();
+        app.ui.language = designcraft_ui_egui::i18n::language_from_tags(tags.iter().map(String::as_str)).to_owned();
+    }
+    if let Some((Ok(bytes), p)) = stored {
         match designcraft_ui_egui::UiState::read_preferences(&bytes) {
             Ok(read) => {
                 app.ui = read.ui;

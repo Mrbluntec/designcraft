@@ -7,6 +7,7 @@ const LANGUAGE_TABLES: &[(&str, &[(&str, &str)])] = &[
     ("ar", ar::TABLE),
     ("cs", cs::TABLE),
     ("de", de::TABLE),
+    ("es", es::TABLE),
     ("fr", fr::TABLE),
     ("he", he::TABLE),
     ("hu", hu::TABLE),
@@ -557,4 +558,25 @@ fn czech_counts_use_the_plural_form_for_the_number() {
     }
     // A noun without plural forms keeps the plain translation.
     assert_eq!(count_label("cs", "a new noun", 3), "3 a new noun");
+}
+
+/// A first launch follows the system: the first preferred language that is offered, whatever the form of its tag.
+#[test]
+fn the_system_language_picks_the_interface_language() {
+    for (tags, expected) in [
+        (&["es_EC.UTF-8"][..], "es"),
+        (&["es-419"], "es"),
+        (&["de_DE@euro"], "de"),
+        (&["pt-PT"], "pt-br"),
+        (&["zh-Hans-CN"], "zh"),
+        (&["nl-NL", "fr-BE", "en"], "fr"),
+        (&["zh-TW", "ja"], "ja"),
+        (&["en-GB", "es"], ""),
+        (&["C.UTF-8", "es"], ""),
+        (&["nl"], ""),
+        (&["", "es"], "es"),
+        (&[], ""),
+    ] {
+        assert_eq!(language_from_tags(tags.iter().copied()), expected, "{tags:?}");
+    }
 }

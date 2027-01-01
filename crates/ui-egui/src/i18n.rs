@@ -11,6 +11,7 @@ use table::TABLE;
 mod ar;
 mod cs;
 mod de;
+mod es;
 mod fr;
 mod he;
 mod hu;
@@ -56,6 +57,28 @@ fn shared_language_loaded(code: &str) -> bool {
 /// `craft-i18n`-backed languages whose catalog is embedded in this build.
 pub fn is_supported_language(code: &str) -> bool {
     LANGUAGES.iter().any(|(c, _)| *c == code) || SHARED_LANGUAGES.iter().any(|(c, _)| *c == code && shared_language_loaded(c))
+}
+
+/// The interface language for the system's preferred locale tags (`es_EC.UTF-8`, `de-AT`), in the user's order: the
+/// first one offered. English (`""`) when none is, and for `C` and `POSIX`. Only Simplified Chinese is offered, so a
+/// Traditional Chinese tag is passed over.
+pub fn language_from_tags<'a>(tags: impl IntoIterator<Item = &'a str>) -> &'static str {
+    for tag in tags {
+        let tag = tag.split(['.', '@']).next().unwrap_or_default().trim().replace('_', "-").to_lowercase();
+        let mut parts = tag.split('-');
+        let language = parts.next().unwrap_or_default();
+        if matches!(language, "en" | "c" | "posix") {
+            return "";
+        }
+        if language.is_empty() || (language == "zh" && parts.any(|part| matches!(part, "hant" | "tw" | "hk" | "mo"))) {
+            continue;
+        }
+        let offered = || LANGUAGES.iter().chain(SHARED_LANGUAGES.iter().filter(|(code, _)| shared_language_loaded(code))).map(|(code, _)| *code);
+        if let Some(code) = offered().find(|code| *code == tag).or_else(|| offered().find(|code| code.split('-').next() == Some(language))) {
+            return code;
+        }
+    }
+    ""
 }
 
 /// Validates an `app.language` code against [`is_supported_language`], distinguishing an unknown
@@ -292,6 +315,7 @@ fn lookup<'a>(lang: &str, s: &'a str) -> &'a str {
     static RUSSIAN: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     static CZECH: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     static FRENCH: OnceLock<HashMap<&str, &str>> = OnceLock::new();
+    static SPANISH: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     static GEORGIAN: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     static HUNGARIAN: OnceLock<HashMap<&str, &str>> = OnceLock::new();
     if lang == "hu" {
@@ -318,6 +342,12 @@ fn lookup<'a>(lang: &str, s: &'a str) -> &'a str {
     // `fr::TABLE` holds the strings the shared table has no row for.
     if lang == "fr"
         && let Some(text) = FRENCH.get_or_init(|| fr::TABLE.iter().copied().collect()).get(s).copied().filter(|text| !text.trim().is_empty())
+    {
+        return text;
+    }
+    // `es::TABLE` holds the strings the shared table has no row for.
+    if lang == "es"
+        && let Some(text) = SPANISH.get_or_init(|| es::TABLE.iter().copied().collect()).get(s).copied().filter(|text| !text.trim().is_empty())
     {
         return text;
     }

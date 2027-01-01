@@ -227,7 +227,7 @@ mod framework {
                                     [("MOGA Diseño page", "help.appPage"), ("GitHub", "help.github"), ("getartcraft.com", "help.website")]
                                 {
                                     let url = designcraft_engine::links::get(&id[5..]).unwrap_or_default();
-                                    if Link::new(text).url(url.to_string()).id_salt(id).show(ui).clicked() {
+                                    if Link::new(tr(text)).url(url.to_string()).id_salt(id).show(ui).clicked() {
                                         asks.push(Ask::Run(id, json!({})));
                                     }
                                 }
@@ -277,6 +277,7 @@ mod framework {
                     // A page tile: the panel colour behind a white page, the preset's name and size under it, and no
                     // control chrome (as main draws them).
                     for p in designcraft_doc::build::PRESETS.iter().filter(|p| p.intent == designcraft_doc::Intent::Print) {
+                        let name = tr(p.name);
                         let face = |painter: &egui::Painter, cr: egui::Rect| {
                             let k = (80.0 / p.width.max(p.height)) as f32;
                             let page = egui::Rect::from_center_size(
@@ -284,13 +285,9 @@ mod framework {
                                 egui::vec2(p.width as f32 * k, p.height as f32 * k),
                             );
                             painter.rect_filled(page, 0.0, egui::Color32::from_gray(245));
-                            painter.text(
-                                egui::pos2(cr.center().x, cr.max.y - 26.0),
-                                egui::Align2::CENTER_CENTER,
-                                p.name,
-                                crate::theme::semibold(12.0),
-                                t.text_strong,
-                            );
+                            // Cut to the tile's width, like a recent file's name.
+                            let galley = crate::rtl::truncated(painter.ctx(), &name, crate::theme::semibold(12.0), t.text_strong, cr.width() - 12.0);
+                            painter.galley(egui::pos2(cr.center().x, cr.max.y - 26.0) - galley.size() / 2.0, galley, t.text_strong);
                             let size = format!(
                                 "{} × {}",
                                 designcraft_geom::format_measure(p.width, p.units),
@@ -304,7 +301,7 @@ mod framework {
                                 t.text_dim,
                             );
                         };
-                        if clicked(&Tile::new(p.name, &face).id_salt(p.name).show(ui)) {
+                        if clicked(&Tile::new(name.clone(), &face).id_salt(p.name).show(ui)) {
                             asks.push(Ask::Preset(p.name));
                         }
                     }
