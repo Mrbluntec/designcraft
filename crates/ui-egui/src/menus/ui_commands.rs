@@ -809,7 +809,7 @@ pub const UI_COMMANDS: &[(&str, &str, Option<&str>, &str)] = &[
     ("window.taskBarReset", "Reset Bar Position", None, "{} — the Contextual Task Bar follows the selection again, under it"),
     ("help.discord", "Join the ArtCraft Discord…", None, "{} — opens https://discord.gg/artcraft in the browser"),
     ("help.appPage", "MOGA Diseño Website…", None, "{} — opens https://getartcraft.com/apps/designcraft"),
-    ("help.github", "MOGA Diseño on GitHub…", None, "{} — opens https://github.com/storytold/designcraft"),
+    ("help.github", "MOGA Diseño on GitHub…", None, "{} — opens https://github.com/Mrbluntec/designcraft"),
     ("help.issues", "Report an Issue…", None, "{} — opens the GitHub issue tracker"),
     ("help.website", "ArtCraft Website…", None, "{} — opens https://getartcraft.com"),
     ("help.app", "ArtCraft App Page…", None, "{app} — opens https://getartcraft.com/apps/{app} (e.g. photocraft)"),

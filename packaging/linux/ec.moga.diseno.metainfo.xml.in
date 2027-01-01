@@ -19,8 +19,8 @@
   <icon type="stock">ec.moga.diseno</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <url type="homepage">https://getartcraft.com/apps/designcraft</url>
-  <url type="bugtracker">https://github.com/storytold/designcraft/issues</url>
-  <url type="help">https://github.com/storytold/designcraft</url>
+  <url type="bugtracker">https://github.com/Mrbluntec/designcraft/issues</url>
+  <url type="help">https://github.com/Mrbluntec/designcraft</url>
   <url type="contact">https://discord.gg/artcraft</url>
   <categories>
     <category>Graphics</category>
