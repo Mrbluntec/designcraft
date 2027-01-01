@@ -39,6 +39,8 @@ pub const PROPHOTO_RGB: &str = "ProPhoto RGB";
 pub const COATED_FOGRA39: &str = craft_cms::builtin::COATED_FOGRA39_DESCRIPTION;
 /// Our parametric press model (see [`generic`]). Not an Adobe/ECI profile.
 pub const GENERIC_CMYK: &str = "MOGA Diseño Generic CMYK (SWOP-like)";
+/// What [`GENERIC_CMYK`] was called before the app was renamed: documents saved then name it so.
+pub const GENERIC_CMYK_BEFORE: &str = "DesignCraft Generic CMYK (SWOP-like)";
 /// Profile-free CMYK (`rgb = (1−c)(1−k)` …): uncalibrated, kept for legacy numbers.
 pub const DEVICE_CMYK: &str = "Device CMYK (uncalibrated)";
 
@@ -428,7 +430,7 @@ fn default_cmyk() -> CmykSpace {
 
 fn cmyk_space(name: &str) -> Result<CmykSpace, CmsError> {
     match name {
-        GENERIC_CMYK => Ok(CmykSpace::Generic(generic())),
+        GENERIC_CMYK | GENERIC_CMYK_BEFORE => Ok(CmykSpace::Generic(generic())),
         DEVICE_CMYK => Ok(CmykSpace::Device),
         COATED_FOGRA39 => Ok(default_cmyk()),
         _ => match user_profile(name) {
@@ -518,7 +520,7 @@ pub fn register_icc(bytes: &[u8], name: Option<String>) -> Result<ProfileInfo, C
     if p.kind == ProfileKind::Gray {
         return Err(CmsError::Unsupported("grayscale profiles can't be working spaces yet".into()));
     }
-    if [SRGB, ADOBE_RGB, DISPLAY_P3, PROPHOTO_RGB, COATED_FOGRA39, GENERIC_CMYK, DEVICE_CMYK].contains(&p.name.as_str()) {
+    if [SRGB, ADOBE_RGB, DISPLAY_P3, PROPHOTO_RGB, COATED_FOGRA39, GENERIC_CMYK, GENERIC_CMYK_BEFORE, DEVICE_CMYK].contains(&p.name.as_str()) {
         return Err(CmsError::Unsupported(format!("{} clashes with a built-in profile name", p.name)));
     }
     if !p.usable() {

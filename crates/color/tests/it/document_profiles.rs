@@ -26,6 +26,17 @@ fn document_settings_resolve_tags_in_order() {
     }
 }
 
+/// A document saved before the app was renamed keeps its built-in CMYK space.
+#[test]
+fn the_generic_space_resolves_by_its_name_before_the_rename() {
+    let (s, missing) = ColorSettings::default().for_document(&tagged(cms::GENERIC_CMYK_BEFORE));
+    assert!(missing.is_empty(), "{missing:?}");
+    let before = Cms::new(&s).unwrap();
+    let now = Cms::new(&ColorSettings { cmyk: cms::GENERIC_CMYK.into(), ..s }).unwrap();
+    let mid = Color::Cmyk { c: 0.4, m: 0.3, y: 0.2, k: 0.1 };
+    assert_eq!(before.lab(&mid), now.lab(&mid));
+}
+
 /// Converting a mid-tone between two CMYK spaces gives new numbers that keep its look better than
 /// the old numbers would; between equal spaces the colour is untouched.
 #[test]
