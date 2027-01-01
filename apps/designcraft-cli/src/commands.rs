@@ -165,7 +165,7 @@ fn mcp(a: &McpArgs, io: &mut Io) -> Result<(), CliError> {
                 "MOGA Diseño has no settings folder here, so the window that takes agents on port {port} and its agent folders can't be found"
             ))
         })?;
-        let default = craft_control::agents::default_folder(agents::APP_NAME);
+        let default = craft_control::agents::default_folder(agents::AGENT_FOLDER_NAME);
         let remote = agents::connect_window(&dir, port, roots.as_deref(), default.as_deref()).map_err(CliError::Engine)?;
         return serve_mcp(Box::new(remote), io);
     }

@@ -6,7 +6,7 @@
 //! MOGA Diseño supplies its agent settings (saved by the desktop app, `app.agentSettings`), runs
 //! the requests that arrive through its own control methods ([`crate::control::handle`]), and
 //! keeps them inside the agent folders: the folders set on the Agents page of Preferences, or
-//! `Documents/ArtCraft/Agents/MOGA Diseño` for an empty one ([`AgentScope`], made by the desktop
+//! `Documents/ArtCraft/Agents/MOGA-Diseno` for an empty one ([`AgentScope`], made by the desktop
 //! app with the same folder checks a headless agent session runs under).
 
 use std::path::PathBuf;
@@ -20,6 +20,9 @@ use serde_json::{Value, json};
 
 use crate::control::{AgentScope, ControlRequest};
 
+/// The app's default agent folder in `Documents/ArtCraft/Agents`. `default_folder` takes only plain ASCII
+/// names, so this can't be the name people read.
+pub const AGENT_FOLDER_NAME: &str = "MOGA-Diseno";
 /// The UI command the Agents page runs to change the agent settings.
 pub const SETTINGS_COMMAND: &str = "app.agentSettings";
 
@@ -71,7 +74,7 @@ impl Agents {
             scope_for,
             channel: None,
             scope: None,
-            default_folder: craft_control::agents::default_folder("MOGA Diseño"),
+            default_folder: craft_control::agents::default_folder(AGENT_FOLDER_NAME),
         }
     }
 
@@ -241,6 +244,13 @@ impl Agents {
 mod tests {
     use super::*;
     use craft_control::agents::CONNECTION_FILE;
+
+    /// The default folder resolves: an app name with a space or an accent gives none, and agents would be refused.
+    #[test]
+    fn agents_have_a_default_folder() {
+        let folder = craft_control::agents::default_folder(AGENT_FOLDER_NAME).expect("a default agent folder");
+        assert!(folder.ends_with("ArtCraft/Agents/MOGA-Diseno"), "{}", folder.display());
+    }
 
     fn scope(_: &AgentFolders) -> Result<AgentScope, String> {
         Ok(AgentScope { roots: designcraft_engine::file_access::AutomationRoots::none(), folders: json!({}) })

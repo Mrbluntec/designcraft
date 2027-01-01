@@ -365,3 +365,10 @@ fn connect_works_in_the_windows_agent_folders_only() {
     assert!(none.contains("no MOGA Diseño window takes agents"), "{none}");
     let _ = std::fs::remove_dir_all(base);
 }
+
+/// The default folder resolves: an app name with a space or an accent gives none, and agents would be refused.
+#[test]
+fn agents_have_a_default_folder() {
+    let folder = LiveConfig::new("settings".into(), Box::new(|| Ok(Headless::with_document()))).default_folder.expect("a default agent folder");
+    assert!(folder.ends_with("ArtCraft/Agents/MOGA-Diseno"), "{}", folder.display());
+}

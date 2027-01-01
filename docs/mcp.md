@@ -24,10 +24,10 @@ cargo install --path apps/designcraft-cli --locked     # copies designcraft-cli 
    or closing the window, stops it and removes the file. **Allow Agent Control** on the same page (on by default) must stay on; off keeps agents out. **Control Port** picks the port (0: any free port).
 2. Register `designcraft-cli mcp` by the absolute path of the installed binary, with `--automation-read-root` and
    `--automation-write-root` set to a folder that holds the window's agent folders (by default
-   `Documents/ArtCraft/Agents/MOGA Diseño`, or a folder above it):
+   `Documents/ArtCraft/Agents/MOGA-Diseno`, or a folder above it):
 
 ```sh
-claude mcp add designcraft -- /absolute/install/root/bin/designcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/MOGA Diseño --automation-write-root ~/Documents/ArtCraft/Agents/MOGA Diseño
+claude mcp add designcraft -- /absolute/install/root/bin/designcraft-cli mcp --automation-read-root ~/Documents/ArtCraft/Agents/MOGA-Diseno --automation-write-root ~/Documents/ArtCraft/Agents/MOGA-Diseno
 ```
 
 ```json
@@ -36,8 +36,8 @@ claude mcp add designcraft -- /absolute/install/root/bin/designcraft-cli mcp --a
     "designcraft": {
       "command": "/absolute/install/root/bin/designcraft-cli",
       "args": ["mcp",
-               "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/MOGA Diseño",
-               "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/MOGA Diseño"]
+               "--automation-read-root", "/home/you/Documents/ArtCraft/Agents/MOGA-Diseno",
+               "--automation-write-root", "/home/you/Documents/ArtCraft/Agents/MOGA-Diseno"]
     }
   }
 }
@@ -51,7 +51,7 @@ and says so on stderr.
 Before every tool call the server reads `agent-connection.json` and works in the open window, so what the agent
 does shows up live; it signs in with a challenge handshake, so the token never crosses the wire, and a file a
 crashed window left behind is ignored. Agents in the window open and save files only inside the agent folders,
-by default `Documents/ArtCraft/Agents/MOGA Diseño` (the `agent_folders` tool says which), and can't change the agent settings
+by default `Documents/ArtCraft/Agents/MOGA-Diseno` (the `agent_folders` tool says which), and can't change the agent settings
 themselves. With MOGA Diseño closed, the server does what *When MOGA Diseño Is Closed* in *Preferences › AI Agents*
 says (shown with the AI-MCP flag; by default it starts MOGA Diseño, when the app is installed beside the CLI, and waits
 for it): start it, work headless in those folders, or answer with an error. `--when-closed launch|headless|error`
