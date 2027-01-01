@@ -2683,7 +2683,7 @@ fn free_transform_scales_with_contents_rotates_reflects_shears_and_moves() {
     drag(&mut s, at(308.0, 92.0), at(330.0, 160.0), Mods { shift: true, ..none });
     let [a, b, ..] = item(&s).xf.as_coeffs();
     let angle = b.atan2(a).to_degrees().abs();
-    assert!(angle > 1e-3 && (angle % 45.0) < 1e-6, "a nonzero 45° step: {:?}", item(&s).xf);
+    assert!(angle > 1e-3 && (angle - (angle / 45.0).round() * 45.0).abs() < 1e-6, "a nonzero 45° step: {:?}", item(&s).xf);
     s.execute("edit.undo", &json!({})).unwrap();
     // Shear: Cmd on the top handle slides the top edge, the bottom one stays.
     drag(&mut s, at(200.0, 100.0), at(300.0, 100.0), Mods { cmd: true, ..none });

@@ -12,12 +12,44 @@ use serde_json::Value;
 #[cfg(test)]
 use std::collections::HashSet;
 
-pub use craft_designcraft_format::{
-    EXTENSION, Error as FormatError, MAX_PREVIEW_BYTES, MIME, PREVIEW, VERSION, is_designcraft, read_preview, starts_designcraft,
-};
+pub use craft_designcraft_format::{EXTENSION, MAX_PREVIEW_BYTES, MIME, PREVIEW, VERSION, is_designcraft, read_preview, starts_designcraft};
 
 #[cfg(test)]
 mod tests;
+
+/// Why a document can't be read or saved: the shared format's errors, in messages that name this app.
+#[derive(Debug)]
+pub enum FormatError {
+    NotOurs(String),
+    TooNew(u64),
+    Io(String),
+    Unsaveable(String),
+}
+
+impl std::fmt::Display for FormatError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::NotOurs(why) => write!(f, "not a MOGA Diseño document: {why}"),
+            Self::TooNew(version) => write!(f, "document is from a newer MOGA Diseño (format {version}); please update"),
+            Self::Io(why) => f.write_str(why),
+            Self::Unsaveable(why) => write!(f, "document cannot be saved: {why}"),
+        }
+    }
+}
+
+impl std::error::Error for FormatError {}
+
+impl From<craft_designcraft_format::Error> for FormatError {
+    fn from(error: craft_designcraft_format::Error) -> Self {
+        use craft_designcraft_format::Error as Shared;
+        match error {
+            Shared::NotOurs(why) => Self::NotOurs(why),
+            Shared::TooNew(version) => Self::TooNew(version),
+            Shared::Io(why) => Self::Io(why),
+            Shared::Unsaveable(why) => Self::Unsaveable(why),
+        }
+    }
+}
 
 /// Serialize a MOGA Diseño document to `.designcraft` bytes.
 pub fn save(doc: &Document) -> Result<Vec<u8>, FormatError> {
@@ -60,7 +92,7 @@ pub fn write<W: std::io::Write + std::io::Seek>(out: &mut W, doc: &Document, pre
     }
     let assets = owned_assets.iter().map(|(id, mime, data)| craft_designcraft_format::Asset { id, mime, data }).collect::<Vec<_>>();
     let proxies = owned_proxies.iter().map(|(id, mime, data)| craft_designcraft_format::Asset { id, mime, data }).collect::<Vec<_>>();
-    craft_designcraft_format::write_to(out, &compact, concat!("MOGA Diseño ", env!("CARGO_PKG_VERSION")), preview, &assets, &proxies)
+    Ok(craft_designcraft_format::write_to(out, &compact, concat!("MOGA Diseño ", env!("CARGO_PKG_VERSION")), preview, &assets, &proxies)?)
 }
 
 /// The shared writer accepts deeper JSON than its bounded reader. Check the actual encoding,
